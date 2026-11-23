@@ -26,12 +26,13 @@ import {
 import {
   ShieldAlert, Users, Hash, Flag, Crown, Settings as SettingsIcon, FileText, Activity,
   Search, Ban, CheckCircle2, AlertTriangle, RefreshCw, Plus, Trash2, Clock,
+  MessageSquare, Eye, RotateCcw, Filter,
 } from 'lucide-react'
 import { toast } from 'sonner'
 import { format, formatDistanceToNow } from 'date-fns'
 import { cn } from '@/lib/utils'
 
-type AdminTab = 'overview' | 'users' | 'rooms' | 'reports' | 'memberships' | 'settings' | 'audit'
+type AdminTab = 'overview' | 'users' | 'rooms' | 'messages' | 'reports' | 'memberships' | 'settings' | 'audit'
 
 interface OverviewMetrics {
   online: number
@@ -94,6 +95,27 @@ interface AdminRoom {
   createdAt: string
   owner?: { id: string; nickname: string } | null
   _count: { members: number; messages: number }
+}
+
+interface AdminMessage {
+  id: string
+  content: string
+  type: string
+  roomId: string | null
+  roomName: string | null
+  roomSlug: string | null
+  roomCategory: string | null
+  senderId: string
+  senderNickname: string
+  senderRole: string
+  senderStatus: string
+  senderMembershipTier: string
+  senderAvatarUrl: string | null
+  replyToId: string | null
+  editedAt: string | null
+  deletedAt: string | null
+  deletedBy: string | null
+  createdAt: string
 }
 
 interface AuditLog {
@@ -169,6 +191,9 @@ export function AdminView({ tab }: { tab?: string }) {
             <TabsTrigger value="rooms" className="data-[state=active]:bg-white/5 text-[#919BB0] data-[state=active]:text-white gap-1.5 px-3">
               <Hash className="h-3.5 w-3.5" /> Rooms
             </TabsTrigger>
+            <TabsTrigger value="messages" className="data-[state=active]:bg-white/5 text-[#919BB0] data-[state=active]:text-white gap-1.5 px-3">
+              <MessageSquare className="h-3.5 w-3.5" /> Messages
+            </TabsTrigger>
             <TabsTrigger value="reports" className="data-[state=active]:bg-white/5 text-[#919BB0] data-[state=active]:text-white gap-1.5 px-3">
               <Flag className="h-3.5 w-3.5" /> Reports
             </TabsTrigger>
@@ -196,6 +221,9 @@ export function AdminView({ tab }: { tab?: string }) {
         </TabsContent>
         <TabsContent value="rooms" className="flex-1 overflow-hidden">
           <RoomsTab />
+        </TabsContent>
+        <TabsContent value="messages" className="flex-1 overflow-hidden">
+          <MessagesTab />
         </TabsContent>
         <TabsContent value="reports" className="flex-1 overflow-hidden">
           <ReportsTab />
@@ -572,6 +600,15 @@ function RoomsTab() {
   const [newName, setNewName] = useState('')
   const [newDesc, setNewDesc] = useState('')
   const [newCat, setNewCat] = useState('general')
+  const [editingRoom, setEditingRoom] = useState<AdminRoom | null>(null)
+  const [editName, setEditName] = useState('')
+  const [editDesc, setEditDesc] = useState('')
+  const [editCat, setEditCat] = useState('')
+  const [editStatus, setEditStatus] = useState('active')
+  const [editVisibility, setEditVisibility] = useState('public')
+  const [editWelcome, setEditWelcome] = useState('')
+  const [editOfficial, setEditOfficial] = useState(false)
+  const [savingEdit, setSavingEdit] = useState(false)
 
   const load = useCallback(() => {
     fetch('/api/admin/rooms', { cache: 'no-store' })
@@ -609,6 +646,65 @@ function RoomsTab() {
     }
   }
 
+  const openEdit = (room: AdminRoom) => {
+    setEditingRoom(room)
+    setEditName(room.name)
+    setEditDesc(room.description ?? '')
+    setEditCat(room.category)
+    setEditStatus(room.status)
+    setEditVisibility('public')
+    setEditWelcome('')
+    setEditOfficial(room.isOfficial)
+  }
+
+  const saveEdit = async () => {
+    if (!editingRoom) return
+    setSavingEdit(true)
+    try {
+      const res = await fetch(`/api/admin/rooms/${editingRoom.id}`, {
+        method: 'PATCH',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          name: editName.trim(),
+          description: editDesc.trim() || null,
+          category: editCat.trim(),
+          status: editStatus,
+          visibility: editVisibility,
+          welcomeMessage: editWelcome.trim() || null,
+          isOfficial: editOfficial,
+        }),
+      })
+      const data = await res.json()
+      if (data.error) {
+        toast.error(data.error)
+        return
+      }
+      toast.success(`Room "${editName.trim()}" updated`)
+      setEditingRoom(null)
+      load()
+    } catch {
+      toast.error('Failed to update room')
+    } finally {
+      setSavingEdit(false)
+    }
+  }
+
+  const archiveRoom = async (room: AdminRoom) => {
+    if (!window.confirm(`Archive room "${room.name}"? Members will no longer be able to chat here. Data is preserved.`)) return
+    try {
+      const res = await fetch(`/api/admin/rooms/${room.id}`, { method: 'DELETE' })
+      const data = await res.json()
+      if (data.error) {
+        toast.error(data.error)
+        return
+      }
+      toast.success(`Room "${room.name}" archived`)
+      load()
+    } catch {
+      toast.error('Failed to archive room')
+    }
+  }
+
   return (
     <div className="h-full flex flex-col">
       <div className="p-3 border-b border-white/5 flex items-center justify-between">
@@ -631,7 +727,8 @@ function RoomsTab() {
                   <TableHead className="text-[#919BB0]">Owner</TableHead>
                   <TableHead className="text-[#919BB0]">Members</TableHead>
                   <TableHead className="text-[#919BB0]">Messages</TableHead>
-                  <TableHead className="text-[#919BB0]">Created</TableHead>
+                  <TableHead className="text-[#919BB0]">Status</TableHead>
+                  <TableHead className="text-[#919BB0] text-right">Actions</TableHead>
                 </TableRow>
               </TableHeader>
               <TableBody>
@@ -645,7 +742,26 @@ function RoomsTab() {
                     <TableCell className="text-[#919BB0]">{r.owner?.nickname ?? '—'}</TableCell>
                     <TableCell className="text-[#919BB0]">{r._count.members}</TableCell>
                     <TableCell className="text-[#919BB0]">{r._count.messages}</TableCell>
-                    <TableCell className="text-[#919BB0] text-xs">{format(new Date(r.createdAt), 'MMM d, yyyy')}</TableCell>
+                    <TableCell>
+                      <span className={cn(
+                        'text-[10px] px-1.5 py-0.5 rounded font-medium uppercase',
+                        r.status === 'active' && 'bg-[#35C98B]/15 text-[#35C98B]',
+                        r.status === 'archived' && 'bg-[#5C6478]/15 text-[#919BB0]',
+                        r.status === 'locked' && 'bg-[#F4B85B]/15 text-[#F4B85B]',
+                      )}>{r.status}</span>
+                    </TableCell>
+                    <TableCell className="text-right">
+                      <div className="flex items-center gap-1 justify-end">
+                        <Button size="sm" variant="ghost" className="h-7 px-2 text-[#43D9FF] hover:bg-[#43D9FF]/10" onClick={() => openEdit(r)}>
+                          Edit
+                        </Button>
+                        {r.status !== 'archived' && (
+                          <Button size="sm" variant="ghost" className="h-7 px-2 text-[#FF647C] hover:bg-[#FF647C]/10" onClick={() => archiveRoom(r)}>
+                            Archive
+                          </Button>
+                        )}
+                      </div>
+                    </TableCell>
                   </TableRow>
                 ))}
               </TableBody>
@@ -680,6 +796,467 @@ function RoomsTab() {
           </DialogFooter>
         </DialogContent>
       </Dialog>
+
+      <Dialog open={!!editingRoom} onOpenChange={(v) => !v && setEditingRoom(null)}>
+        <DialogContent className="bg-[#101522] border-white/10 text-white max-w-lg">
+          <DialogHeader>
+            <DialogTitle className="text-white">Edit room</DialogTitle>
+            <DialogDescription className="text-[#919BB0]">Update room details, status, or visibility. Changes take effect immediately.</DialogDescription>
+          </DialogHeader>
+          <div className="space-y-3 max-h-[60vh] overflow-y-auto os-scroll pr-1">
+            <div className="space-y-2">
+              <Label className="text-[#919BB0]">Name</Label>
+              <Input value={editName} onChange={(e) => setEditName(e.target.value)} maxLength={40} className="bg-[#0B0F18] border-white/10 text-white" />
+            </div>
+            <div className="space-y-2">
+              <Label className="text-[#919BB0]">Description</Label>
+              <Textarea value={editDesc} onChange={(e) => setEditDesc(e.target.value)} maxLength={240} className="bg-[#0B0F18] border-white/10 text-white" />
+            </div>
+            <div className="grid grid-cols-2 gap-3">
+              <div className="space-y-2">
+                <Label className="text-[#919BB0]">Category</Label>
+                <Input value={editCat} onChange={(e) => setEditCat(e.target.value)} maxLength={40} className="bg-[#0B0F18] border-white/10 text-white" />
+              </div>
+              <div className="space-y-2">
+                <Label className="text-[#919BB0]">Status</Label>
+                <Select value={editStatus} onValueChange={setEditStatus}>
+                  <SelectTrigger className="bg-[#0B0F18] border-white/10 text-white"><SelectValue /></SelectTrigger>
+                  <SelectContent className="bg-[#101522] border-white/10">
+                    <SelectItem value="active" className="text-white">Active</SelectItem>
+                    <SelectItem value="locked" className="text-white">Locked</SelectItem>
+                    <SelectItem value="archived" className="text-white">Archived</SelectItem>
+                  </SelectContent>
+                </Select>
+              </div>
+            </div>
+            <div className="grid grid-cols-2 gap-3">
+              <div className="space-y-2">
+                <Label className="text-[#919BB0]">Visibility</Label>
+                <Select value={editVisibility} onValueChange={setEditVisibility}>
+                  <SelectTrigger className="bg-[#0B0F18] border-white/10 text-white"><SelectValue /></SelectTrigger>
+                  <SelectContent className="bg-[#101522] border-white/10">
+                    <SelectItem value="public" className="text-white">Public</SelectItem>
+                    <SelectItem value="private" className="text-white">Private</SelectItem>
+                  </SelectContent>
+                </Select>
+              </div>
+              <div className="space-y-2">
+                <Label className="text-[#919BB0]">Official</Label>
+                <div className="flex items-center h-9">
+                  <Switch checked={editOfficial} onCheckedChange={setEditOfficial} />
+                  <span className="ml-2 text-xs text-[#919BB0]">{editOfficial ? 'Yes' : 'No'}</span>
+                </div>
+              </div>
+            </div>
+            <div className="space-y-2">
+              <Label className="text-[#919BB0]">Welcome message</Label>
+              <Textarea value={editWelcome} onChange={(e) => setEditWelcome(e.target.value)} placeholder="Shown when users join the room" maxLength={500} className="bg-[#0B0F18] border-white/10 text-white placeholder:text-[#5C6478]" />
+            </div>
+          </div>
+          <DialogFooter>
+            <Button variant="outline" onClick={() => setEditingRoom(null)} className="border-white/10 text-white hover:bg-white/5">Cancel</Button>
+            <Button onClick={saveEdit} disabled={savingEdit} className="bg-gradient-to-r from-[#8B7CFF] to-[#43D9FF] text-[#080B12] hover:opacity-90">
+              {savingEdit ? <RefreshCw className="h-4 w-4 animate-spin" /> : 'Save changes'}
+            </Button>
+          </DialogFooter>
+        </DialogContent>
+      </Dialog>
+    </div>
+  )
+}
+
+function MessagesTab() {
+  const { user } = useApp()
+  const [messages, setMessages] = useState<AdminMessage[]>([])
+  const [loading, setLoading] = useState(true)
+  const [searchQ, setSearchQ] = useState('')
+  const [searchSender, setSearchSender] = useState('')
+  const [filterRoom, setFilterRoom] = useState('all')
+  const [filterType, setFilterType] = useState<'all' | 'text' | 'system'>('all')
+  const [includeDeleted, setIncludeDeleted] = useState(false)
+  const [rooms, setRooms] = useState<{ id: string; name: string }[]>([])
+  const [nextCursor, setNextCursor] = useState<string | null>(null)
+  const [hasSearched, setHasSearched] = useState(false)
+  const [selectedMessage, setSelectedMessage] = useState<AdminMessage | null>(null)
+  const [deleteReason, setDeleteReason] = useState('')
+  const [showDeleteDialog, setShowDeleteDialog] = useState(false)
+  const [messageToDelete, setMessageToDelete] = useState<AdminMessage | null>(null)
+  const [loadingMore, setLoadingMore] = useState(false)
+  const [deleting, setDeleting] = useState(false)
+
+  const canModerate = user && ['owner', 'admin', 'global_mod'].includes(user.role)
+  const canRestore = user && ['owner', 'admin'].includes(user.role)
+
+  const loadRooms = useCallback(() => {
+    fetch('/api/rooms', { cache: 'no-store' })
+      .then((r) => r.json())
+      .then((d) => setRooms((d.rooms ?? []).map((r: any) => ({ id: r.id, name: r.name }))))
+      .catch(() => {})
+  }, [])
+
+  const runSearch = useCallback((append = false) => {
+    if (!append) {
+      setLoading(true)
+      setNextCursor(null)
+    } else {
+      setLoadingMore(true)
+    }
+    const params = new URLSearchParams()
+    if (searchQ.trim()) params.set('q', searchQ.trim())
+    if (searchSender.trim()) params.set('sender', searchSender.trim())
+    if (filterRoom !== 'all') params.set('roomId', filterRoom)
+    if (filterType !== 'all') params.set('type', filterType)
+    params.set('deleted', String(includeDeleted))
+    params.set('limit', '50')
+    if (append && nextCursor) params.set('cursor', nextCursor)
+
+    fetch(`/api/admin/messages?${params.toString()}`, { cache: 'no-store' })
+      .then((r) => r.json())
+      .then((d) => {
+        if (append) {
+          setMessages((prev) => [...prev, ...(d.messages ?? [])])
+        } else {
+          setMessages(d.messages ?? [])
+        }
+        setNextCursor(d.nextCursor ?? null)
+        setHasSearched(true)
+      })
+      .catch(() => toast.error('Search failed'))
+      .finally(() => {
+        setLoading(false)
+        setLoadingMore(false)
+      })
+  }, [searchQ, searchSender, filterRoom, filterType, includeDeleted, nextCursor])
+
+  useEffect(() => { loadRooms() }, [loadRooms])
+
+  // Initial load — show most recent messages across all rooms
+  useEffect(() => {
+    runSearch(false)
+  }, [])
+
+  const onSubmitSearch = (e: React.FormEvent) => {
+    e.preventDefault()
+    runSearch(false)
+  }
+
+  const openDeleteDialog = (msg: AdminMessage) => {
+    setMessageToDelete(msg)
+    setDeleteReason('')
+    setShowDeleteDialog(true)
+  }
+
+  const confirmDelete = async () => {
+    if (!messageToDelete) return
+    setDeleting(true)
+    try {
+      const res = await fetch(`/api/admin/messages/${messageToDelete.id}`, {
+        method: 'DELETE',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ reason: deleteReason.trim() || 'Removed by moderator' }),
+      })
+      const data = await res.json()
+      if (data.error) {
+        toast.error(data.error)
+        return
+      }
+      toast.success('Message removed')
+      // Update locally
+      setMessages((prev) => prev.map((m) => m.id === messageToDelete.id ? { ...m, deletedAt: new Date().toISOString(), deletedBy: user?.id ?? null } : m))
+      if (selectedMessage?.id === messageToDelete.id) {
+        setSelectedMessage((prev) => prev ? { ...prev, deletedAt: new Date().toISOString(), deletedBy: user?.id ?? null } : null)
+      }
+      setShowDeleteDialog(false)
+      setMessageToDelete(null)
+    } catch {
+      toast.error('Failed to delete message')
+    } finally {
+      setDeleting(false)
+    }
+  }
+
+  const restoreMessage = async (msg: AdminMessage) => {
+    try {
+      const res = await fetch(`/api/admin/messages/${msg.id}`, { method: 'PATCH' })
+      const data = await res.json()
+      if (data.error) {
+        toast.error(data.error)
+        return
+      }
+      toast.success('Message restored')
+      setMessages((prev) => prev.map((m) => m.id === msg.id ? { ...m, deletedAt: null, deletedBy: null } : m))
+      if (selectedMessage?.id === msg.id) {
+        setSelectedMessage((prev) => prev ? { ...prev, deletedAt: null, deletedBy: null } : null)
+      }
+    } catch {
+      toast.error('Failed to restore')
+    }
+  }
+
+  return (
+    <div className="h-full flex flex-col">
+      {/* Search bar */}
+      <form onSubmit={onSubmitSearch} className="p-3 border-b border-white/5 space-y-3">
+        <div className="flex gap-2 flex-wrap">
+          <div className="flex-1 min-w-[180px] relative">
+            <Search className="absolute left-3 top-1/2 -translate-y-1/2 h-3.5 w-3.5 text-[#5C6478]" />
+            <Input
+              value={searchQ}
+              onChange={(e) => setSearchQ(e.target.value)}
+              placeholder="Search message content..."
+              className="pl-9 bg-[#0B0F18] border-white/10 text-white placeholder:text-[#5C6478]"
+            />
+          </div>
+          <div className="flex-1 min-w-[140px] relative">
+            <Search className="absolute left-3 top-1/2 -translate-y-1/2 h-3.5 w-3.5 text-[#5C6478]" />
+            <Input
+              value={searchSender}
+              onChange={(e) => setSearchSender(e.target.value)}
+              placeholder="Sender nickname..."
+              className="pl-9 bg-[#0B0F18] border-white/10 text-white placeholder:text-[#5C6478]"
+            />
+          </div>
+          <Button type="submit" disabled={loading} className="bg-gradient-to-r from-[#8B7CFF] to-[#43D9FF] text-[#080B12] hover:opacity-90">
+            {loading ? <RefreshCw className="h-3.5 w-3.5 animate-spin" /> : <Search className="h-3.5 w-3.5" />}
+            Search
+          </Button>
+        </div>
+        <div className="flex items-center gap-2 flex-wrap text-xs">
+          <Filter className="h-3 w-3 text-[#5C6478]" />
+          <Select value={filterRoom} onValueChange={setFilterRoom}>
+            <SelectTrigger className="h-7 w-[160px] bg-[#0B0F18] border-white/10 text-white text-xs"><SelectValue /></SelectTrigger>
+            <SelectContent className="bg-[#101522] border-white/10">
+              <SelectItem value="all" className="text-white">All rooms</SelectItem>
+              {rooms.map((r) => (
+                <SelectItem key={r.id} value={r.id} className="text-white">{r.name}</SelectItem>
+              ))}
+            </SelectContent>
+          </Select>
+          <Select value={filterType} onValueChange={(v) => setFilterType(v as any)}>
+            <SelectTrigger className="h-7 w-[120px] bg-[#0B0F18] border-white/10 text-white text-xs"><SelectValue /></SelectTrigger>
+            <SelectContent className="bg-[#101522] border-white/10">
+              <SelectItem value="all" className="text-white">All types</SelectItem>
+              <SelectItem value="text" className="text-white">User text</SelectItem>
+              <SelectItem value="system" className="text-white">System</SelectItem>
+            </SelectContent>
+          </Select>
+          <label className="flex items-center gap-1.5 text-[#919BB0] cursor-pointer">
+            <Switch checked={includeDeleted} onCheckedChange={setIncludeDeleted} />
+            Include deleted
+          </label>
+          <span className="text-[#5C6478] ml-auto">{messages.length} shown{nextCursor ? ' · more available' : ''}</span>
+        </div>
+      </form>
+
+      {/* Results */}
+      <ScrollArea className="flex-1 os-scroll">
+        <div className="p-4">
+          {loading ? (
+            <p className="text-sm text-[#919BB0] text-center py-8">Loading messages...</p>
+          ) : messages.length === 0 ? (
+            <div className="text-center py-12">
+              <MessageSquare className="h-10 w-10 mx-auto text-[#5C6478] mb-3 opacity-50" />
+              <p className="text-sm text-[#919BB0]">
+                {hasSearched ? 'No messages match your search.' : 'No messages found.'}
+              </p>
+            </div>
+          ) : (
+            <div className="space-y-1.5">
+              {messages.map((m) => (
+                <div
+                  key={m.id}
+                  className={cn(
+                    'p-3 rounded-md border transition cursor-pointer os-ring-hover',
+                    m.deletedAt ? 'border-[#FF647C]/20 bg-[#FF647C]/5 opacity-60' : 'border-white/5 bg-[#0B0F18] hover:border-white/10',
+                  )}
+                  onClick={() => setSelectedMessage(m)}
+                >
+                  <div className="flex items-start gap-3">
+                    <div className="min-w-0 flex-1">
+                      <div className="flex items-center gap-2 mb-1 flex-wrap">
+                        <span className="text-xs font-semibold text-white">{m.senderNickname}</span>
+                        {m.senderRole && m.senderRole !== 'user' && (
+                          <span className="text-[9px] px-1.5 py-0.5 rounded bg-[#43D9FF]/15 text-[#43D9FF] uppercase">{m.senderRole}</span>
+                        )}
+                        {m.senderMembershipTier && m.senderMembershipTier !== 'free' && (
+                          <span className="text-[9px] px-1.5 py-0.5 rounded os-badge-plus uppercase">{m.senderMembershipTier}</span>
+                        )}
+                        {m.senderStatus === 'suspended' && (
+                          <span className="text-[9px] px-1.5 py-0.5 rounded bg-[#F4B85B]/15 text-[#F4B85B] uppercase">Suspended</span>
+                        )}
+                        {m.senderStatus === 'banned' && (
+                          <span className="text-[9px] px-1.5 py-0.5 rounded bg-[#FF647C]/15 text-[#FF647C] uppercase">Banned</span>
+                        )}
+                        <span className="text-[10px] text-[#5C6478]">
+                          {formatDistanceToNow(new Date(m.createdAt), { addSuffix: true })}
+                        </span>
+                      </div>
+                      <div className={cn(
+                        'text-sm break-words',
+                        m.deletedAt ? 'text-[#FF647C] italic line-through' : 'text-[#F3F5FA]',
+                      )}>
+                        {m.content || '(empty)'}
+                        {m.editedAt && <span className="text-[10px] text-[#5C6478] ml-1">(edited)</span>}
+                      </div>
+                      <div className="mt-1.5 flex items-center gap-3 text-[10px] text-[#5C6478]">
+                        {m.roomName ? (
+                          <span className="flex items-center gap-1">
+                            <Hash className="h-2.5 w-2.5" /> {m.roomName}
+                          </span>
+                        ) : (
+                          <span className="text-[#43D9FF]">Private DM</span>
+                        )}
+                        {m.type === 'system' && <span className="text-[#43D9FF]">SYSTEM</span>}
+                        {m.deletedAt && <span className="text-[#FF647C]">DELETED</span>}
+                      </div>
+                    </div>
+                    <div className="flex items-center gap-1 shrink-0" onClick={(e) => e.stopPropagation()}>
+                      <Button size="sm" variant="ghost" className="h-7 px-2 text-[#43D9FF] hover:bg-[#43D9FF]/10" onClick={() => setSelectedMessage(m)}>
+                        <Eye className="h-3 w-3" />
+                      </Button>
+                      {canModerate && !m.deletedAt && (
+                        <Button size="sm" variant="ghost" className="h-7 px-2 text-[#FF647C] hover:bg-[#FF647C]/10" onClick={() => openDeleteDialog(m)}>
+                          <Trash2 className="h-3 w-3" />
+                        </Button>
+                      )}
+                      {canRestore && m.deletedAt && (
+                        <Button size="sm" variant="ghost" className="h-7 px-2 text-[#35C98B] hover:bg-[#35C98B]/10" onClick={() => restoreMessage(m)}>
+                          <RotateCcw className="h-3 w-3" />
+                        </Button>
+                      )}
+                    </div>
+                  </div>
+                </div>
+              ))}
+              {nextCursor && (
+                <div className="pt-2">
+                  <Button
+                    variant="outline"
+                    className="w-full border-white/10 text-white hover:bg-white/5"
+                    disabled={loadingMore}
+                    onClick={() => runSearch(true)}
+                  >
+                    {loadingMore ? <RefreshCw className="h-3.5 w-3.5 animate-spin mr-1" /> : null}
+                    Load more
+                  </Button>
+                </div>
+              )}
+            </div>
+          )}
+        </div>
+      </ScrollArea>
+
+      {/* Message detail dialog */}
+      <Dialog open={!!selectedMessage} onOpenChange={(v) => !v && setSelectedMessage(null)}>
+        <DialogContent className="bg-[#101522] border-white/10 text-white max-w-lg">
+          <DialogHeader>
+            <DialogTitle className="text-white text-sm">Message details</DialogTitle>
+          </DialogHeader>
+          {selectedMessage && (
+            <div className="space-y-3 text-sm">
+              <div className="p-3 rounded bg-[#0B0F18] border border-white/5">
+                <div className="text-[#F3F5FA] break-words whitespace-pre-wrap">
+                  {selectedMessage.content || '(empty)'}
+                </div>
+                {selectedMessage.deletedAt && (
+                  <div className="mt-2 text-xs text-[#FF647C]">
+                    This message was deleted {formatDistanceToNow(new Date(selectedMessage.deletedAt), { addSuffix: true })}
+                  </div>
+                )}
+              </div>
+              <div className="grid grid-cols-2 gap-2 text-xs">
+                <Field label="Message ID" value={selectedMessage.id} />
+                <Field label="Type" value={selectedMessage.type} />
+                <Field label="Sender" value={`${selectedMessage.senderNickname} (${selectedMessage.senderId})`} />
+                <Field label="Sender role" value={selectedMessage.senderRole} />
+                <Field label="Sender status" value={selectedMessage.senderStatus} />
+                <Field label="Membership" value={selectedMessage.senderMembershipTier} />
+                <Field label="Room" value={selectedMessage.roomName ?? 'Private DM'} />
+                <Field label="Room ID" value={selectedMessage.roomId ?? '—'} />
+                <Field label="Created" value={format(new Date(selectedMessage.createdAt), 'MMM d, yyyy HH:mm:ss')} />
+                <Field label="Edited" value={selectedMessage.editedAt ? format(new Date(selectedMessage.editedAt), 'MMM d, yyyy HH:mm:ss') : 'No'} />
+                <Field label="Deleted" value={selectedMessage.deletedAt ? format(new Date(selectedMessage.deletedAt), 'MMM d, yyyy HH:mm:ss') : 'No'} />
+                <Field label="Deleted by" value={selectedMessage.deletedBy ?? '—'} />
+              </div>
+              <div className="flex gap-2 pt-2">
+                {canModerate && !selectedMessage.deletedAt && (
+                  <Button
+                    size="sm"
+                    className="bg-[#FF647C] text-white hover:bg-[#FF647C]/80"
+                    onClick={() => { openDeleteDialog(selectedMessage); setSelectedMessage(null) }}
+                  >
+                    <Trash2 className="h-3 w-3 mr-1" /> Remove message
+                  </Button>
+                )}
+                {canRestore && selectedMessage.deletedAt && (
+                  <Button
+                    size="sm"
+                    className="bg-[#35C98B] text-white hover:bg-[#35C98B]/80"
+                    onClick={() => { restoreMessage(selectedMessage); setSelectedMessage(null) }}
+                  >
+                    <RotateCcw className="h-3 w-3 mr-1" /> Restore message
+                  </Button>
+                )}
+                <Button size="sm" variant="outline" className="border-white/10 text-white hover:bg-white/5 ml-auto" onClick={() => setSelectedMessage(null)}>
+                  Close
+                </Button>
+              </div>
+            </div>
+          )}
+        </DialogContent>
+      </Dialog>
+
+      {/* Delete confirmation dialog */}
+      <Dialog open={showDeleteDialog} onOpenChange={setShowDeleteDialog}>
+        <DialogContent className="bg-[#101522] border-white/10 text-white max-w-md">
+          <DialogHeader>
+            <DialogTitle className="text-white text-base flex items-center gap-2">
+              <AlertTriangle className="h-4 w-4 text-[#FF647C]" /> Remove message
+            </DialogTitle>
+            <DialogDescription className="text-[#919BB0]">
+              The message will be marked as deleted. The action is recorded in the audit log. Original content is preserved in the database for evidence.
+            </DialogDescription>
+          </DialogHeader>
+          {messageToDelete && (
+            <div className="space-y-3">
+              <div className="p-2.5 rounded bg-[#0B0F18] border border-white/5 text-xs">
+                <div className="text-[#919BB0] mb-1">
+                  <span className="text-white font-medium">{messageToDelete.senderNickname}</span>
+                  {' in '}
+                  <span className="text-[#43D9FF]">{messageToDelete.roomName ?? 'DM'}</span>
+                </div>
+                <div className="text-[#F3F5FA] break-words">{messageToDelete.content.slice(0, 200)}{messageToDelete.content.length > 200 ? '…' : ''}</div>
+              </div>
+              <div className="space-y-2">
+                <Label className="text-[#919BB0] text-xs">Reason (visible in audit log)</Label>
+                <Input
+                  value={deleteReason}
+                  onChange={(e) => setDeleteReason(e.target.value)}
+                  placeholder="e.g. Spam, harassment, prohibited content"
+                  maxLength={500}
+                  className="bg-[#0B0F18] border-white/10 text-white placeholder:text-[#5C6478]"
+                />
+              </div>
+            </div>
+          )}
+          <DialogFooter>
+            <Button variant="outline" onClick={() => setShowDeleteDialog(false)} className="border-white/10 text-white hover:bg-white/5">Cancel</Button>
+            <Button onClick={confirmDelete} disabled={deleting} className="bg-[#FF647C] text-white hover:bg-[#FF647C]/80">
+              {deleting ? <RefreshCw className="h-3.5 w-3.5 animate-spin" /> : <Trash2 className="h-3.5 w-3.5" />}
+              Remove message
+            </Button>
+          </DialogFooter>
+        </DialogContent>
+      </Dialog>
+    </div>
+  )
+}
+
+function Field({ label, value }: { label: string; value: string }) {
+  return (
+    <div>
+      <div className="text-[#5C6478] uppercase text-[9px] tracking-wider mb-0.5">{label}</div>
+      <div className="text-[#F3F5FA] break-all">{value}</div>
     </div>
   )
 }
