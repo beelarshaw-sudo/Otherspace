@@ -1,0 +1,378 @@
+@import "tailwindcss";
+@import "tw-animate-css";
+
+@custom-variant dark (&:is(.dark *));
+
+/* ============================================================================
+   OTHERSPACE DESIGN SYSTEM
+   Dark, premium, futuristic, immersive, minimalist
+   ========================================================================== */
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --font-sans: var(--font-geist-sans);
+  --font-mono: var(--font-geist-mono);
+  --color-sidebar-ring: var(--sidebar-ring);
+  --color-sidebar-border: var(--sidebar-border);
+  --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
+  --color-sidebar-accent: var(--sidebar-accent);
+  --color-sidebar-primary-foreground: var(--sidebar-primary-foreground);
+  --color-sidebar-primary: var(--sidebar-primary);
+  --color-sidebar-foreground: var(--sidebar-foreground);
+  --color-sidebar: var(--sidebar);
+  --color-chart-5: var(--chart-5);
+  --color-chart-4: var(--chart-4);
+  --color-chart-3: var(--chart-3);
+  --color-chart-2: var(--chart-2);
+  --color-chart-1: var(--chart-1);
+  --color-ring: var(--ring);
+  --color-input: var(--input);
+  --color-border: var(--border);
+  --color-destructive: var(--destructive);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-accent: var(--accent);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-muted: var(--muted);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-secondary: var(--secondary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-primary: var(--primary);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-popover: var(--popover);
+  --color-card-foreground: var(--card-foreground);
+  --color-card: var(--card);
+  --radius-sm: calc(var(--radius) - 4px);
+  --radius-md: calc(var(--radius) - 2px);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) + 4px);
+
+  /* OTHERSPACE brand palette */
+  --color-os-bg: var(--os-bg);
+  --color-os-bg-2: var(--os-bg-2);
+  --color-os-surface: var(--os-surface);
+  --color-os-accent: var(--os-accent);
+  --color-os-accent-2: var(--os-accent-2);
+  --color-os-success: var(--os-success);
+  --color-os-warning: var(--os-warning);
+  --color-os-danger: var(--os-danger);
+  --color-os-text: var(--os-text);
+  --color-os-text-2: var(--os-text-2);
+}
+
+:root {
+  --radius: 0.75rem;
+  /* OTHERSPACE dark theme (always-on dark per design direction) */
+  --background: #080B12;
+  --foreground: #F3F5FA;
+  --card: #161D2B;
+  --card-foreground: #F3F5FA;
+  --popover: #101522;
+  --popover-foreground: #F3F5FA;
+  --primary: #8B7CFF;
+  --primary-foreground: #080B12;
+  --secondary: #1B2233;
+  --secondary-foreground: #F3F5FA;
+  --muted: #161D2B;
+  --muted-foreground: #919BB0;
+  --accent: #43D9FF;
+  --accent-foreground: #080B12;
+  --destructive: #FF647C;
+  --border: rgba(255, 255, 255, 0.08);
+  --input: rgba(255, 255, 255, 0.08);
+  --ring: #8B7CFF;
+  --chart-1: #8B7CFF;
+  --chart-2: #43D9FF;
+  --chart-3: #35C98B;
+  --chart-4: #F4B85B;
+  --chart-5: #FF647C;
+  --sidebar: #0B0F18;
+  --sidebar-foreground: #F3F5FA;
+  --sidebar-primary: #8B7CFF;
+  --sidebar-primary-foreground: #080B12;
+  --sidebar-accent: #161D2B;
+  --sidebar-accent-foreground: #F3F5FA;
+  --sidebar-border: rgba(255, 255, 255, 0.06);
+  --sidebar-ring: #8B7CFF;
+
+  --os-bg: #080B12;
+  --os-bg-2: #101522;
+  --os-surface: #161D2B;
+  --os-accent: #8B7CFF;
+  --os-accent-2: #43D9FF;
+  --os-success: #35C98B;
+  --os-warning: #F4B85B;
+  --os-danger: #FF647C;
+  --os-text: #F3F5FA;
+  --os-text-2: #919BB0;
+}
+
+.dark {
+  /* Mirror of root, since OTHERSPACE is always dark. */
+  --background: #080B12;
+  --foreground: #F3F5FA;
+  --card: #161D2B;
+  --card-foreground: #F3F5FA;
+  --popover: #101522;
+  --popover-foreground: #F3F5FA;
+  --primary: #8B7CFF;
+  --primary-foreground: #080B12;
+  --secondary: #1B2233;
+  --secondary-foreground: #F3F5FA;
+  --muted: #161D2B;
+  --muted-foreground: #919BB0;
+  --accent: #43D9FF;
+  --accent-foreground: #080B12;
+  --destructive: #FF647C;
+  --border: rgba(255, 255, 255, 0.08);
+  --input: rgba(255, 255, 255, 0.08);
+  --ring: #8B7CFF;
+}
+
+@layer base {
+  * {
+    @apply border-border outline-ring/50;
+  }
+  html, body {
+    background-color: var(--background);
+    color: var(--foreground);
+  }
+  body {
+    font-feature-settings: "rlig" 1, "calt" 1, "ss01" 1;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+  ::selection {
+    background-color: rgba(139, 124, 255, 0.35);
+    color: #F3F5FA;
+  }
+}
+
+/* ============================================================================
+   OTHERSPACE AMBIENT BACKGROUND
+   ========================================================================== */
+.os-ambient {
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  overflow: hidden;
+  pointer-events: none;
+  background:
+    radial-gradient(1200px 600px at 80% -10%, rgba(67, 217, 255, 0.08), transparent 60%),
+    radial-gradient(900px 500px at 0% 100%, rgba(139, 124, 255, 0.10), transparent 60%),
+    linear-gradient(180deg, #080B12 0%, #06080E 100%);
+}
+
+.os-grid-overlay {
+  position: absolute;
+  inset: 0;
+  background-image:
+    linear-gradient(rgba(255,255,255,0.03) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255,255,255,0.03) 1px, transparent 1px);
+  background-size: 56px 56px;
+  mask-image: radial-gradient(ellipse at center, black 30%, transparent 75%);
+  -webkit-mask-image: radial-gradient(ellipse at center, black 30%, transparent 75%);
+}
+
+.os-glow {
+  position: absolute;
+  border-radius: 9999px;
+  filter: blur(60px);
+  opacity: 0.6;
+  animation: os-float 18s ease-in-out infinite;
+}
+
+@keyframes os-float {
+  0%, 100% { transform: translate(0, 0) scale(1); }
+  50% { transform: translate(40px, -30px) scale(1.08); }
+}
+
+.os-shimmer {
+  background: linear-gradient(
+    100deg,
+    transparent 20%,
+    rgba(139, 124, 255, 0.18) 40%,
+    rgba(67, 217, 255, 0.18) 60%,
+    transparent 80%
+  );
+  background-size: 200% 100%;
+  animation: os-shimmer 2.2s linear infinite;
+}
+
+@keyframes os-shimmer {
+  0% { background-position: 200% 0; }
+  100% { background-position: -200% 0; }
+}
+
+/* Gradient text */
+.os-gradient-text {
+  background: linear-gradient(135deg, #F3F5FA 0%, #8B7CFF 40%, #43D9FF 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+/* Glass surfaces */
+.os-glass {
+  background: rgba(22, 29, 43, 0.55);
+  backdrop-filter: blur(14px) saturate(140%);
+  -webkit-backdrop-filter: blur(14px) saturate(140%);
+  border: 1px solid rgba(255, 255, 255, 0.06);
+}
+
+.os-glass-strong {
+  background: rgba(11, 15, 24, 0.85);
+  backdrop-filter: blur(20px) saturate(160%);
+  -webkit-backdrop-filter: blur(20px) saturate(160%);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+/* Subtle ring on hover */
+.os-ring-hover {
+  transition: box-shadow 220ms ease, border-color 220ms ease, transform 220ms ease;
+}
+.os-ring-hover:hover {
+  border-color: rgba(139, 124, 255, 0.45);
+  box-shadow: 0 0 0 1px rgba(139, 124, 255, 0.25), 0 18px 60px -20px rgba(139, 124, 255, 0.4);
+}
+
+/* Pulsing presence dot */
+.os-presence-dot {
+  position: relative;
+  display: inline-block;
+  width: 8px;
+  height: 8px;
+  border-radius: 9999px;
+  background: #35C98B;
+}
+.os-presence-dot::after {
+  content: "";
+  position: absolute;
+  inset: -3px;
+  border-radius: 9999px;
+  background: rgba(53, 201, 139, 0.35);
+  animation: os-pulse 2.2s ease-out infinite;
+}
+@keyframes os-pulse {
+  0% { transform: scale(0.6); opacity: 0.9; }
+  100% { transform: scale(1.8); opacity: 0; }
+}
+
+/* Typing indicator */
+.os-typing-dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 9999px;
+  background: #919BB0;
+  animation: os-typing 1.3s ease-in-out infinite;
+}
+.os-typing-dot:nth-child(2) { animation-delay: 0.18s; }
+.os-typing-dot:nth-child(3) { animation-delay: 0.36s; }
+@keyframes os-typing {
+  0%, 60%, 100% { transform: translateY(0); opacity: 0.4; }
+  30% { transform: translateY(-3px); opacity: 1; }
+}
+
+/* Message entrance animation */
+.os-msg-enter {
+  animation: os-msg-in 280ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+@keyframes os-msg-in {
+  from { opacity: 0; transform: translateY(8px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+/* Custom scrollbar */
+.os-scroll::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+.os-scroll::-webkit-scrollbar-track {
+  background: transparent;
+}
+.os-scroll::-webkit-scrollbar-thumb {
+  background: rgba(255, 255, 255, 0.08);
+  border-radius: 9999px;
+}
+.os-scroll::-webkit-scrollbar-thumb:hover {
+  background: rgba(139, 124, 255, 0.4);
+}
+
+/* RTL support */
+[dir="rtl"] .os-flip {
+  transform: scaleX(-1);
+}
+
+/* Reduced motion */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+  }
+  .os-reduce-motion,
+  .os-reduce-motion * {
+    animation: none !important;
+    transition: none !important;
+  }
+}
+
+/* Membership badges */
+.os-badge-plus {
+  background: linear-gradient(135deg, #8B7CFF 0%, #43D9FF 100%);
+  color: #080B12;
+}
+.os-badge-supporter {
+  background: linear-gradient(135deg, #F4B85B 0%, #FF647C 100%);
+  color: #080B12;
+}
+.os-badge-mod {
+  background: linear-gradient(135deg, #35C98B 0%, #43D9FF 100%);
+  color: #080B12;
+}
+.os-badge-admin {
+  background: linear-gradient(135deg, #FF647C 0%, #8B7CFF 100%);
+  color: #F3F5FA;
+}
+
+/* Premium borders */
+.os-border-premium {
+  position: relative;
+}
+.os-border-premium::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  padding: 1px;
+  background: linear-gradient(135deg, rgba(139, 124, 255, 0.6), rgba(67, 217, 255, 0.6));
+  -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+  -webkit-mask-composite: xor;
+  mask-composite: exclude;
+  pointer-events: none;
+}
+
+/* Network globe animation */
+.os-globe {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 1;
+}
+.os-globe::before,
+.os-globe::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: 9999px;
+  border: 1px solid rgba(139, 124, 255, 0.18);
+}
+.os-globe::after {
+  inset: 12%;
+  border-color: rgba(67, 217, 255, 0.22);
+}
+@keyframes os-rotate {
+  to { transform: rotate(360deg); }
+}
+.os-rotate-slow {
+  animation: os-rotate 36s linear infinite;
+}
