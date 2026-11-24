@@ -17,12 +17,12 @@ interface PublicStats {
 }
 
 const FEATURES = [
-  { icon: Globe, title: 'Global by default', desc: 'Meet people from every corner of the world. No borders, just conversations.' },
-  { icon: MessageSquare, title: 'Real-time chat', desc: 'Lightning-fast public rooms and private messages powered by a real-time gateway.' },
-  { icon: Users, title: 'Anonymous identity', desc: 'Pick a nickname and step in. No email, no phone, no friction.' },
-  { icon: Shield, title: 'Safety first', desc: 'Moderation infrastructure, blocking, reporting, and graduated enforcement.' },
-  { icon: Sparkles, title: 'Premium optionals', desc: 'Reserved nicknames, premium themes, and exclusive cosmetics for supporters.' },
-  { icon: Heart, title: 'Community-driven', desc: 'Public chatrooms curated by category. Discover your people.' },
+  { icon: Globe, title: 'Global by default', desc: 'Meet people from every corner of the world. No borders, just conversations.', route: { name: 'explore' } as const },
+  { icon: MessageSquare, title: 'Real-time chat', desc: 'Lightning-fast public rooms and private messages powered by a real-time gateway.', route: { name: 'enter' } as const },
+  { icon: Users, title: 'Anonymous identity', desc: 'Pick a nickname and step in. No email, no phone, no friction.', route: { name: 'enter' } as const },
+  { icon: Shield, title: 'Safety first', desc: 'Moderation infrastructure, blocking, reporting, and graduated enforcement.', route: { name: 'safety' } as const },
+  { icon: Sparkles, title: 'Premium optionals', desc: 'Reserved nicknames, premium themes, and exclusive cosmetics for supporters.', route: { name: 'pricing' } as const },
+  { icon: Heart, title: 'Community-driven', desc: 'Public chatrooms curated by category. Discover your people.', route: { name: 'rooms' } as const },
 ]
 
 const STEPS = [
@@ -193,11 +193,18 @@ export function LandingView() {
             {FEATURES.map((f) => {
               const Icon = f.icon
               return (
-                <Card key={f.title} className="os-glass p-6 os-ring-hover">
-                  <div className="w-10 h-10 rounded-lg bg-gradient-to-br from-[#8B7CFF]/20 to-[#43D9FF]/20 border border-white/5 flex items-center justify-center mb-4">
+                <Card
+                  key={f.title}
+                  className="os-glass p-6 os-ring-hover cursor-pointer hover:scale-[1.02] transition-transform group"
+                  onClick={() => navigate(f.route)}
+                >
+                  <div className="w-10 h-10 rounded-lg bg-gradient-to-br from-[#8B7CFF]/20 to-[#43D9FF]/20 border border-white/5 flex items-center justify-center mb-4 transition-transform group-hover:scale-110">
                     <Icon className="h-5 w-5 text-[#43D9FF]" />
                   </div>
-                  <h3 className="font-semibold text-white">{f.title}</h3>
+                  <h3 className="font-semibold text-white flex items-center gap-2">
+                    {f.title}
+                    <ArrowRight className="h-3 w-3 text-[#43D9FF]/0 group-hover:text-[#43D9FF] transition os-flip" />
+                  </h3>
                   <p className="text-sm text-[#919BB0] mt-2 leading-relaxed">{f.desc}</p>
                 </Card>
               )
