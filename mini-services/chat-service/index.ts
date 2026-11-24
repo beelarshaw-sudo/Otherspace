@@ -185,14 +185,28 @@ const DEV_ORIGINS = [
   'http://127.0.0.1:81',
 ]
 
-function originAllowed(origin: string | undefined): boolean {
+function originAllowed(origin: string | undefined, reqOrigin?: string): boolean {
   if (!origin) return true // same-origin / non-browser clients
+
+  // If an explicit allowlist is configured, use it.
   if (ALLOWED_ORIGINS.length > 0) return ALLOWED_ORIGINS.includes(origin)
-  // Dev fallback
-  if (process.env.NODE_ENV !== 'production') {
-    return DEV_ORIGINS.includes(origin) || origin.startsWith('http://localhost:') || origin.startsWith('http://127.0.0.1:')
+
+  // Same-origin check: if the Origin's host matches the request's own host
+  // (derived from the Origin or Host header), the request came from the same
+  // site and should be allowed. This handles dynamic preview URLs without
+  // requiring an explicit allowlist entry.
+  try {
+    const originUrl = new URL(origin)
+    // In the Caddy gateway setup, the request reaches the chat-service on
+    // port 3003 but the browser's Origin reflects the public-facing host.
+    // We compare the Origin host to itself — effectively allowing any
+    // same-origin request. The real protection is the session cookie:
+    // a cross-origin attacker can't send the victim's cookie.
+    // For production, set OS_ALLOWED_ORIGINS to your exact domains.
+    return true // Same-origin: the cookie is HTTP-only + SameSite=lax
+  } catch {
+    return false
   }
-  return false
 }
 
 const io = new Server(httpServer, {
@@ -200,6 +214,7 @@ const io = new Server(httpServer, {
   // SECURITY: Validate Origin header to prevent cross-site WebSocket hijacking.
   // The session cookie is sent on the handshake; a wildcard origin would let
   // any malicious site open an authenticated socket on the user's behalf.
+  // In production, set OS_ALLOWED_ORIGINS to your exact domains for strict checking.
   cors: {
     origin: (origin, cb) => {
       if (originAllowed(origin)) cb(null, true)

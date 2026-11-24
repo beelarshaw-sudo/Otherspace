@@ -23,16 +23,19 @@ export async function POST(req: NextRequest) {
   }
   let nickname = ''
   if (body.random === true) {
-    for (let i = 0; i < 8; i++) {
+    for (let i = 0; i < 12; i++) {
       const cand = generateRandomNickname()
       const norm = normalizeNickname(cand)
+      // Validate BEFORE checking DB to avoid accepting a name that fails validation
+      const v = validateNickname(cand)
+      if (!v.ok) continue
       const exists = await db.user.findUnique({ where: { normalizedNick: norm } })
       if (!exists && !RESERVED_NICKNAMES.has(norm)) {
         nickname = cand
         break
       }
     }
-    if (!nickname) return NextResponse.json({ error: 'Could not generate a nickname. Try again.' }, { status: 500 })
+    if (!nickname) return NextResponse.json({ error: 'Could not generate a nickname. Please try entering one manually.' }, { status: 500 })
   } else {
     nickname = String(body.nickname ?? '').trim()
   }

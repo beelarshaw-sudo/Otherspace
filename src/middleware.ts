@@ -25,14 +25,33 @@ const DEV_ORIGINS = [
   'http://127.0.0.1:81',
 ]
 
-function originAllowed(origin: string | null): boolean {
+function originAllowed(origin: string | null, req: NextRequest): boolean {
+  // No Origin header = same-origin (browsers always send Origin on cross-site
+  // POST/fetch) or non-browser client. Rely on session cookie downstream.
   if (!origin) return true
+
+  // If an explicit allowlist is configured, use it.
   if (ALLOWED_ORIGINS.length > 0) return ALLOWED_ORIGINS.includes(origin)
+
+  // Same-origin check: if the Origin's host matches the request's Host header,
+  // the request came from the same site and should be allowed.
+  try {
+    const originUrl = new URL(origin)
+    const requestHost = req.headers.get('host')
+    if (requestHost && originUrl.host === requestHost) return true
+  } catch {
+    // malformed origin — reject
+    return false
+  }
+
+  // Dev fallback for localhost
   if (process.env.NODE_ENV !== 'production') {
     return DEV_ORIGINS.includes(origin) ||
       origin.startsWith('http://localhost:') ||
       origin.startsWith('http://127.0.0.1:')
   }
+
+  // Production with no allowlist and no same-origin match: reject.
   return false
 }
 
@@ -90,7 +109,7 @@ export function middleware(req: NextRequest) {
   // CSRF: check Origin on state-changing API routes
   if (path.startsWith('/api/') && ['POST', 'PATCH', 'PUT', 'DELETE'].includes(method)) {
     const origin = req.headers.get('origin')
-    if (!originAllowed(origin)) {
+    if (!originAllowed(origin, req)) {
       return NextResponse.json(
         { error: 'Cross-origin request blocked' },
         { status: 403 },
