@@ -308,7 +308,7 @@ export function EnterView() {
                   {loginLoading ? <Loader2 className="h-4 w-4 animate-spin" /> : 'Log in'}
                 </Button>
                 <p className="text-xs text-[#5C6478] text-center">
-                  Default admin: nickname <code className="text-[#43D9FF]">admin</code>, password <code className="text-[#43D9FF]">change-me-now</code>
+                  For registered accounts only. Contact your administrator if you need credentials.
                 </p>
               </div>
             </Card>

@@ -20,7 +20,18 @@ export async function PATCH(
   try { body = await req.json() } catch { body = {} }
   const action = String(body.action ?? '') // suspend | ban | restore | restrict | setRole
   const reason = body.reason ? String(body.reason).slice(0, 500) : null
-  const durationMinutes = body.durationMinutes ? Number(body.durationMinutes) : null
+  // SECURITY: validate durationMinutes to prevent NaN/Infinity/Invalid Date
+  let durationMinutes: number | null = null
+  if (body.durationMinutes != null) {
+    const n = Number(body.durationMinutes)
+    if (!Number.isFinite(n) || !Number.isInteger(n) || n <= 0 || n > 525600) {
+      return NextResponse.json(
+        { error: 'durationMinutes must be a positive integer up to 525600 (1 year)' },
+        { status: 400 },
+      )
+    }
+    durationMinutes = n
+  }
   const target = await db.user.findUnique({ where: { id: userId } })
   if (!target) return NextResponse.json({ error: 'User not found' }, { status: 404 })
   // Prevent self-action

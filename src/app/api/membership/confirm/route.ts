@@ -1,25 +1,49 @@
 /**
  * POST /api/membership/confirm
- * Sandbox: client confirms payment. This simulates the provider webhook.
  *
- * SECURITY NOTE: In production, never activate a subscription based on a
- * client-side call alone. Always wait for the signed provider webhook and
- * verify its signature against your webhook secret.
+ * SANDBOX ONLY: simulates the provider webhook for local testing.
  *
- * This sandbox endpoint is the equivalent of the webhook for testing.
+ * SECURITY: This endpoint is disabled in production (NODE_ENV === 'production').
+ * In production, subscriptions are activated ONLY via the signed webhook at
+ * /api/membership/webhook.
+ *
+ * Sandbox body: { providerPaymentId, secret? }
  */
 import { NextRequest, NextResponse } from 'next/server'
 import { db } from '@/lib/db'
 import { getSessionUser } from '@/lib/auth'
+import crypto from 'crypto'
 
 export async function POST(req: NextRequest) {
+  // SECURITY: hard block in production
+  if (process.env.NODE_ENV === 'production') {
+    return NextResponse.json(
+      { error: 'This endpoint is sandbox-only. Use the signed webhook in production.' },
+      { status: 404 },
+    )
+  }
+
   const session = await getSessionUser()
   if (!session) return NextResponse.json({ error: 'Unauthorized' }, { status: 401 })
   const { user } = session
+
+  // Sandbox secret check
+  const webhookSecret = process.env.OS_PAYMENT_WEBHOOK_SECRET
+  if (webhookSecret) {
+    let body: any
+    try { body = await req.json() } catch { body = {} }
+    const provided = Buffer.from(String(body.secret ?? ''))
+    const expected = Buffer.from(webhookSecret)
+    if (provided.length !== expected.length || !crypto.timingSafeEqual(provided, expected)) {
+      return NextResponse.json({ error: 'Invalid sandbox secret' }, { status: 401 })
+    }
+  }
+
   let body: any
   try { body = await req.json() } catch { body = {} }
   const providerPaymentId = String(body.providerPaymentId ?? '')
   if (!providerPaymentId) return NextResponse.json({ error: 'Missing payment id' }, { status: 400 })
+
   const payment = await db.payment.findUnique({
     where: { providerPaymentId },
     include: { subscription: { include: { plan: true } } },
@@ -30,13 +54,10 @@ export async function POST(req: NextRequest) {
   if (payment.status === 'succeeded') {
     return NextResponse.json({ ok: true, alreadyActive: true })
   }
-  // Simulate webhook verification
+
   await db.$transaction([
     db.payment.update({ where: { id: payment.id }, data: { status: 'succeeded' } }),
-    db.subscription.update({
-      where: { id: payment.subscriptionId },
-      data: { status: 'active' },
-    }),
+    db.subscription.update({ where: { id: payment.subscriptionId }, data: { status: 'active' } }),
     db.user.update({
       where: { id: user.id },
       data: {

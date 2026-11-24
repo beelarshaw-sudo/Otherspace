@@ -32,7 +32,14 @@ async function main() {
     })
   }
 
-  const adminPassword = process.env.OS_ADMIN_PASSWORD ?? 'change-me-now'
+  // SECURITY: Require an explicit admin password from the environment.
+  // Never fall back to a hardcoded default in production.
+  const adminPassword = process.env.OS_ADMIN_PASSWORD
+  if (!adminPassword || adminPassword.length < 12) {
+    console.error('SECURITY: Set OS_ADMIN_PASSWORD (min 12 chars) in your .env before seeding.')
+    console.error('Example: export OS_ADMIN_PASSWORD="$(openssl rand -base64 24)"')
+    process.exit(1)
+  }
   const salt = crypto.randomBytes(16).toString('hex')
   const passwordHash = salt + ':' + crypto.pbkdf2Sync(adminPassword, salt, 100000, 64, 'sha512').toString('hex')
   const admin = await db.user.upsert({

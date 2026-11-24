@@ -65,7 +65,9 @@ export async function POST(req: NextRequest) {
   }
   const slug = name.toLowerCase().replace(/[^a-z0-9-]+/g, '-').replace(/^-+|-+$/g, '') + '-' + Math.random().toString(36).slice(2, 6)
   const description = body.description ? String(body.description).slice(0, 240) : null
-  const category = body.category ?? 'general'
+  // SECURITY: category allowlist prevents arbitrary category injection
+  const VALID_CATEGORIES = ['general', 'community', 'discussion', 'tech', 'entertainment', 'lifestyle', 'learning']
+  const category = VALID_CATEGORIES.includes(body.category) ? body.category : 'general'
   const visibility = body.visibility === 'private' ? 'private' : 'public'
   const room = await db.room.create({
     data: {

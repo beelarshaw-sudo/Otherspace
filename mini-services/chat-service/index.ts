@@ -27,7 +27,11 @@ function parseCookies(req: IncomingMessage): Record<string, string> {
   for (const pair of header.split(';')) {
     const [k, ...rest] = pair.trim().split('=')
     if (!k) continue
-    out[k] = decodeURIComponent(rest.join('='))
+    try {
+      out[k] = decodeURIComponent(rest.join('='))
+    } catch {
+      // Malformed % sequence — skip this cookie rather than crashing the handshake
+    }
   }
   return out
 }
@@ -143,13 +147,15 @@ function rateLimit(key: string, limit: number, windowMs: number): boolean {
   return true
 }
 
-// Duplicate message detection
-const recentMessages = new Map<string, string>() // userId -> last content hash
-function isDuplicate(userId: string, content: string): boolean {
-  const hash = crypto.createHash('md5').update(content).digest('hex')
-  const last = recentMessages.get(userId)
+// Duplicate message detection (per user per scope to avoid cross-room false positives)
+// Keyed by `${userId}:${roomId or conversationId}` → last content hash
+const recentMessages = new Map<string, string>()
+function isDuplicate(scopeKey: string, content: string): boolean {
+  // Use SHA-256 instead of MD5 (defense in depth, even though this is non-security)
+  const hash = crypto.createHash('sha256').update(content).digest('hex').slice(0, 32)
+  const last = recentMessages.get(scopeKey)
   if (last === hash) return true
-  recentMessages.set(userId, hash)
+  recentMessages.set(scopeKey, hash)
   return false
 }
 
@@ -164,9 +170,44 @@ const httpServer = createServer((req, res) => {
   res.end('Not Found')
 })
 
+// SECURITY: CORS allowlist. In production, set OS_ALLOWED_ORIGINS to a
+// comma-separated list of trusted origins (e.g. "https://otherspace.app,https://www.otherspace.app").
+// In dev, allow localhost on common ports.
+const ALLOWED_ORIGINS = (process.env.OS_ALLOWED_ORIGINS ?? '')
+  .split(',')
+  .map((s) => s.trim())
+  .filter(Boolean)
+
+const DEV_ORIGINS = [
+  'http://localhost:3000',
+  'http://localhost:81',
+  'http://127.0.0.1:3000',
+  'http://127.0.0.1:81',
+]
+
+function originAllowed(origin: string | undefined): boolean {
+  if (!origin) return true // same-origin / non-browser clients
+  if (ALLOWED_ORIGINS.length > 0) return ALLOWED_ORIGINS.includes(origin)
+  // Dev fallback
+  if (process.env.NODE_ENV !== 'production') {
+    return DEV_ORIGINS.includes(origin) || origin.startsWith('http://localhost:') || origin.startsWith('http://127.0.0.1:')
+  }
+  return false
+}
+
 const io = new Server(httpServer, {
   path: '/',
-  cors: { origin: '*', methods: ['GET', 'POST'] },
+  // SECURITY: Validate Origin header to prevent cross-site WebSocket hijacking.
+  // The session cookie is sent on the handshake; a wildcard origin would let
+  // any malicious site open an authenticated socket on the user's behalf.
+  cors: {
+    origin: (origin, cb) => {
+      if (originAllowed(origin)) cb(null, true)
+      else cb(new Error('Origin not allowed'), false)
+    },
+    methods: ['GET', 'POST'],
+    credentials: true,
+  },
   pingTimeout: 60000,
   pingInterval: 25000,
 })
@@ -303,7 +344,7 @@ io.on('connection', (socket: Socket) => {
       socket.emit('error', { code: 'rate_limited', message: 'Slow down — too many messages' })
       return
     }
-    if (isDuplicate(auth.userId, content)) {
+    if (isDuplicate(`${auth.userId}:room:${roomId}`, content)) {
       socket.emit('error', { code: 'duplicate', message: 'Duplicate message' })
       return
     }
@@ -471,7 +512,7 @@ io.on('connection', (socket: Socket) => {
       socket.emit('error', { code: 'rate_limited', message: 'Slow down' })
       return
     }
-    if (isDuplicate(auth.userId, content)) return
+    if (isDuplicate(`${auth.userId}:dm:${conversationId}`, content)) return
     const member = await db.conversationMember.findUnique({
       where: { conversationId_userId: { conversationId, userId: auth.userId } },
     })

@@ -26,9 +26,20 @@ export function getSocket(): Socket | null {
         cb({})
       },
     })
-    socket.on('connect', () => console.log('[OTHERSPACE] socket connected:', socket?.id))
-    socket.on('disconnect', (reason) => console.log('[OTHERSPACE] socket disconnected:', reason))
-    socket.on('connect_error', (err) => console.error('[OTHERSPACE] socket connect_error:', err.message))
+    socket.on('connect', () => {
+      if (process.env.NODE_ENV !== 'production') {
+        console.log('[OTHERSPACE] socket connected:', socket?.id)
+      }
+    })
+    socket.on('disconnect', (reason) => {
+      if (process.env.NODE_ENV !== 'production') {
+        console.log('[OTHERSPACE] socket disconnected:', reason)
+      }
+    })
+    socket.on('connect_error', (err) => {
+      // Keep error logs in all environments for debugging connectivity issues
+      console.error('[OTHERSPACE] socket connect_error:', err.message)
+    })
     return socket
   } catch (err) {
     console.error('[OTHERSPACE] getSocket error:', err)

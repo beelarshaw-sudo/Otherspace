@@ -7,14 +7,32 @@ import { db } from '@/lib/db'
 import { getSessionUser } from '@/lib/auth'
 import { z } from 'zod'
 
+// SECURITY: Validate avatarUrl to prevent javascript:/data: XSS and SSRF.
+// Only allow https: URLs (or null to clear). Reject localhost / private IPs.
+const avatarUrlSchema = z.string().max(500).refine((url) => {
+  try {
+    const parsed = new URL(url)
+    if (parsed.protocol !== 'https:') return false
+    // Block internal/private hosts to prevent SSRF if the URL is ever fetched server-side
+    const host = parsed.hostname.toLowerCase()
+    if (host === 'localhost' || host === '127.0.0.1' || host === '0.0.0.0') return false
+    if (host.startsWith('10.') || host.startsWith('192.168.')) return false
+    if (/^172\.(1[6-9]|2\d|3[01])\./.test(host)) return false // 172.16/12
+    if (host.startsWith('169.254.')) return false // link-local
+    return true
+  } catch {
+    return false
+  }
+}, 'Avatar URL must be a valid https: URL')
+
 const patchSchema = z.object({
   bio: z.string().max(500).optional(),
-  avatarUrl: z.string().max(500).optional(),
+  avatarUrl: avatarUrlSchema.optional(),
   avatarFrame: z.enum(['none','gold','plus','supporter']).optional(),
   profileTheme: z.enum(['default','plus','supporter']).optional(),
   country: z.string().max(60).optional(),
-  languages: z.array(z.string()).optional(),
-  interests: z.array(z.string()).optional(),
+  languages: z.array(z.string().max(40)).max(20).optional(),
+  interests: z.array(z.string().max(40)).max(20).optional(),
   profileVisibility: z.enum(['public','friends','private']).optional(),
   dmPermission: z.enum(['everyone','friends','none']).optional(),
   showOnline: z.boolean().optional(),
@@ -22,7 +40,7 @@ const patchSchema = z.object({
   readReceipts: z.boolean().optional(),
   interfaceDensity: z.enum(['comfortable','compact']).optional(),
   reducedMotion: z.boolean().optional(),
-  locale: z.string().optional(),
+  locale: z.string().max(10).optional(),
 }).strict()
 
 export async function GET() {

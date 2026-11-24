@@ -7,8 +7,9 @@ import { cookies } from 'next/headers'
 import { db } from './db'
 
 const SESSION_COOKIE = 'os_session'
-const SESSION_TTL_MS = 1000 * 60 * 60 * 24 * 30 // 30 days
-const TOKEN_BYTES = 32
+const SESSION_TTL_MS = 1000 * 60 * 60 * 24 * 30 // 30 days absolute expiry
+const SESSION_IDLE_TIMEOUT_MS = 1000 * 60 * 60 * 24 * 7 // 7 days idle timeout
+const TOKEN_BYTES = 32 // 256 bits of entropy
 
 function sha256(value: string): string {
   return crypto.createHash('sha256').update(value).digest('hex')
@@ -141,7 +142,7 @@ export async function readSessionCookie(): Promise<string | undefined> {
   return store.get(SESSION_COOKIE)?.value
 }
 
-/** Validate session and return user; revokes expired sessions */
+/** Validate session and return user; revokes expired/idle sessions */
 export async function getSessionUser(request?: Request) {
   const token = await readSessionCookie()
   if (!token) return null
@@ -152,7 +153,14 @@ export async function getSessionUser(request?: Request) {
   })
   if (!session) return null
   if (session.revokedAt) return null
+  // Absolute expiry
   if (session.expiresAt.getTime() < Date.now()) {
+    await db.guestSession.update({ where: { id: session.id }, data: { revokedAt: new Date() } })
+    return null
+  }
+  // Idle timeout: if the session hasn't been used in SESSION_IDLE_TIMEOUT_MS, revoke it
+  const idleMs = Date.now() - session.lastUsedAt.getTime()
+  if (idleMs > SESSION_IDLE_TIMEOUT_MS) {
     await db.guestSession.update({ where: { id: session.id }, data: { revokedAt: new Date() } })
     return null
   }
@@ -171,15 +179,19 @@ export async function getSessionUser(request?: Request) {
       return { user: session.user, suspended: true }
     }
   }
-  // Bump lastSeenAt + lastUsedAt
-  await db.user.update({
-    where: { id: session.user.id },
-    data: { lastSeenAt: new Date() },
-  })
-  await db.guestSession.update({
-    where: { id: session.id },
-    data: { lastUsedAt: new Date() },
-  })
+  // Bump lastSeenAt + lastUsedAt (throttle to avoid 2 writes per request on hot paths)
+  const now = new Date()
+  // Only update if lastUsedAt is > 60s old to reduce DB write amplification
+  if (now.getTime() - session.lastUsedAt.getTime() > 60_000) {
+    await db.user.update({
+      where: { id: session.user.id },
+      data: { lastSeenAt: now },
+    })
+    await db.guestSession.update({
+      where: { id: session.id },
+      data: { lastUsedAt: now },
+    })
+  }
   return { user: session.user, suspended: false }
 }
 

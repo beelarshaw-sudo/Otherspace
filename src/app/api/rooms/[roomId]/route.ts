@@ -1,6 +1,9 @@
 /**
  * GET /api/rooms/[roomId] — room details with paginated message history
- * POST /api/rooms/[roomId]/messages — send message (REST fallback for socket)
+ *
+ * SECURITY: Requires authentication. For private rooms, verifies the caller
+ * is an active member. Returns 404 (not 403) for non-members to avoid
+ * existence disclosure.
  */
 import { NextRequest, NextResponse } from 'next/server'
 import { db } from '@/lib/db'
@@ -10,6 +13,10 @@ export async function GET(
   req: NextRequest,
   { params }: { params: Promise<{ roomId: string }> },
 ) {
+  const session = await getSessionUser()
+  if (!session) return NextResponse.json({ error: 'Unauthorized' }, { status: 401 })
+  const { user } = session
+
   const { roomId } = await params
   const cursor = req.nextUrl.searchParams.get('cursor')
   const limit = Math.min(50, Number(req.nextUrl.searchParams.get('limit') ?? 30))
@@ -24,6 +31,17 @@ export async function GET(
   })
   if (!room || room.status !== 'active') {
     return NextResponse.json({ error: 'Room not found' }, { status: 404 })
+  }
+  // SECURITY: Private rooms require membership verification (IDOR fix).
+  if (room.visibility === 'private') {
+    const membership = await db.roomMember.findUnique({
+      where: { roomId_userId: { roomId: room.id, userId: user.id } },
+    })
+    const isStaff = ['owner', 'admin', 'global_mod'].includes(user.role)
+    if (!membership && !isStaff) {
+      // Return 404 to avoid disclosing the room's existence
+      return NextResponse.json({ error: 'Room not found' }, { status: 404 })
+    }
   }
   // Paginated messages
   const messages = await db.message.findMany({
