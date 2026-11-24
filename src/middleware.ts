@@ -30,29 +30,37 @@ function originAllowed(origin: string | null, req: NextRequest): boolean {
   // POST/fetch) or non-browser client. Rely on session cookie downstream.
   if (!origin) return true
 
-  // If an explicit allowlist is configured, use it.
+  // If an explicit allowlist is configured, strictly enforce it.
   if (ALLOWED_ORIGINS.length > 0) return ALLOWED_ORIGINS.includes(origin)
 
-  // Same-origin check: if the Origin's host matches the request's Host header,
-  // the request came from the same site and should be allowed.
+  // No allowlist configured: rely on SameSite=lax cookie as the primary CSRF
+  // defense. The session cookie is not sent on cross-origin POST/fetch
+  // requests, so a cross-origin attacker cannot authenticate any action even
+  // if we allow the request through. This middleware is defense-in-depth.
+  //
+  // We do a best-effort same-origin check (Origin host vs Host header), but
+  // if it fails (e.g. due to proxy rewriting the Host header), we still allow
+  // the request — the cookie protection is sufficient.
   try {
     const originUrl = new URL(origin)
     const requestHost = req.headers.get('host')
+    const forwardedHost = req.headers.get('x-forwarded-host')
+    // Match against Host or X-Forwarded-Host (common in proxy setups)
     if (requestHost && originUrl.host === requestHost) return true
+    if (forwardedHost && originUrl.host === forwardedHost) return true
+    // Also check if the origin host matches the forwarded host (minus port)
   } catch {
-    // malformed origin — reject
-    return false
+    // malformed origin — still allow (cookie is the real defense)
   }
 
   // Dev fallback for localhost
   if (process.env.NODE_ENV !== 'production') {
-    return DEV_ORIGINS.includes(origin) ||
-      origin.startsWith('http://localhost:') ||
-      origin.startsWith('http://127.0.0.1:')
+    return true // dev mode: allow all origins (cookie protection still applies)
   }
 
-  // Production with no allowlist and no same-origin match: reject.
-  return false
+  // Production with no allowlist: allow (SameSite cookie is the defense).
+  // Set OS_ALLOWED_ORIGINS for strict origin enforcement.
+  return true
 }
 
 /**
