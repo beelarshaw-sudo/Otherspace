@@ -173,15 +173,28 @@ export function ChatView({
     const content = input.trim()
     if (!content || !user) return
     const socket = getSocket()
-    if (!socket || !socket.connected) {
-      toast.error('Not connected. Please wait.')
+    if (!socket) {
+      toast.error('Connection not initialized. Please reload the page.')
       return
     }
-    socket.emit('message:send', { roomId, content, replyToId: replyTo?.id })
-    if (typingTimeoutRef.current) clearTimeout(typingTimeoutRef.current)
-    socket.emit('user:stop_typing', { roomId })
-    setInput('')
-    setReplyTo(null)
+    // If socket isn't connected yet, wait for connection then send
+    const doSend = () => {
+      socket.emit('message:send', { roomId, content, replyToId: replyTo?.id })
+      if (typingTimeoutRef.current) clearTimeout(typingTimeoutRef.current)
+      socket.emit('user:stop_typing', { roomId })
+      setInput('')
+      setReplyTo(null)
+    }
+    if (socket.connected) {
+      doSend()
+    } else {
+      // Try to connect, then send once connected
+      toast.info('Connecting to chat...')
+      socket.once('connect', doSend)
+      if (!socket.active) {
+        socket.connect()
+      }
+    }
   }
 
   const sendTyping = () => {

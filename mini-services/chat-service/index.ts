@@ -956,6 +956,93 @@ io.on('connection', (socket: Socket) => {
 
   socket.join(`user:${auth.userId}`)
 
+  // ---- Poke / interactions ----
+
+  socket.on('poke:send', async (payload: { targetId: string; type?: string }) => {
+    const { targetId, type } = payload || {}
+    if (!targetId || typeof targetId !== 'string') return
+    const pokeType = ['poke', 'wave', 'highfive', 'nudge'].includes(type ?? '') ? type : 'poke'
+
+    // Rate limit
+    if (!rateLimit(`poke:${auth.userId}`, 10, 60_000)) {
+      socket.emit('error', { code: 'rate_limited', message: 'Too many interactions. Slow down.' })
+      return
+    }
+
+    // Check block
+    const blocked = await db.block.findUnique({
+      where: { initiatorId_targetId: { initiatorId: targetId, targetId: auth.userId } },
+    })
+    if (blocked) {
+      socket.emit('error', { code: 'blocked', message: 'You cannot interact with this user.' })
+      return
+    }
+
+    // Check existing unreturned poke
+    const existing = await db.poke.findUnique({
+      where: { fromId_toId: { fromId: auth.userId, toId: targetId } },
+    })
+
+    if (existing && !existing.returned) {
+      socket.emit('poke:failed', {
+        targetId,
+        message: `You already poked this user. Wait for them to poke back!`,
+      })
+      return
+    }
+
+    // Check if this is a poke-back
+    const incoming = await db.poke.findUnique({
+      where: { fromId_toId: { fromId: targetId, toId: auth.userId } },
+    })
+
+    let isPokeBack = false
+    if (incoming && !incoming.returned) {
+      await db.poke.update({ where: { id: incoming.id }, data: { returned: true } })
+      isPokeBack = true
+    }
+
+    // Upsert the poke
+    await db.poke.upsert({
+      where: { fromId_toId: { fromId: auth.userId, toId: targetId } },
+      create: { fromId: auth.userId, toId: targetId, type: pokeType },
+      update: { type: pokeType, returned: false, createdAt: new Date() },
+    })
+
+    // Deliver to the target in real-time
+    io.to(`user:${targetId}`).emit('poke:new', {
+      fromId: auth.userId,
+      fromNickname: auth.nickname,
+      type: pokeType,
+      isPokeBack,
+      timestamp: new Date().toISOString(),
+    })
+
+    // Also create a notification (for when they're offline)
+    const target = await db.user.findUnique({ where: { id: targetId }, select: { nickname: true } })
+    if (target) {
+      const action = pokeType === 'poke' ? 'poked' : pokeType === 'wave' ? 'waved at' : pokeType === 'highfive' ? 'high-fived' : 'nudged'
+      const emoji = pokeType === 'poke' ? '👉' : pokeType === 'wave' ? '👋' : pokeType === 'highfive' ? '🙌' : '🫳'
+      await db.notification.create({
+        data: {
+          userId: targetId,
+          type: 'poke',
+          title: `${auth.nickname} ${action} you! ${emoji}`,
+          actorId: auth.userId,
+          link: '#/messages',
+          metadata: JSON.stringify({ pokeType: pokeType, fromNickname: auth.nickname }),
+        },
+      })
+    }
+
+    // Confirm to sender
+    socket.emit('poke:sent', {
+      targetId,
+      type: pokeType,
+      isPokeBack,
+    })
+  })
+
   // ---- Disconnect ----
 
   socket.on('disconnect', () => {

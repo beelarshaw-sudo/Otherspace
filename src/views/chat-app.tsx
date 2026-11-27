@@ -1,6 +1,6 @@
 'use client'
 
-import { useEffect, useMemo, useState } from 'react'
+import { useEffect, useMemo, useState, useCallback } from 'react'
 import { useRouter } from '@/lib/router'
 import { useApp } from '@/lib/app-store'
 import { useT } from '@/lib/use-i18n'
@@ -13,8 +13,12 @@ import { Button } from '@/components/ui/button'
 import { ScrollArea } from '@/components/ui/scroll-area'
 import { Sheet, SheetContent, SheetTrigger } from '@/components/ui/sheet'
 import {
+  DropdownMenu, DropdownMenuContent, DropdownMenuItem, DropdownMenuSeparator, DropdownMenuTrigger,
+} from '@/components/ui/dropdown-menu'
+import {
   Home, Compass, MessageSquare, Users, Bell, User as UserIcon,
-  Crown, Settings, LogOut, Shield, Menu, Search, Hash, Sparkles
+  Crown, Settings, LogOut, Shield, Menu, Search, Hash, Sparkles,
+  MoreHorizontal, Send, Hand, Zap, HandHeart, BellRing,
 } from 'lucide-react'
 import { toast } from 'sonner'
 
@@ -40,6 +44,7 @@ export function ChatApp({ roomId }: { roomId?: string }) {
   const [unreadNotifs, setUnreadNotifs] = useState(0)
   const [unreadDMs, setUnreadDMs] = useState(0)
   const [incomingRequests, setIncomingRequests] = useState(0)
+  const [roomMembers, setRoomMembers] = useState<{ id: string; nickname: string; avatarUrl?: string | null; role?: string; membershipTier?: string }[]>([])
 
   // Load rooms
   useEffect(() => {
@@ -55,6 +60,11 @@ export function ChatApp({ roomId }: { roomId?: string }) {
       setActiveRoomId(rooms[0].id)
     }
   }, [rooms, activeRoomId])
+
+  // Clear online members when switching rooms
+  useEffect(() => {
+    setRoomMembers([])
+  }, [activeRoomId])
 
   // Keep URL in sync
   useEffect(() => {
@@ -98,22 +108,67 @@ export function ChatApp({ roomId }: { roomId?: string }) {
     }
     const onNotif = () => {
       setUnreadNotifs((n) => n + 1)
-      // Reload conversations count too
       loadUnread()
     }
+    // Room members update (online users in current room)
+    const onRoomMembers = (data: { roomId: string; members: { id: string; nickname: string }[] }) => {
+      setRoomMembers(data.members)
+    }
+    const onUserJoined = (data: { userId: string; nickname: string }) => {
+      setRoomMembers((prev) => {
+        if (prev.some((m) => m.id === data.userId)) return prev
+        return [...prev, { id: data.userId, nickname: data.nickname }]
+      })
+    }
+    const onUserLeft = (data: { userId: string }) => {
+      setRoomMembers((prev) => prev.filter((m) => m.id !== data.userId))
+    }
+    // Poke received
+    const onPoke = (data: { fromId: string; fromNickname: string; type: string; isPokeBack: boolean }) => {
+      const emoji = data.type === 'poke' ? '👉' : data.type === 'wave' ? '👋' : data.type === 'highfive' ? '🙌' : '🫳'
+      const action = data.type === 'poke' ? 'poked' : data.type === 'wave' ? 'waved at' : data.type === 'highfive' ? 'high-fived' : 'nudged'
+      toast(`${emoji} ${data.fromNickname} ${action} you!${data.isPokeBack ? ' (poke back!)' : ''}`, {
+        duration: 6000,
+        action: {
+          label: 'Poke back',
+          onClick: () => sendPoke(data.fromId, data.type),
+        },
+      })
+      setUnreadNotifs((n) => n + 1)
+    }
+    const onPokeSent = (data: { targetId: string; type: string; isPokeBack: boolean }) => {
+      const emoji = data.type === 'poke' ? '👉' : data.type === 'wave' ? '👋' : data.type === 'highfive' ? '🙌' : '🫳'
+      toast.success(`${emoji} ${data.isPokeBack ? 'Poked back!' : 'Sent!'}`)
+    }
+    const onPokeFailed = (data: { targetId: string; message: string }) => {
+      toast.error(data.message)
+    }
+
     socket.on('connect', onConnect)
     socket.on('disconnect', onDisconnect)
     socket.on('error', onError)
     socket.on('notification:new', onNotif)
     socket.on('dm:new', loadUnread)
+    socket.on('room:members', onRoomMembers)
+    socket.on('room:userJoined', onUserJoined)
+    socket.on('room:userLeft', onUserLeft)
+    socket.on('poke:new', onPoke)
+    socket.on('poke:sent', onPokeSent)
+    socket.on('poke:failed', onPokeFailed)
     return () => {
       socket.off('connect', onConnect)
       socket.off('disconnect', onDisconnect)
       socket.off('error', onError)
       socket.off('notification:new', onNotif)
       socket.off('dm:new', loadUnread)
+      socket.off('room:members', onRoomMembers)
+      socket.off('room:userJoined', onUserJoined)
+      socket.off('room:userLeft', onUserLeft)
+      socket.off('poke:new', onPoke)
+      socket.off('poke:sent', onPokeSent)
+      socket.off('poke:failed', onPokeFailed)
     }
-  }, [navigate])
+  }, [navigate, activeRoomId])
 
   // Online count poll (every 30s)
   useEffect(() => {
@@ -131,6 +186,26 @@ export function ChatApp({ roomId }: { roomId?: string }) {
     setUser(null)
     navigate({ name: 'landing' })
   }
+
+  const sendPoke = useCallback((targetId: string, type: string = 'poke') => {
+    const socket = getSocket()
+    if (socket && socket.connected) {
+      socket.emit('poke:send', { targetId, type })
+    } else {
+      // Fallback to REST API
+      fetch('/api/poke', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ targetId, type }),
+      })
+        .then((r) => r.json())
+        .then((d) => {
+          if (d.error) toast.error(d.error)
+          else toast.success(d.message ?? 'Sent!')
+        })
+        .catch(() => toast.error('Failed to send'))
+    }
+  }, [])
 
   const isAdmin = user && ['owner','admin','global_mod','support'].includes(user.role)
 
@@ -324,6 +399,80 @@ export function ChatApp({ roomId }: { roomId?: string }) {
               {t('nav.logout')}
             </button>
           </nav>
+
+          {/* Online users in current room */}
+          {activeRoomId && (
+            <div className="mt-2 pt-2 border-t border-white/5">
+              <div className="px-2 py-1 text-[10px] uppercase tracking-wider text-[#5C6478] font-semibold flex items-center justify-between">
+                <span>Online in room</span>
+                <span className="text-[#54C99A]">{roomMembers.filter((m) => m.id !== user.id).length}</span>
+              </div>
+              <div className="px-1 pb-1 space-y-0.5 max-h-48 overflow-y-auto os-scroll">
+                {roomMembers.filter((m) => m.id !== user.id).length === 0 ? (
+                  <div className="px-2 py-2 text-[11px] text-[#5C6478] text-center">You're the only one here</div>
+                ) : roomMembers
+                  .filter((m) => m.id !== user.id)
+                  .map((m) => (
+                    <DropdownMenu key={m.id}>
+                      <DropdownMenuTrigger asChild>
+                        <button className="w-full flex items-center gap-2 px-2 py-1.5 rounded hover:bg-white/5 transition text-left group">
+                          <span className="os-presence-dot" style={{ width: 6, height: 6 }} />
+                          <Avatar nickname={m.nickname} url={m.avatarUrl} size={22} />
+                          <span className="text-xs text-[#D3D8E0] truncate flex-1">{m.nickname}</span>
+                          <MoreHorizontal className="h-3 w-3 text-[#5C6478] opacity-0 group-hover:opacity-100 transition" />
+                        </button>
+                      </DropdownMenuTrigger>
+                      <DropdownMenuContent align="end" className="bg-[#141820] border-white/10 w-48">
+                        <DropdownMenuItem
+                          className="text-[#D3D8E0] focus:bg-white/5 cursor-pointer"
+                          onClick={() => navigate({ name: 'messages' })}
+                        >
+                          <Send className="h-3.5 w-3.5 mr-2 text-[#9BC9EB]" />
+                          Send message
+                        </DropdownMenuItem>
+                        <DropdownMenuItem
+                          className="text-[#D3D8E0] focus:bg-white/5 cursor-pointer"
+                          onClick={() => sendPoke(m.id, 'poke')}
+                        >
+                          <Zap className="h-3.5 w-3.5 mr-2 text-[#B9A78D]" />
+                          Poke
+                        </DropdownMenuItem>
+                        <DropdownMenuItem
+                          className="text-[#D3D8E0] focus:bg-white/5 cursor-pointer"
+                          onClick={() => sendPoke(m.id, 'wave')}
+                        >
+                          <Hand className="h-3.5 w-3.5 mr-2 text-[#9BC9EB]" />
+                          Wave
+                        </DropdownMenuItem>
+                        <DropdownMenuItem
+                          className="text-[#D3D8E0] focus:bg-white/5 cursor-pointer"
+                          onClick={() => sendPoke(m.id, 'highfive')}
+                        >
+                          <HandHeart className="h-3.5 w-3.5 mr-2 text-[#54C99A]" />
+                          High-five
+                        </DropdownMenuItem>
+                        <DropdownMenuItem
+                          className="text-[#D3D8E0] focus:bg-white/5 cursor-pointer"
+                          onClick={() => sendPoke(m.id, 'nudge')}
+                        >
+                          <BellRing className="h-3.5 w-3.5 mr-2 text-[#B9A78D]" />
+                          Nudge
+                        </DropdownMenuItem>
+                        <DropdownMenuSeparator className="bg-white/5" />
+                        <DropdownMenuItem
+                          className="text-[#D3D8E0] focus:bg-white/5 cursor-pointer"
+                          onClick={() => navigate({ name: 'profile', nickname: m.nickname })}
+                        >
+                          <UserIcon className="h-3.5 w-3.5 mr-2" />
+                          View profile
+                        </DropdownMenuItem>
+                      </DropdownMenuContent>
+                    </DropdownMenu>
+                  ))
+                }
+              </div>
+            </div>
+          )}
         </ScrollArea>
         {/* Current user card */}
         <div className="p-3 border-t border-white/5">

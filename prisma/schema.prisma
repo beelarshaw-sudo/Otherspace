@@ -90,6 +90,8 @@ model User {
   subscriptions     Subscription[]
   auditLogs         AdminAuditLog[]
   reactions         MessageReaction[]
+  pokesSent         Poke[]                @relation("PokeFrom")
+  pokesReceived     Poke[]                @relation("PokeTo")
 }
 
 model GuestSession {
@@ -322,6 +324,20 @@ model Mute {
   createdAt    DateTime @default(now())
 
   @@unique([initiatorId, targetId, scope])
+}
+
+model Poke {
+  id           String   @id @default(cuid())
+  fromId       String
+  from         User     @relation("PokeFrom", fields: [fromId], references: [id], onDelete: Cascade)
+  toId         String
+  to           User     @relation("PokeTo", fields: [toId], references: [id], onDelete: Cascade)
+  type         String   @default("poke") // poke | wave | highfive | nudge
+  returned     Boolean  @default(false) // true when the target pokes back
+  createdAt    DateTime @default(now())
+
+  @@unique([fromId, toId]) // only one active poke per pair; reset when returned
+  @@index([toId, returned])
 }
 
 model Notification {
