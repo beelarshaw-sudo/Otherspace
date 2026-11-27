@@ -3,6 +3,7 @@ import { Inter, Manrope } from "next/font/google";
 import "./globals.css";
 import { Toaster } from "@/components/ui/toaster";
 import { Toaster as SonnerToaster } from "@/components/ui/sonner";
+import { SourceProtection } from "@/views/components/source-protection";
 
 const inter = Inter({
   variable: "--font-inter",
@@ -51,7 +52,9 @@ export default function RootLayout({
         <div className="os-ambient" aria-hidden>
           <div className="os-grid-overlay" />
         </div>
-        {children}
+        <SourceProtection>
+          {children}
+        </SourceProtection>
         <Toaster />
         <SonnerToaster position="bottom-right" theme="dark" />
       </body>
