@@ -241,12 +241,349 @@ io.use(async (socket, next) => {
   }
 })
 
+// ============================================================================
+// CHAT COMMANDS — server-side processing
+// Messages starting with ! are commands. Results are sent as system messages.
+// ============================================================================
+
+interface CommandContext {
+  auth: SocketAuth
+  roomId: string
+  socket: Socket
+  db: PrismaClient
+  presence: {
+    roomUsers: Map<string, Set<string>>
+    getRoomOnlineUserIds: (roomId: string) => string[]
+  }
+}
+
+/** Send a system message visible only to the requesting user */
+async function replyPrivate(ctx: CommandContext, content: string) {
+  const msg = await ctx.db.message.create({
+    data: {
+      roomId: ctx.roomId,
+      senderId: ctx.auth.userId,
+      content,
+      type: 'system',
+    },
+  })
+  ctx.socket.emit('message:new', {
+    id: msg.id,
+    roomId: ctx.roomId,
+    senderId: ctx.auth.userId,
+    sender: { id: ctx.auth.userId, nickname: 'System' },
+    content: msg.content,
+    type: 'system',
+    createdAt: msg.createdAt,
+  })
+}
+
+/** Send a system message visible to the entire room */
+async function replyPublic(ctx: CommandContext, content: string) {
+  const msg = await ctx.db.message.create({
+    data: {
+      roomId: ctx.roomId,
+      senderId: ctx.auth.userId,
+      content,
+      type: 'system',
+    },
+  })
+  io.to(`room:${ctx.roomId}`).emit('message:new', {
+    id: msg.id,
+    roomId: ctx.roomId,
+    senderId: ctx.auth.userId,
+    sender: { id: ctx.auth.userId, nickname: 'System' },
+    content: msg.content,
+    type: 'system',
+    createdAt: msg.createdAt,
+  })
+}
+
+const EIGHT_BALL_RESPONSES = [
+  'It is certain.', 'Without a doubt.', 'Yes, definitely.', 'You may rely on it.',
+  'Most likely.', 'Outlook good.', 'Yes.', 'Signs point to yes.',
+  'Reply hazy, try again.', 'Ask again later.', 'Better not tell you now.',
+  'Cannot predict now.', 'Concentrate and ask again.',
+  "Don't count on it.", 'My reply is no.', 'My sources say no.',
+  'Outlook not so good.', 'Very doubtful.',
+]
+
+const FUN_FACTS = [
+  'The human brain processes images 60,000 times faster than text.',
+  'A day on Venus is longer than its year.',
+  'Octopuses have three hearts and blue blood.',
+  'The first computer bug was an actual moth found in a relay in 1947.',
+  'Honey never spoils. Archaeologists have found 3,000-year-old honey still edible.',
+  'A group of flamingos is called a "flamboyance".',
+  'The Milky Way galaxy is estimated to contain 100-400 billion stars.',
+  'Bananas are berries, but strawberries are not.',
+  'The shortest war in history lasted 38 minutes (Anglo-Zanzibar War, 1896).',
+  'Sharks existed before trees. Sharks: 400M years ago. Trees: 350M years ago.',
+]
+
+const QUOTES = [
+  'The world is closer than you think. — OTHERSPACE',
+  'We are all made of stardust. — Carl Sagan',
+  'The only way to do great work is to love what you do. — Steve Jobs',
+  'In the middle of difficulty lies opportunity. — Albert Einstein',
+  'Be the change you wish to see in the world. — Mahatma Gandhi',
+  'The best time to plant a tree was 20 years ago. The second best time is now.',
+  'Not all those who wander are lost. — J.R.R. Tolkien',
+  'Stay hungry, stay foolish. — Stewart Brand',
+]
+
+/** Process a chat command */
+async function processCommand(raw: string, ctx: CommandContext) {
+  const parts = raw.slice(1).trim().split(/\s+/)
+  const cmd = parts[0].toLowerCase()
+  const args = parts.slice(1)
+
+  switch (cmd) {
+
+    // === INFORMATIONAL COMMANDS (private reply) ===
+
+    case 'help': {
+      const helpText = [
+        'OTHERSPACE Commands:',
+        '',
+        'Informational:',
+        '  !seen [nick]     — when was this user last online',
+        '  !nicks [nick]    — other nicknames linked to this account',
+        '  !whoami          — your session info',
+        '  !since           — how long you have been connected',
+        '  !help            — this list',
+        '',
+        'Social:',
+        '  !online          — who is in this room now',
+        '  !rooms           — active rooms',
+        '  !stats           — platform statistics',
+        '',
+        'Fun:',
+        '  !roll [max]      — roll a dice (default 6)',
+        '  !flip            — flip a coin',
+        '  !pick [a] [b]..  — random choice',
+        '  !8ball [question]— magic 8-ball',
+        '  !time [tz]       — current time',
+        '  !ping            — latency check',
+        '  !fact            — random fun fact',
+        '  !quote           — inspirational quote',
+      ].join('\n')
+      await replyPrivate(ctx, helpText)
+      return
+    }
+
+    case 'whoami': {
+      const u = await ctx.db.user.findUnique({
+        where: { id: ctx.auth.userId },
+        select: { id: true, nickname: true, accountType: true, role: true, membershipTier: true, createdAt: true, lastSeenAt: true, country: true, languages: true },
+      })
+      if (!u) { await replyPrivate(ctx, 'Session not found.'); return }
+      const langs = u.languages ? JSON.parse(u.languages) : []
+      await replyPrivate(ctx, [
+        `You are: ${u.nickname}`,
+        `Account: ${u.accountType}`,
+        `Role: ${u.role}`,
+        `Membership: ${u.membershipTier}`,
+        `Joined: ${u.createdAt.toISOString()}`,
+        `Last active: ${u.lastSeenAt.toISOString()}`,
+        u.country ? `Country: ${u.country}` : '',
+        langs.length ? `Languages: ${langs.join(', ')}` : '',
+        `Internal ID: ${u.id}`,
+      ].filter(Boolean).join('\n'))
+      return
+    }
+
+    case 'seen': {
+      const nick = args[0]
+      if (!nick) { await replyPrivate(ctx, 'Usage: !seen [nickname]'); return }
+      const normalized = nick.trim().toLowerCase()
+      const target = await ctx.db.user.findUnique({
+        where: { normalizedNick: normalized },
+        select: { nickname: true, lastSeenAt: true, showLastSeen: true, status: true },
+      })
+      if (!target) { await replyPrivate(ctx, `User "${nick}" not found.`); return }
+      if (!target.showLastSeen) {
+        await replyPrivate(ctx, `${target.nickname} has hidden their last-seen status.`)
+        return
+      }
+      const now = Date.now()
+      const diff = now - target.lastSeenAt.getTime()
+      const isOnline = diff < 90_000 // within 90 seconds = online
+      if (isOnline) {
+        await replyPrivate(ctx, `${target.nickname} is online right now.`)
+      } else {
+        const mins = Math.floor(diff / 60_000)
+        const hours = Math.floor(mins / 60)
+        const days = Math.floor(hours / 24)
+        let timeStr: string
+        if (days > 0) timeStr = `${days} day${days > 1 ? 's' : ''} ago`
+        else if (hours > 0) timeStr = `${hours} hour${hours > 1 ? 's' : ''} ago`
+        else if (mins > 0) timeStr = `${mins} minute${mins > 1 ? 's' : ''} ago`
+        else timeStr = 'just now'
+        await replyPrivate(ctx, `${target.nickname} was last seen ${timeStr} (${target.lastSeenAt.toISOString()}).`)
+      }
+      return
+    }
+
+    case 'nicks': {
+      const nick = args[0]
+      if (!nick) { await replyPrivate(ctx, 'Usage: !nicks [nickname]'); return }
+      const normalized = nick.trim().toLowerCase()
+      const target = await ctx.db.user.findUnique({
+        where: { normalizedNick: normalized },
+        select: { id: true, nickname: true, accountType: true, email: true },
+      })
+      if (!target) { await replyPrivate(ctx, `User "${nick}" not found.`); return }
+
+      // For registered users, check if they have reserved nicknames
+      const reserved = await ctx.db.nickname.findMany({
+        where: { reservedBy: target.id, isReserved: true },
+        select: { nickname: true },
+      })
+
+      if (target.accountType === 'guest') {
+        await replyPrivate(ctx, `${target.nickname} is a guest session. Guest sessions are temporary and not linked to other nicknames.`)
+      } else if (reserved.length > 0) {
+        await replyPrivate(ctx, `${target.nickname} (registered account) has reserved nickname(s): ${reserved.map(r => r.nickname).join(', ')}`)
+      } else {
+        await replyPrivate(ctx, `${target.nickname} is a registered account with one nickname. No alternate nicknames found.`)
+      }
+      return
+    }
+
+    case 'since': {
+      const connectedAt = (ctx.socket.data as any).connectedAt as number | undefined
+      if (!connectedAt) { await replyPrivate(ctx, 'Could not determine connection time.'); return }
+      const diff = Date.now() - connectedAt
+      const secs = Math.floor(diff / 1000)
+      const mins = Math.floor(secs / 60)
+      const hours = Math.floor(mins / 60)
+      await replyPrivate(ctx, `You have been connected for ${hours > 0 ? `${hours}h ` : ''}${mins % 60}m ${secs % 60}s.`)
+      return
+    }
+
+    // === SOCIAL COMMANDS (public reply) ===
+
+    case 'online': {
+      const onlineIds = ctx.presence.getRoomOnlineUserIds(ctx.roomId)
+      const onlineUsers = await ctx.db.user.findMany({
+        where: { id: { in: onlineIds } },
+        select: { id: true, nickname: true, membershipTier: true, role: true },
+      })
+      if (onlineUsers.length === 0) {
+        await replyPublic(ctx, `No one is online in this room.`)
+      } else {
+        const list = onlineUsers.map(u => {
+          const badge = u.role !== 'user' ? ` [${u.role}]` : ''
+          const tier = u.membershipTier !== 'free' ? ` (${u.membershipTier})` : ''
+          return `${u.nickname}${badge}${tier}`
+        }).join(', ')
+        await replyPublic(ctx, `Online in this room (${onlineUsers.length}): ${list}`)
+      }
+      return
+    }
+
+    case 'rooms': {
+      const rooms = await ctx.db.room.findMany({
+        where: { status: 'active', visibility: 'public' },
+        select: { name: true, _count: { select: { members: true } } },
+        take: 15,
+        orderBy: { updatedAt: 'desc' },
+      })
+      const list = rooms.map(r => `${r.name} (${r._count.members})`).join(', ')
+      await replyPrivate(ctx, `Active rooms: ${list}`)
+      return
+    }
+
+    case 'stats': {
+      const now = Date.now()
+      const fiveMinAgo = new Date(now - 5 * 60 * 1000)
+      const [online, totalRooms, totalUsers, totalMessages] = await Promise.all([
+        ctx.db.user.count({ where: { lastSeenAt: { gte: fiveMinAgo }, status: 'active' } }),
+        ctx.db.room.count({ where: { status: 'active', visibility: 'public' } }),
+        ctx.db.user.count({ where: { status: { not: 'deleted' } } }),
+        ctx.db.message.count(),
+      ])
+      await replyPublic(ctx, `OTHERSPACE stats: ${online} online, ${totalRooms} rooms, ${totalUsers} users, ${totalMessages} messages sent.`)
+      return
+    }
+
+    // === FUN COMMANDS (public reply) ===
+
+    case 'roll': {
+      const max = args[0] ? parseInt(args[0], 10) : 6
+      const safeMax = isNaN(max) || max < 2 ? 6 : Math.min(max, 10000)
+      const result = Math.floor(Math.random() * safeMax) + 1
+      await replyPublic(ctx, `${ctx.auth.nickname} rolled a ${result} (d${safeMax}).`)
+      return
+    }
+
+    case 'flip': {
+      const result = Math.random() < 0.5 ? 'Heads' : 'Tails'
+      await replyPublic(ctx, `${ctx.auth.nickname} flipped a coin: ${result}.`)
+      return
+    }
+
+    case 'pick': {
+      if (args.length < 2) { await replyPrivate(ctx, 'Usage: !pick [option1] [option2] ... (min 2)'); return }
+      const choice = args[Math.floor(Math.random() * args.length)]
+      await replyPublic(ctx, `${ctx.auth.nickname} asked to pick between ${args.join(', ')} — result: ${choice}.`)
+      return
+    }
+
+    case '8ball': {
+      const question = args.join(' ')
+      if (!question) { await replyPrivate(ctx, 'Usage: !8ball [your question]'); return }
+      const answer = EIGHT_BALL_RESPONSES[Math.floor(Math.random() * EIGHT_BALL_RESPONSES.length)]
+      await replyPublic(ctx, `${ctx.auth.nickname} asked: "${question}" — Magic 8-Ball says: ${answer}`)
+      return
+    }
+
+    case 'time': {
+      const tz = args[0]
+      try {
+        const now = new Date()
+        const timeStr = tz
+          ? now.toLocaleTimeString('en-US', { timeZone: tz, hour: '2-digit', minute: '2-digit', second: '2-digit' })
+          : now.toLocaleTimeString('en-US', { hour: '2-digit', minute: '2-digit', second: '2-digit' })
+        await replyPublic(ctx, `${ctx.auth.nickname} checked the time: ${timeStr}${tz ? ` (${tz})` : ' (UTC)'}`)
+      } catch {
+        await replyPrivate(ctx, `Invalid timezone. Try: !time America/New_York, !time Asia/Tokyo, etc.`)
+      }
+      return
+    }
+
+    case 'ping': {
+      const start = Date.now()
+      await replyPrivate(ctx, `Pong! Latency: ${Date.now() - start}ms`)
+      return
+    }
+
+    case 'fact': {
+      const fact = FUN_FACTS[Math.floor(Math.random() * FUN_FACTS.length)]
+      await replyPublic(ctx, `Fun fact: ${fact}`)
+      return
+    }
+
+    case 'quote': {
+      const quote = QUOTES[Math.floor(Math.random() * QUOTES.length)]
+      await replyPublic(ctx, `Quote: ${quote}`)
+      return
+    }
+
+    default: {
+      await replyPrivate(ctx, `Unknown command: !${cmd}. Type !help for available commands.`)
+    }
+  }
+}
+
 io.on('connection', (socket: Socket) => {
   const auth = (socket.data as any).auth as SocketAuth
   if (!auth) {
     socket.disconnect(true)
     return
   }
+  ;(socket.data as any).connectedAt = Date.now()
   setOnline(auth)
   console.log(`[OTHERSPACE] ${auth.nickname} connected (${auth.userId})`)
 
@@ -359,6 +696,30 @@ io.on('connection', (socket: Socket) => {
       socket.emit('error', { code: 'rate_limited', message: 'Slow down — too many messages' })
       return
     }
+
+    // === COMMAND PROCESSING ===
+    // Messages starting with ! are treated as commands.
+    // Commands are processed server-side and return a system reply.
+    if (content.trim().startsWith('!')) {
+      // Commands don't count toward duplicate detection
+      // but DO require room membership
+      const membership = await db.roomMember.findUnique({
+        where: { roomId_userId: { roomId, userId: auth.userId } },
+      })
+      if (!membership) {
+        socket.emit('error', { code: 'not_member', message: 'You must join the room first' })
+        return
+      }
+      await processCommand(content.trim(), {
+        auth,
+        roomId,
+        socket,
+        db,
+        presence: { roomUsers, getRoomOnlineUserIds },
+      })
+      return
+    }
+
     if (isDuplicate(`${auth.userId}:room:${roomId}`, content)) {
       socket.emit('error', { code: 'duplicate', message: 'Duplicate message' })
       return

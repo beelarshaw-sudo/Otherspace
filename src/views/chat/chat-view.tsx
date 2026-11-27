@@ -447,7 +447,13 @@ export function ChatView({
             </div>
             <div className="mt-1 text-[10px] text-[#5C6478] flex items-center justify-between">
               <span>{input.length}/2000</span>
-              <span>Enter to send · Shift+Enter for newline</span>
+              <span>
+                {input.startsWith('!') ? (
+                  <span className="text-[#9BC9EB]">Command mode — type !help for commands</span>
+                ) : (
+                  <>Enter to send · Shift+Enter for newline · <button onClick={() => setInput('!help')} className="text-[#9BC9EB] hover:underline">!help</button> for commands</>
+                )}
+              </span>
             </div>
           </div>
         </div>
