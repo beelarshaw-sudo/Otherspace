@@ -252,18 +252,18 @@ export function ChatView({
     <>
       <header className="flex items-center justify-between h-14 px-3 sm:px-4 border-b border-white/5 os-glass-strong">
         <div className="flex items-center gap-2 min-w-0">
-          <div className="w-8 h-8 rounded-md bg-gradient-to-br from-[#8B7CFF] to-[#43D9FF] flex items-center justify-center shrink-0">
-            <Hash className="h-4 w-4 text-[#080B12]" />
+          <div className="w-8 h-8 rounded-md bg-gradient-to-br [#9BC9EB] flex items-center justify-center shrink-0">
+            <Hash className="h-4 w-4 text-[#090B0F]" />
           </div>
           <div className="min-w-0">
             <div className="font-semibold text-white text-sm truncate flex items-center gap-1.5">
               {roomInfo.name}
-              {roomInfo.isOfficial && <span className="text-[9px] text-[#43D9FF] px-1.5 py-0.5 rounded bg-[#43D9FF]/10">OFFICIAL</span>}
+              {roomInfo.isOfficial && <span className="text-[9px] text-[#9BC9EB] px-1.5 py-0.5 rounded bg-[#9BC9EB]/10">OFFICIAL</span>}
             </div>
-            <div className="text-[11px] text-[#919BB0] truncate">{roomInfo.memberCount} members · {onlineMembers.length} online</div>
+            <div className="text-[11px] text-[#8D98A8] truncate">{roomInfo.memberCount} members · {onlineMembers.length} online</div>
           </div>
         </div>
-        <Button variant="ghost" size="icon" className="h-9 w-9 text-[#919BB0]" onClick={() => setShowRightPanel((v) => !v)}>
+        <Button variant="ghost" size="icon" className="h-9 w-9 text-[#8D98A8]" onClick={() => setShowRightPanel((v) => !v)}>
           <Users className="h-4 w-4" />
         </Button>
       </header>
@@ -271,12 +271,12 @@ export function ChatView({
       <div className="flex-1 flex overflow-hidden">
         <div className="flex-1 flex flex-col min-w-0">
           {roomInfo.announcements[0] && (
-            <div className="px-4 py-2 bg-gradient-to-r from-[#8B7CFF]/10 to-[#43D9FF]/10 border-b border-white/5">
+            <div className="px-4 py-2 bg-gradient-to-r from-[#9BC9EB]/10 to-[#9BC9EB]/10 border-b border-white/5">
               <div className="flex items-start gap-2 text-xs">
-                <Pin className="h-3 w-3 text-[#43D9FF] mt-0.5 shrink-0" />
+                <Pin className="h-3 w-3 text-[#9BC9EB] mt-0.5 shrink-0" />
                 <div className="min-w-0">
-                  <div className="font-semibold text-[#43D9FF]">{roomInfo.announcements[0].title}</div>
-                  <div className="text-[#919BB0]">{roomInfo.announcements[0].body}</div>
+                  <div className="font-semibold text-[#9BC9EB]">{roomInfo.announcements[0].title}</div>
+                  <div className="text-[#8D98A8]">{roomInfo.announcements[0].body}</div>
                 </div>
               </div>
             </div>
@@ -284,7 +284,7 @@ export function ChatView({
 
           <div ref={feedRef} className="flex-1 overflow-y-auto os-scroll px-3 sm:px-4 py-4 space-y-1">
             {messages.length === 0 ? (
-              <div className="flex items-center justify-center h-full text-center text-[#919BB0]">
+              <div className="flex items-center justify-center h-full text-center text-[#8D98A8]">
                 <div>
                   <Sparkles className="h-8 w-8 mx-auto mb-2 opacity-50" />
                   <p>{t('chat.empty')}</p>
@@ -329,11 +329,11 @@ export function ChatView({
                       ) : (
                         <>
                           {msg.replyToId && (
-                            <div className="text-[11px] text-[#919BB0] border-l-2 border-[#43D9FF]/40 pl-2 mb-0.5 truncate">
+                            <div className="text-[11px] text-[#8D98A8] border-l-2 border-[#9BC9EB]/40 pl-2 mb-0.5 truncate">
                               {messages.find((m) => m.id === msg.replyToId)?.content.slice(0, 100) ?? 'Reply'}
                             </div>
                           )}
-                          <div className="text-sm text-[#F3F5FA] break-words whitespace-pre-wrap">
+                          <div className="text-sm text-[#D3D8E0] break-words whitespace-pre-wrap">
                             {msg.content}
                             {msg.editedAt && <span className="text-[10px] text-[#5C6478] ml-1">({t('chat.edited')})</span>}
                           </div>
@@ -344,7 +344,7 @@ export function ChatView({
                       <div className="opacity-0 group-hover:opacity-100 transition flex items-center gap-0.5 self-start mt-0.5">
                         <Popover>
                           <PopoverTrigger asChild>
-                            <button className="h-7 w-7 flex items-center justify-center text-[#919BB0] hover:text-white hover:bg-white/5 rounded">
+                            <button className="h-7 w-7 flex items-center justify-center text-[#8D98A8] hover:text-white hover:bg-white/5 rounded">
                               <Smile className="h-3.5 w-3.5" />
                             </button>
                           </PopoverTrigger>
@@ -358,12 +358,12 @@ export function ChatView({
                             </div>
                           </PopoverContent>
                         </Popover>
-                        <button onClick={() => setReplyTo(msg)} className="h-7 w-7 flex items-center justify-center text-[#919BB0] hover:text-white hover:bg-white/5 rounded">
+                        <button onClick={() => setReplyTo(msg)} className="h-7 w-7 flex items-center justify-center text-[#8D98A8] hover:text-white hover:bg-white/5 rounded">
                           <Reply className="h-3.5 w-3.5 os-flip" />
                         </button>
                         <DropdownMenu>
                           <DropdownMenuTrigger asChild>
-                            <button className="h-7 w-7 flex items-center justify-center text-[#919BB0] hover:text-white hover:bg-white/5 rounded">
+                            <button className="h-7 w-7 flex items-center justify-center text-[#8D98A8] hover:text-white hover:bg-white/5 rounded">
                               <MoreHorizontal className="h-3.5 w-3.5" />
                             </button>
                           </DropdownMenuTrigger>
@@ -374,12 +374,12 @@ export function ChatView({
                               </DropdownMenuItem>
                             )}
                             {(isOwn || isModerator) && (
-                              <DropdownMenuItem onClick={() => deleteMessage(msg)} className="text-[#FF647C] focus:bg-[#FF647C]/10 cursor-pointer">
+                              <DropdownMenuItem onClick={() => deleteMessage(msg)} className="text-[#E47B7B] focus:bg-[#E47B7B]/10 cursor-pointer">
                                 <Trash2 className="h-3.5 w-3.5 mr-2" /> {t('chat.delete')}
                               </DropdownMenuItem>
                             )}
                             {!isOwn && (
-                              <DropdownMenuItem onClick={() => reportMessage(msg)} className="text-[#F4B85B] focus:bg-[#F4B85B]/10 cursor-pointer">
+                              <DropdownMenuItem onClick={() => reportMessage(msg)} className="text-[#B9A78D] focus:bg-[#B9A78D]/10 cursor-pointer">
                                 <Flag className="h-3.5 w-3.5 mr-2" /> {t('chat.report')}
                               </DropdownMenuItem>
                             )}
@@ -392,7 +392,7 @@ export function ChatView({
               })
             )}
             {typingList.length > 0 && (
-              <div className="flex items-center gap-2 px-2 py-1 text-[11px] text-[#919BB0]">
+              <div className="flex items-center gap-2 px-2 py-1 text-[11px] text-[#8D98A8]">
                 <div className="flex items-center gap-0.5">
                   <span className="os-typing-dot" />
                   <span className="os-typing-dot" />
@@ -409,16 +409,16 @@ export function ChatView({
             {replyTo && (
               <div className="mb-2 flex items-center justify-between gap-2 text-xs bg-white/5 px-2 py-1.5 rounded-md">
                 <div className="min-w-0 flex-1">
-                  <span className="text-[#43D9FF]">Replying to {replyTo.sender.nickname}: </span>
-                  <span className="text-[#919BB0] truncate">{replyTo.content.slice(0, 80)}</span>
+                  <span className="text-[#9BC9EB]">Replying to {replyTo.sender.nickname}: </span>
+                  <span className="text-[#8D98A8] truncate">{replyTo.content.slice(0, 80)}</span>
                 </div>
-                <button onClick={() => setReplyTo(null)} className="text-[#919BB0] hover:text-white">✕</button>
+                <button onClick={() => setReplyTo(null)} className="text-[#8D98A8] hover:text-white">✕</button>
               </div>
             )}
             {editingId && (
-              <div className="mb-2 flex items-center justify-between gap-2 text-xs bg-[#F4B85B]/10 px-2 py-1.5 rounded-md">
-                <span className="text-[#F4B85B]">Editing message</span>
-                <button onClick={() => { setEditingId(null); setInput('') }} className="text-[#919BB0] hover:text-white">Cancel</button>
+              <div className="mb-2 flex items-center justify-between gap-2 text-xs bg-[#B9A78D]/10 px-2 py-1.5 rounded-md">
+                <span className="text-[#B9A78D]">Editing message</span>
+                <button onClick={() => { setEditingId(null); setInput('') }} className="text-[#8D98A8] hover:text-white">Cancel</button>
               </div>
             )}
             <div className="flex items-end gap-2">
@@ -434,13 +434,13 @@ export function ChatView({
                 }}
                 placeholder={t('chat.placeholder')}
                 maxLength={2000}
-                className="bg-[#0B0F18] border-white/10 text-white placeholder:text-[#5C6478] focus-visible:border-[#8B7CFF] focus-visible:ring-[#8B7CFF]/30 resize-none min-h-[44px]"
+                className="bg-[#0B0F18] border-white/10 text-white placeholder:text-[#5C6478] focus-visible:border-[#9BC9EB] focus-visible:ring-[#9BC9EB]/30 resize-none min-h-[44px]"
               />
               <Button
                 size="icon"
                 onClick={editingId ? submitEdit : sendMessage}
                 disabled={!input.trim()}
-                className="bg-gradient-to-br from-[#8B7CFF] to-[#43D9FF] text-[#080B12] hover:opacity-90 h-11 w-11 shrink-0"
+                className="bg-gradient-to-br [#9BC9EB] text-[#090B0F] hover:opacity-90 h-11 w-11 shrink-0"
               >
                 <Send className="h-4 w-4 os-flip" />
               </Button>
@@ -460,7 +460,7 @@ export function ChatView({
                   <h3 className="text-[10px] uppercase tracking-wider text-[#5C6478] font-semibold mb-2 flex items-center gap-1">
                     <Info className="h-3 w-3" /> {t('chat.info')}
                   </h3>
-                  <p className="text-xs text-[#919BB0] leading-relaxed">{roomInfo.description}</p>
+                  <p className="text-xs text-[#8D98A8] leading-relaxed">{roomInfo.description}</p>
                 </div>
                 <div>
                   <h3 className="text-[10px] uppercase tracking-wider text-[#5C6478] font-semibold mb-2 flex items-center gap-1">
@@ -473,7 +473,7 @@ export function ChatView({
                       onlineMembers.map((m) => (
                         <div key={m.id} className="flex items-center gap-2 px-1.5 py-1 rounded hover:bg-white/5">
                           <span className="os-presence-dot" style={{ width: 6, height: 6 }} />
-                          <span className="text-xs text-[#F3F5FA] truncate">{m.nickname}</span>
+                          <span className="text-xs text-[#D3D8E0] truncate">{m.nickname}</span>
                         </div>
                       ))
                     )}
@@ -487,8 +487,8 @@ export function ChatView({
                     <div className="space-y-1">
                       {roomInfo.moderators.map((m) => (
                         <div key={m.userId} className="flex items-center gap-2 px-1.5 py-1">
-                          <span className="text-xs text-[#F3F5FA]">{m.nickname}</span>
-                          <span className="text-[9px] text-[#43D9FF] uppercase">{m.scope}</span>
+                          <span className="text-xs text-[#D3D8E0]">{m.nickname}</span>
+                          <span className="text-[9px] text-[#9BC9EB] uppercase">{m.scope}</span>
                         </div>
                       ))}
                     </div>
@@ -505,8 +505,8 @@ export function ChatView({
                         onClick={() => onSelectRoom(r.id)}
                         className="w-full flex items-center gap-2 px-1.5 py-1.5 rounded hover:bg-white/5 text-left transition"
                       >
-                        <Hash className="h-3 w-3 text-[#43D9FF]/60 shrink-0" />
-                        <span className="text-xs text-[#919BB0] hover:text-white truncate">{r.name}</span>
+                        <Hash className="h-3 w-3 text-[#9BC9EB]/60 shrink-0" />
+                        <span className="text-xs text-[#8D98A8] hover:text-white truncate">{r.name}</span>
                       </button>
                     ))}
                   </div>

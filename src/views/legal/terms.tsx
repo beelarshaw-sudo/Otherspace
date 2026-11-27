@@ -80,14 +80,14 @@ export function TermsView() {
     <div className="min-h-screen flex flex-col">
       <header className="sticky top-0 z-30 os-glass-strong border-b border-white/5">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between">
-          <button onClick={() => navigate({ name: 'landing' })} className="flex items-center gap-2 text-sm text-[#919BB0] hover:text-white transition">
+          <button onClick={() => navigate({ name: 'landing' })} className="flex items-center gap-2 text-sm text-[#8D98A8] hover:text-white transition">
             <ArrowLeft className="h-4 w-4 os-flip" />
             Back
           </button>
           <Logo size={22} />
           <Button
             size="sm"
-            className="bg-gradient-to-r from-[#8B7CFF] to-[#43D9FF] text-[#080B12] hover:opacity-90"
+            className="bg-gradient-to-r [#9BC9EB] text-[#090B0F] hover:opacity-90"
             onClick={() => navigate({ name: 'enter' })}
           >
             {t('hero.cta.enter')}
@@ -97,11 +97,11 @@ export function TermsView() {
 
       <section className="px-4 sm:px-6 lg:px-8 pt-16 pb-10 text-center">
         <div className="max-w-3xl mx-auto">
-          <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#8B7CFF]/15 border border-[#8B7CFF]/30 text-xs text-[#8B7CFF] mb-5">
+          <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#9BC9EB]/15 border border-[#9BC9EB]/30 text-xs text-[#9BC9EB] mb-5">
             <FileText className="h-3 w-3" /> Terms of Service
           </div>
           <h1 className="text-3xl sm:text-5xl font-bold tracking-tight os-gradient-text">The rules of the road.</h1>
-          <p className="mt-4 text-lg text-[#919BB0] max-w-2xl mx-auto">
+          <p className="mt-4 text-lg text-[#8D98A8] max-w-2xl mx-auto">
             These Terms govern your use of OTHERSPACE. They are written in plain language wherever possible. We want you to actually read them.
           </p>
           <p className="mt-3 text-xs text-[#5C6478]">Last updated: {new Date().toLocaleDateString('en-US', { year: 'numeric', month: 'long', day: 'numeric' })}</p>
@@ -115,15 +115,15 @@ export function TermsView() {
             return (
               <Card key={i} className="os-glass p-5 os-ring-hover">
                 <div className="flex items-start gap-3">
-                  <div className="w-10 h-10 rounded-lg bg-gradient-to-br from-[#8B7CFF]/20 to-[#43D9FF]/20 border border-white/5 flex items-center justify-center shrink-0">
-                    <Icon className="h-4 w-4 text-[#43D9FF]" />
+                  <div className="w-10 h-10 rounded-lg bg-gradient-to-br from-[#9BC9EB]/20 to-[#9BC9EB]/20 border border-white/5 flex items-center justify-center shrink-0">
+                    <Icon className="h-4 w-4 text-[#9BC9EB]" />
                   </div>
                   <div className="min-w-0">
                     <h2 className="text-base font-semibold text-white">
                       <span className="text-[#5C6478] mr-2">{i + 1}.</span>
                       {s.title}
                     </h2>
-                    <p className="text-sm text-[#919BB0] mt-2 leading-relaxed">{s.body}</p>
+                    <p className="text-sm text-[#8D98A8] mt-2 leading-relaxed">{s.body}</p>
                   </div>
                 </div>
               </Card>
@@ -132,8 +132,8 @@ export function TermsView() {
 
           <Card className="os-glass p-5">
             <h2 className="text-base font-semibold text-white">Contact</h2>
-            <p className="text-sm text-[#919BB0] mt-2 leading-relaxed">
-              Questions about these terms? Reach us via the <button onClick={() => navigate({ name: 'contact' })} className="text-[#43D9FF] hover:underline">contact page</button>. Legal notices should be marked "Legal" in the subject.
+            <p className="text-sm text-[#8D98A8] mt-2 leading-relaxed">
+              Questions about these terms? Reach us via the <button onClick={() => navigate({ name: 'contact' })} className="text-[#9BC9EB] hover:underline">contact page</button>. Legal notices should be marked "Legal" in the subject.
             </p>
           </Card>
         </div>

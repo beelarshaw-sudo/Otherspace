@@ -61,14 +61,14 @@ export function GuidelinesView() {
     <div className="min-h-screen flex flex-col">
       <header className="sticky top-0 z-30 os-glass-strong border-b border-white/5">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between">
-          <button onClick={() => navigate({ name: 'landing' })} className="flex items-center gap-2 text-sm text-[#919BB0] hover:text-white transition">
+          <button onClick={() => navigate({ name: 'landing' })} className="flex items-center gap-2 text-sm text-[#8D98A8] hover:text-white transition">
             <ArrowLeft className="h-4 w-4 os-flip" />
             Back
           </button>
           <Logo size={22} />
           <Button
             size="sm"
-            className="bg-gradient-to-r from-[#8B7CFF] to-[#43D9FF] text-[#080B12] hover:opacity-90"
+            className="bg-gradient-to-r [#9BC9EB] text-[#090B0F] hover:opacity-90"
             onClick={() => navigate({ name: 'enter' })}
           >
             {t('hero.cta.enter')}
@@ -79,11 +79,11 @@ export function GuidelinesView() {
       {/* Hero */}
       <section className="px-4 sm:px-6 lg:px-8 pt-16 pb-10 text-center">
         <div className="max-w-3xl mx-auto">
-          <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#8B7CFF]/15 border border-[#8B7CFF]/30 text-xs text-[#8B7CFF] mb-5">
+          <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#9BC9EB]/15 border border-[#9BC9EB]/30 text-xs text-[#9BC9EB] mb-5">
             <Shield className="h-3 w-3" /> Community Guidelines
           </div>
           <h1 className="text-3xl sm:text-5xl font-bold tracking-tight os-gradient-text">Be human. Be kind.</h1>
-          <p className="mt-4 text-lg text-[#919BB0] max-w-2xl mx-auto">
+          <p className="mt-4 text-lg text-[#8D98A8] max-w-2xl mx-auto">
             OTHERSPACE is a global, anonymous space for conversation. These guidelines exist to keep it that way — open, real, and safe.
           </p>
         </div>
@@ -97,28 +97,28 @@ export function GuidelinesView() {
             return (
               <Card key={i} className="os-glass p-5 os-ring-hover">
                 <div className="flex items-start gap-3">
-                  <div className="w-10 h-10 rounded-lg bg-gradient-to-br from-[#8B7CFF]/20 to-[#43D9FF]/20 border border-white/5 flex items-center justify-center shrink-0">
-                    <Icon className="h-4 w-4 text-[#43D9FF]" />
+                  <div className="w-10 h-10 rounded-lg bg-gradient-to-br from-[#9BC9EB]/20 to-[#9BC9EB]/20 border border-white/5 flex items-center justify-center shrink-0">
+                    <Icon className="h-4 w-4 text-[#9BC9EB]" />
                   </div>
                   <div className="min-w-0">
                     <h2 className="text-base font-semibold text-white">{s.title}</h2>
-                    <p className="text-sm text-[#919BB0] mt-2 leading-relaxed">{s.body}</p>
+                    <p className="text-sm text-[#8D98A8] mt-2 leading-relaxed">{s.body}</p>
                   </div>
                 </div>
               </Card>
             )
           })}
 
-          <Card className="os-glass p-5 border-[#F4B85B]/20">
-            <h2 className="text-base font-semibold text-[#F4B85B]">Reporting & escalation</h2>
-            <p className="text-sm text-[#919BB0] mt-2 leading-relaxed">
-              You can report a message, user, conversation, or room from the in-app menu. Reports are routed to the moderation team and prioritized by severity. Critical reports (threats, exploitation) are escalated immediately. For urgent safety concerns that require law enforcement intervention, contact local emergency services first, then notify us at <button onClick={() => navigate({ name: 'contact' })} className="text-[#43D9FF] hover:underline">our contact page</button>.
+          <Card className="os-glass p-5 border-[#B9A78D]/20">
+            <h2 className="text-base font-semibold text-[#B9A78D]">Reporting & escalation</h2>
+            <p className="text-sm text-[#8D98A8] mt-2 leading-relaxed">
+              You can report a message, user, conversation, or room from the in-app menu. Reports are routed to the moderation team and prioritized by severity. Critical reports (threats, exploitation) are escalated immediately. For urgent safety concerns that require law enforcement intervention, contact local emergency services first, then notify us at <button onClick={() => navigate({ name: 'contact' })} className="text-[#9BC9EB] hover:underline">our contact page</button>.
             </p>
           </Card>
 
           <Card className="os-glass p-5 border-white/5">
             <h2 className="text-base font-semibold text-white">Changes to these guidelines</h2>
-            <p className="text-sm text-[#919BB0] mt-2 leading-relaxed">
+            <p className="text-sm text-[#8D98A8] mt-2 leading-relaxed">
               We may update these guidelines as OTHERSPACE grows. Material changes will be announced in-app. Continued use after changes take effect constitutes acceptance of the updated guidelines. The current version always lives here.
             </p>
           </Card>

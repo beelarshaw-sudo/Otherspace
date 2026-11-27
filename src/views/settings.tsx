@@ -150,7 +150,7 @@ export function SettingsView() {
   }
 
   return (
-    <div className="h-screen flex flex-col bg-[#080B12] overflow-hidden">
+    <div className="h-screen flex flex-col bg-[#090B0F] overflow-hidden">
       <header className="flex items-center justify-between h-14 px-4 border-b border-white/5 os-glass-strong shrink-0">
         <h1 className="text-base font-semibold text-white">{t('settings.title')}</h1>
       </header>
@@ -169,7 +169,7 @@ export function SettingsView() {
                     onClick={() => setSection(s.id)}
                     className={cn(
                       'w-full flex items-center gap-3 px-3 py-2 rounded-md text-sm transition',
-                      active ? 'bg-white/5 text-white' : 'text-[#919BB0] hover:bg-white/5 hover:text-white',
+                      active ? 'bg-white/5 text-white' : 'text-[#8D98A8] hover:bg-white/5 hover:text-white',
                     )}
                   >
                     <Icon className="h-4 w-4 shrink-0" />
@@ -178,11 +178,11 @@ export function SettingsView() {
                 )
               })}
               <div className="my-2 border-t border-white/5" />
-              <button onClick={() => navigate({ name: 'membership' })} className="w-full flex items-center gap-3 px-3 py-2 rounded-md text-sm text-[#919BB0] hover:bg-white/5 hover:text-white transition">
-                <Crown className="h-4 w-4 shrink-0 text-[#F4B85B]" />
+              <button onClick={() => navigate({ name: 'membership' })} className="w-full flex items-center gap-3 px-3 py-2 rounded-md text-sm text-[#8D98A8] hover:bg-white/5 hover:text-white transition">
+                <Crown className="h-4 w-4 shrink-0 text-[#B9A78D]" />
                 <span className="hidden md:inline">{t('nav.premium')}</span>
               </button>
-              <button onClick={logout} className="w-full flex items-center gap-3 px-3 py-2 rounded-md text-sm text-[#FF647C] hover:bg-[#FF647C]/10 transition">
+              <button onClick={logout} className="w-full flex items-center gap-3 px-3 py-2 rounded-md text-sm text-[#E47B7B] hover:bg-[#E47B7B]/10 transition">
                 <LogOut className="h-4 w-4 shrink-0 os-flip" />
                 <span className="hidden md:inline">{t('nav.logout')}</span>
               </button>
@@ -199,7 +199,7 @@ export function SettingsView() {
                   <h2 className="text-lg font-semibold text-white mb-4">{t('settings.account')}</h2>
                   <div className="space-y-4">
                     <div className="space-y-2">
-                      <Label className="text-[#919BB0]">Nickname</Label>
+                      <Label className="text-[#8D98A8]">Nickname</Label>
                       <Input
                         value={user.nickname}
                         readOnly
@@ -212,7 +212,7 @@ export function SettingsView() {
                       </p>
                     </div>
                     <div className="space-y-2">
-                      <Label className="text-[#919BB0]">Account type</Label>
+                      <Label className="text-[#8D98A8]">Account type</Label>
                       <div className="flex items-center gap-2">
                         <span className="text-sm text-white capitalize">{user.accountType}</span>
                         {user.membershipTier !== 'free' && <MembershipBadge tier={user.membershipTier} />}
@@ -220,10 +220,10 @@ export function SettingsView() {
                       </div>
                     </div>
                     <div className="space-y-2">
-                      <Label className="text-[#919BB0]">Member since</Label>
+                      <Label className="text-[#8D98A8]">Member since</Label>
                       <p className="text-sm text-white">{format(new Date(user.createdAt), 'MMMM d, yyyy')}</p>
                     </div>
-                    <Button variant="outline" onClick={logout} className="border-[#FF647C]/30 text-[#FF647C] hover:bg-[#FF647C]/10">
+                    <Button variant="outline" onClick={logout} className="border-[#E47B7B]/30 text-[#E47B7B] hover:bg-[#E47B7B]/10">
                       <LogOut className="h-3.5 w-3.5 os-flip" />
                       {t('nav.logout')}
                     </Button>
@@ -236,7 +236,7 @@ export function SettingsView() {
                   <h2 className="text-lg font-semibold text-white mb-4">{t('settings.privacy')}</h2>
                   <div className="space-y-4">
                     <div className="space-y-2">
-                      <Label className="text-[#919BB0]">{t('settings.profileVisibility')}</Label>
+                      <Label className="text-[#8D98A8]">{t('settings.profileVisibility')}</Label>
                       <Select
                         value={user.profileVisibility}
                         onValueChange={(v) => patchProfile({ profileVisibility: v } as any)}
@@ -252,7 +252,7 @@ export function SettingsView() {
                       </Select>
                     </div>
                     <div className="space-y-2">
-                      <Label className="text-[#919BB0]">{t('settings.dmPermission')}</Label>
+                      <Label className="text-[#8D98A8]">{t('settings.dmPermission')}</Label>
                       <Select
                         value={user.dmPermission}
                         onValueChange={(v) => patchProfile({ dmPermission: v } as any)}
@@ -306,7 +306,7 @@ export function SettingsView() {
                   <h2 className="text-lg font-semibold text-white mb-4">{t('settings.appearance')}</h2>
                   <div className="space-y-4">
                     <div className="space-y-2">
-                      <Label className="text-[#919BB0]">{t('settings.density')}</Label>
+                      <Label className="text-[#8D98A8]">{t('settings.density')}</Label>
                       <Select
                         value={user.interfaceDensity}
                         onValueChange={(v) => patchProfile({ interfaceDensity: v as 'comfortable' | 'compact' })}
@@ -337,7 +337,7 @@ export function SettingsView() {
                   <h2 className="text-lg font-semibold text-white mb-4">{t('settings.language')}</h2>
                   <div className="space-y-4">
                     <div className="space-y-2">
-                      <Label className="text-[#919BB0]">Interface language</Label>
+                      <Label className="text-[#8D98A8]">Interface language</Label>
                       <LanguagePicker locale={locale} onChange={setLocale} />
                     </div>
                     <p className="text-xs text-[#5C6478]">
@@ -351,11 +351,11 @@ export function SettingsView() {
                 <>
                   <Card className="os-glass p-5">
                     <h2 className="text-lg font-semibold text-white mb-4 flex items-center gap-2">
-                      <Ban className="h-4 w-4 text-[#FF647C]" />
+                      <Ban className="h-4 w-4 text-[#E47B7B]" />
                       {t('settings.blocked')}
                     </h2>
                     {blocks.length === 0 ? (
-                      <p className="text-sm text-[#919BB0]">You haven't blocked anyone.</p>
+                      <p className="text-sm text-[#8D98A8]">You haven't blocked anyone.</p>
                     ) : (
                       <div className="space-y-2">
                         {blocks.map((b) => (
@@ -363,7 +363,7 @@ export function SettingsView() {
                             <Avatar nickname={b.target.nickname} url={b.target.avatarUrl} size={32} />
                             <div className="min-w-0 flex-1">
                               <div className="text-sm text-white truncate">{b.target.nickname}</div>
-                              {b.reason && <div className="text-[11px] text-[#919BB0] truncate">{b.reason}</div>}
+                              {b.reason && <div className="text-[11px] text-[#8D98A8] truncate">{b.reason}</div>}
                             </div>
                             <Button
                               size="sm"
@@ -381,18 +381,18 @@ export function SettingsView() {
 
                   <Card className="os-glass p-5">
                     <h2 className="text-lg font-semibold text-white mb-4 flex items-center gap-2">
-                      <Shield className="h-4 w-4 text-[#F4B85B]" />
+                      <Shield className="h-4 w-4 text-[#B9A78D]" />
                       Your reports
                     </h2>
                     {reports.length === 0 ? (
-                      <p className="text-sm text-[#919BB0]">No reports filed.</p>
+                      <p className="text-sm text-[#8D98A8]">No reports filed.</p>
                     ) : (
                       <div className="space-y-2">
                         {reports.map((r) => (
                           <div key={r.id} className="p-2.5 rounded-md bg-white/5">
                             <div className="flex items-center justify-between gap-2">
                               <span className="text-xs text-white capitalize">{r.reason} · {r.subjectType}</span>
-                              <span className="text-[10px] text-[#919BB0] capitalize">{r.status}</span>
+                              <span className="text-[10px] text-[#8D98A8] capitalize">{r.status}</span>
                             </div>
                             <div className="text-[11px] text-[#5C6478] mt-0.5">
                               {format(new Date(r.createdAt), 'MMM d, yyyy HH:mm')}
@@ -410,30 +410,30 @@ export function SettingsView() {
                   <h2 className="text-lg font-semibold text-white mb-4">{t('settings.data')}</h2>
                   <div className="space-y-4">
                     <div className="space-y-2">
-                      <Label className="text-[#919BB0]">Data policy</Label>
-                      <p className="text-xs text-[#919BB0]">
+                      <Label className="text-[#8D98A8]">Data policy</Label>
+                      <p className="text-xs text-[#8D98A8]">
                         OTHERSPACE collects minimal data needed to operate the platform. Read our{' '}
-                        <button onClick={() => navigate({ name: 'privacy' })} className="text-[#43D9FF] hover:underline">
+                        <button onClick={() => navigate({ name: 'privacy' })} className="text-[#9BC9EB] hover:underline">
                           privacy policy
                         </button>{' '}for details.
                       </p>
                     </div>
                     <div className="space-y-2">
-                      <Label className="text-[#919BB0]">{t('settings.exportData')}</Label>
-                      <p className="text-xs text-[#919BB0]">Receive a downloadable archive of your data.</p>
+                      <Label className="text-[#8D98A8]">{t('settings.exportData')}</Label>
+                      <p className="text-xs text-[#8D98A8]">Receive a downloadable archive of your data.</p>
                       <Button variant="outline" onClick={requestExport} className="border-white/10 text-white hover:bg-white/5">
                         <Download className="h-3.5 w-3.5" />
                         Request export
                       </Button>
                     </div>
                     <div className="space-y-2 pt-3 border-t border-white/5">
-                      <Label className="text-[#FF647C]">{t('settings.deleteAccount')}</Label>
-                      <p className="text-xs text-[#919BB0]">
+                      <Label className="text-[#E47B7B]">{t('settings.deleteAccount')}</Label>
+                      <p className="text-xs text-[#8D98A8]">
                         Permanently delete your account, messages, and profile. This action is irreversible.
                       </p>
                       <AlertDialog>
                         <AlertDialogTrigger asChild>
-                          <Button variant="outline" className="border-[#FF647C]/40 text-[#FF647C] hover:bg-[#FF647C]/10">
+                          <Button variant="outline" className="border-[#E47B7B]/40 text-[#E47B7B] hover:bg-[#E47B7B]/10">
                             <Trash2 className="h-3.5 w-3.5" />
                             Request deletion
                           </Button>
@@ -441,7 +441,7 @@ export function SettingsView() {
                         <AlertDialogContent className="bg-[#101522] border-white/10 text-white">
                           <AlertDialogHeader>
                             <AlertDialogTitle className="text-white">Confirm account deletion</AlertDialogTitle>
-                            <AlertDialogDescription className="text-[#919BB0]">
+                            <AlertDialogDescription className="text-[#8D98A8]">
                               This will submit a deletion request to our team. Your account and content will be permanently removed within 30 days. This action cannot be undone.
                             </AlertDialogDescription>
                           </AlertDialogHeader>
@@ -449,7 +449,7 @@ export function SettingsView() {
                             <AlertDialogCancel className="border-white/10 text-white hover:bg-white/5">Cancel</AlertDialogCancel>
                             <AlertDialogAction
                               onClick={requestDeletion}
-                              className="bg-[#FF647C] text-white hover:bg-[#FF647C]/80"
+                              className="bg-[#E47B7B] text-white hover:bg-[#E47B7B]/80"
                             >
                               Confirm deletion request
                             </AlertDialogAction>
@@ -471,11 +471,11 @@ export function SettingsView() {
 function ToggleRow({ label, checked, onCheckedChange }: { label: string; checked: boolean; onCheckedChange: (v: boolean) => void }) {
   return (
     <div className="flex items-center justify-between gap-3 py-1.5">
-      <Label className="text-sm text-[#F3F5FA] cursor-pointer">{label}</Label>
+      <Label className="text-sm text-[#D3D8E0] cursor-pointer">{label}</Label>
       <Switch
         checked={checked}
         onCheckedChange={onCheckedChange}
-        className="data-[state=checked]:bg-[#8B7CFF] data-[state=unchecked]:bg-white/10"
+        className="data-[state=checked]:bg-[#9BC9EB] data-[state=unchecked]:bg-white/10"
       />
     </div>
   )

@@ -158,7 +158,7 @@ export function MessagesView({ conversationId }: { conversationId?: string }) {
   }
 
   return (
-    <div className="h-screen flex flex-col bg-[#080B12] overflow-hidden">
+    <div className="h-screen flex flex-col bg-[#090B0F] overflow-hidden">
       {/* Top bar */}
       <header className="flex items-center justify-between h-14 px-4 border-b border-white/5 os-glass-strong shrink-0">
         <div className="flex items-center gap-2">
@@ -166,7 +166,7 @@ export function MessagesView({ conversationId }: { conversationId?: string }) {
             <Button
               variant="ghost"
               size="icon"
-              className="md:hidden h-9 w-9 text-[#919BB0]"
+              className="md:hidden h-9 w-9 text-[#8D98A8]"
               onClick={() => onSelectConversation('')}
             >
               <ArrowLeft className="h-4 w-4 os-flip" />
@@ -177,7 +177,7 @@ export function MessagesView({ conversationId }: { conversationId?: string }) {
         <Button
           size="sm"
           onClick={() => setNewMsgOpen(true)}
-          className="bg-gradient-to-r from-[#8B7CFF] to-[#43D9FF] text-[#080B12] hover:opacity-90"
+          className="bg-gradient-to-r [#9BC9EB] text-[#090B0F] hover:opacity-90"
         >
           <MessageSquarePlus className="h-4 w-4" />
           <span className="hidden sm:inline">New message</span>
@@ -194,13 +194,13 @@ export function MessagesView({ conversationId }: { conversationId?: string }) {
             <Button
               variant="ghost"
               size="sm"
-              className="w-full justify-start text-[#919BB0] hover:text-white"
+              className="w-full justify-start text-[#8D98A8] hover:text-white"
               onClick={() => setShowRequests((v) => !v)}
             >
               <Inbox className="h-4 w-4" />
               {t('dm.requests')}
               {incomingRequests.length > 0 && (
-                <span className="ml-auto bg-[#FF647C] text-white text-[10px] rounded-full px-1.5 min-w-[18px] h-4 flex items-center justify-center">
+                <span className="ml-auto bg-[#E47B7B] text-white text-[10px] rounded-full px-1.5 min-w-[18px] h-4 flex items-center justify-center">
                   {incomingRequests.length}
                 </span>
               )}
@@ -220,11 +220,11 @@ export function MessagesView({ conversationId }: { conversationId?: string }) {
                         <Avatar nickname={req.sender.nickname} url={req.sender.avatarUrl} size={36} tier={req.sender.membershipTier} />
                         <div className="min-w-0 flex-1">
                           <div className="text-sm font-medium text-white truncate">{req.sender.nickname}</div>
-                          <div className="text-xs text-[#919BB0] truncate">{req.message ?? '(no message)'}</div>
+                          <div className="text-xs text-[#8D98A8] truncate">{req.message ?? '(no message)'}</div>
                           <div className="flex items-center gap-1.5 mt-2">
                             <Button
                               size="sm"
-                              className="h-7 px-2 text-xs bg-[#35C98B] text-[#080B12] hover:bg-[#35C98B]/80"
+                              className="h-7 px-2 text-xs bg-[#54C99A] text-[#090B0F] hover:bg-[#54C99A]/80"
                               onClick={() => acceptRequest(req)}
                             >
                               {t('dm.accept')}
@@ -232,7 +232,7 @@ export function MessagesView({ conversationId }: { conversationId?: string }) {
                             <Button
                               size="sm"
                               variant="outline"
-                              className="h-7 px-2 text-xs border-white/10 text-[#919BB0] hover:text-[#FF647C] hover:border-[#FF647C]/40"
+                              className="h-7 px-2 text-xs border-white/10 text-[#8D98A8] hover:text-[#E47B7B] hover:border-[#E47B7B]/40"
                               onClick={() => declineRequest(req)}
                             >
                               {t('dm.decline')}
@@ -246,11 +246,11 @@ export function MessagesView({ conversationId }: { conversationId?: string }) {
               )}
 
               {loading ? (
-                <div className="p-4 text-center text-[#919BB0] text-sm">{t('common.loading')}</div>
+                <div className="p-4 text-center text-[#8D98A8] text-sm">{t('common.loading')}</div>
               ) : conversations.length === 0 ? (
                 <div className="p-8 text-center">
                   <Inbox className="h-8 w-8 mx-auto text-[#5C6478] mb-2" />
-                  <p className="text-sm text-[#919BB0]">{t('dm.empty')}</p>
+                  <p className="text-sm text-[#8D98A8]">{t('dm.empty')}</p>
                 </div>
               ) : (
                 <>
@@ -274,9 +274,9 @@ export function MessagesView({ conversationId }: { conversationId?: string }) {
                         <div className="min-w-0 flex-1">
                           <div className="flex items-center gap-1.5">
                             <span className="text-sm font-medium text-white truncate flex-1">{c.otherUser.nickname}</span>
-                            {unread && <span className="w-2 h-2 rounded-full bg-[#43D9FF] shrink-0" />}
+                            {unread && <span className="w-2 h-2 rounded-full bg-[#9BC9EB] shrink-0" />}
                           </div>
-                          <div className="text-xs text-[#919BB0] truncate">
+                          <div className="text-xs text-[#8D98A8] truncate">
                             {c.lastMessage
                               ? `${c.lastMessage.senderId === user?.id ? 'You: ' : ''}${c.lastMessage.content}`
                               : 'No messages yet'}
@@ -312,13 +312,13 @@ export function MessagesView({ conversationId }: { conversationId?: string }) {
           ) : (
             <div className="flex-1 flex items-center justify-center text-center p-8">
               <div>
-                <div className="inline-flex items-center justify-center w-16 h-16 rounded-2xl bg-gradient-to-br from-[#8B7CFF]/20 to-[#43D9FF]/20 mb-4">
-                  <MessageSquarePlus className="h-8 w-8 text-[#43D9FF]" />
+                <div className="inline-flex items-center justify-center w-16 h-16 rounded-2xl bg-gradient-to-br from-[#9BC9EB]/20 to-[#9BC9EB]/20 mb-4">
+                  <MessageSquarePlus className="h-8 w-8 text-[#9BC9EB]" />
                 </div>
                 <h2 className="text-xl font-semibold text-white">{t('dm.title')}</h2>
-                <p className="text-[#919BB0] mt-2 max-w-md">Pick a conversation on the left, or start a new one.</p>
+                <p className="text-[#8D98A8] mt-2 max-w-md">Pick a conversation on the left, or start a new one.</p>
                 <Button
-                  className="mt-4 bg-gradient-to-r from-[#8B7CFF] to-[#43D9FF] text-[#080B12] hover:opacity-90"
+                  className="mt-4 bg-gradient-to-r [#9BC9EB] text-[#090B0F] hover:opacity-90"
                   onClick={() => setNewMsgOpen(true)}
                 >
                   <MessageSquarePlus className="h-4 w-4" />
@@ -573,22 +573,22 @@ function ConversationPanel({
                 <MembershipBadge tier={other.membershipTier} />
               )}
             </div>
-            <div className="text-[11px] text-[#919BB0]">
+            <div className="text-[11px] text-[#8D98A8]">
               {otherTyping ? 'typing...' : muted ? 'Muted' : 'Direct message'}
             </div>
           </div>
         </div>
         <DropdownMenu>
           <DropdownMenuTrigger asChild>
-            <Button variant="ghost" size="icon" className="h-9 w-9 text-[#919BB0]">
+            <Button variant="ghost" size="icon" className="h-9 w-9 text-[#8D98A8]">
               <MoreHorizontal className="h-4 w-4" />
             </Button>
           </DropdownMenuTrigger>
           <DropdownMenuContent align="end" className="bg-[#101522] border-white/10">
-            <DropdownMenuItem onClick={reportConversation} className="text-[#F4B85B] focus:bg-[#F4B85B]/10 cursor-pointer">
+            <DropdownMenuItem onClick={reportConversation} className="text-[#B9A78D] focus:bg-[#B9A78D]/10 cursor-pointer">
               Report conversation
             </DropdownMenuItem>
-            <DropdownMenuItem onClick={blockUser} className="text-[#FF647C] focus:bg-[#FF647C]/10 cursor-pointer">
+            <DropdownMenuItem onClick={blockUser} className="text-[#E47B7B] focus:bg-[#E47B7B]/10 cursor-pointer">
               Block user
             </DropdownMenuItem>
           </DropdownMenuContent>
@@ -603,14 +603,14 @@ function ConversationPanel({
               size="sm"
               onClick={loadMore}
               disabled={loadingMore}
-              className="text-[#43D9FF] hover:text-[#43D9FF]/80"
+              className="text-[#9BC9EB] hover:text-[#9BC9EB]/80"
             >
               {loadingMore ? 'Loading...' : 'Load earlier messages'}
             </Button>
           </div>
         )}
         {messages.length === 0 ? (
-          <div className="flex items-center justify-center h-full text-center text-[#919BB0]">
+          <div className="flex items-center justify-center h-full text-center text-[#8D98A8]">
             <div>
               <MessageSquarePlus className="h-8 w-8 mx-auto mb-2 opacity-50" />
               <p className="text-sm">Say hello to start the conversation.</p>
@@ -641,8 +641,8 @@ function ConversationPanel({
                     className={cn(
                       'px-3 py-2 rounded-2xl text-sm break-words whitespace-pre-wrap',
                       isOwn
-                        ? 'bg-gradient-to-br from-[#8B7CFF] to-[#43D9FF] text-[#080B12] rounded-br-sm'
-                        : 'bg-[#161D2B] text-[#F3F5FA] border border-white/5 rounded-bl-sm',
+                        ? 'bg-gradient-to-br [#9BC9EB] text-[#090B0F] rounded-br-sm'
+                        : 'bg-[#161D2B] text-[#D3D8E0] border border-white/5 rounded-bl-sm',
                     )}
                   >
                     {msg.content}
@@ -656,7 +656,7 @@ function ConversationPanel({
           })
         )}
         {otherTyping && (
-          <div className="flex items-center gap-2 px-2 py-1 text-[11px] text-[#919BB0]">
+          <div className="flex items-center gap-2 px-2 py-1 text-[11px] text-[#8D98A8]">
             <div className="flex items-center gap-0.5">
               <span className="os-typing-dot" />
               <span className="os-typing-dot" />
@@ -680,13 +680,13 @@ function ConversationPanel({
             }}
             placeholder={t('dm.placeholder')}
             maxLength={2000}
-            className="bg-[#0B0F18] border-white/10 text-white placeholder:text-[#5C6478] focus-visible:border-[#8B7CFF] focus-visible:ring-[#8B7CFF]/30 resize-none min-h-[44px]"
+            className="bg-[#0B0F18] border-white/10 text-white placeholder:text-[#5C6478] focus-visible:border-[#9BC9EB] focus-visible:ring-[#9BC9EB]/30 resize-none min-h-[44px]"
           />
           <Button
             size="icon"
             onClick={sendMessage}
             disabled={!input.trim()}
-            className="bg-gradient-to-br from-[#8B7CFF] to-[#43D9FF] text-[#080B12] hover:opacity-90 h-11 w-11 shrink-0"
+            className="bg-gradient-to-br [#9BC9EB] text-[#090B0F] hover:opacity-90 h-11 w-11 shrink-0"
           >
             <Send className="h-4 w-4 os-flip" />
           </Button>
@@ -760,7 +760,7 @@ function NewMessageDialog({
       <DialogContent className="bg-[#101522] border-white/10 text-white">
         <DialogHeader>
           <DialogTitle className="text-white">Start a new message</DialogTitle>
-          <DialogDescription className="text-[#919BB0]">
+          <DialogDescription className="text-[#8D98A8]">
             Search for someone by nickname. If they don't accept DMs from everyone, they'll need to approve your request.
           </DialogDescription>
         </DialogHeader>
@@ -786,7 +786,7 @@ function NewMessageDialog({
                 {searching ? 'Searching' : 'Search'}
               </Button>
             </div>
-            {notFound && <p className="text-xs text-[#F4B85B]">No user with that nickname.</p>}
+            {notFound && <p className="text-xs text-[#B9A78D]">No user with that nickname.</p>}
             {found && (
               <div className="flex items-center gap-2.5 p-2 rounded-md bg-white/5">
                 <Avatar nickname={found.nickname} url={found.avatarUrl} size={36} tier={found.membershipTier} />
@@ -795,13 +795,13 @@ function NewMessageDialog({
                     {found.nickname}
                     {found.membershipTier && found.membershipTier !== 'free' && <MembershipBadge tier={found.membershipTier} />}
                   </div>
-                  <div className="text-[11px] text-[#35C98B]">Found</div>
+                  <div className="text-[11px] text-[#54C99A]">Found</div>
                 </div>
               </div>
             )}
           </div>
           <div className="space-y-2">
-            <label className="text-xs text-[#919BB0]">Message</label>
+            <label className="text-xs text-[#8D98A8]">Message</label>
             <Input
               value={message}
               onChange={(e) => setMessage(e.target.value)}
@@ -819,7 +819,7 @@ function NewMessageDialog({
           <Button
             onClick={submit}
             disabled={!found || !message.trim()}
-            className="bg-gradient-to-r from-[#8B7CFF] to-[#43D9FF] text-[#080B12] hover:opacity-90"
+            className="bg-gradient-to-r [#9BC9EB] text-[#090B0F] hover:opacity-90"
           >
             Send request
           </Button>

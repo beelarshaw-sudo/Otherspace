@@ -14,10 +14,10 @@ export function LandingFooter() {
         <div className="grid grid-cols-2 md:grid-cols-5 gap-8">
           <div className="col-span-2">
             <Logo />
-            <p className="text-sm text-[#919BB0] mt-3 max-w-xs leading-relaxed">
+            <p className="text-sm text-[#8D98A8] mt-3 max-w-xs leading-relaxed">
               {t('brand.tagline')}
             </p>
-            <p className="text-xs text-[#919BB0] mt-3 flex items-center gap-1">
+            <p className="text-xs text-[#8D98A8] mt-3 flex items-center gap-1">
               <Shield className="h-3 w-3" />
               18+ platform. Self-declared age confirmation.
             </p>
@@ -38,8 +38,8 @@ export function LandingFooter() {
           ]} navigate={navigate} />
         </div>
         <div className="mt-10 pt-6 border-t border-white/5 flex flex-col sm:flex-row items-center justify-between gap-3">
-          <p className="text-xs text-[#919BB0]">© {new Date().getFullYear()} OTHERSPACE. {t('footer.rights')}</p>
-          <p className="text-xs text-[#919BB0]">Built with Next.js, Prisma, Socket.IO</p>
+          <p className="text-xs text-[#8D98A8]">© {new Date().getFullYear()} OTHERSPACE. {t('footer.rights')}</p>
+          <p className="text-xs text-[#8D98A8]">Built with Next.js, Prisma, Socket.IO</p>
         </div>
       </div>
     </footer>
@@ -57,7 +57,7 @@ function FooterCol({ title, items, navigate }: {
       <ul className="mt-3 space-y-2">
         {items.map((i) => (
           <li key={i.label}>
-            <button onClick={() => navigate(i.route)} className="text-sm text-[#919BB0] hover:text-white transition">
+            <button onClick={() => navigate(i.route)} className="text-sm text-[#8D98A8] hover:text-white transition">
               {i.label}
             </button>
           </li>

@@ -48,7 +48,7 @@ export function PricingView() {
           </button>
           <Button
             size="sm"
-            className="bg-gradient-to-r from-[#8B7CFF] to-[#43D9FF] text-[#080B12] hover:opacity-90 font-medium"
+            className="bg-gradient-to-r [#9BC9EB] text-[#090B0F] hover:opacity-90 font-medium"
             onClick={() => navigate({ name: 'enter' })}
           >
             {t('hero.cta.enter')}
@@ -60,13 +60,13 @@ export function PricingView() {
       {/* Hero */}
       <section className="px-4 sm:px-6 lg:px-8 pt-16 pb-12 text-center">
         <div className="max-w-3xl mx-auto">
-          <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-gradient-to-r from-[#8B7CFF]/20 to-[#43D9FF]/20 border border-[#8B7CFF]/30 text-xs text-[#43D9FF] mb-6">
+          <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-gradient-to-r from-[#9BC9EB]/20 to-[#9BC9EB]/20 border border-[#9BC9EB]/30 text-xs text-[#9BC9EB] mb-6">
             <Zap className="h-3 w-3" /> Optional premium
           </div>
           <h1 className="text-4xl sm:text-5xl font-bold tracking-tight">
             <span className="os-gradient-text">Simple, optional premium.</span>
           </h1>
-          <p className="mt-4 text-lg text-[#919BB0] max-w-xl mx-auto">
+          <p className="mt-4 text-lg text-[#8D98A8] max-w-xl mx-auto">
             The core platform is always free for everyone. Premium memberships power development and unlock cosmetic perks.
           </p>
         </div>
@@ -79,12 +79,12 @@ export function PricingView() {
           <Card className="os-glass p-6 flex flex-col os-ring-hover">
             <div className="flex-1">
               <div className="text-xs uppercase tracking-wider text-[#5C6478] mb-2">{t('premium.free')}</div>
-              <div className="text-4xl font-bold text-white">$0<span className="text-sm text-[#919BB0] font-normal">{t('premium.per.month')}</span></div>
-              <p className="text-sm text-[#919BB0] mt-2">Everything you need to start talking.</p>
+              <div className="text-4xl font-bold text-white">$0<span className="text-sm text-[#8D98A8] font-normal">{t('premium.per.month')}</span></div>
+              <p className="text-sm text-[#8D98A8] mt-2">Everything you need to start talking.</p>
               <ul className="mt-5 space-y-2.5">
                 {FREE_FEATURES.map((f) => (
-                  <li key={f} className="flex items-start gap-2 text-sm text-[#F3F5FA]">
-                    <Check className="h-4 w-4 text-[#35C98B] mt-0.5 shrink-0" />
+                  <li key={f} className="flex items-start gap-2 text-sm text-[#D3D8E0]">
+                    <Check className="h-4 w-4 text-[#54C99A] mt-0.5 shrink-0" />
                     <span>{f}</span>
                   </li>
                 ))}
@@ -101,20 +101,20 @@ export function PricingView() {
           </Card>
 
           {/* Plus */}
-          <Card className="os-glass p-6 flex flex-col os-ring-hover border-[#8B7CFF]/40 md:scale-105 relative">
-            <div className="absolute -top-2.5 left-1/2 -translate-x-1/2 px-2.5 py-0.5 rounded-full text-[10px] font-semibold bg-gradient-to-r from-[#8B7CFF] to-[#43D9FF] text-[#080B12]">
+          <Card className="os-glass p-6 flex flex-col os-ring-hover border-[#9BC9EB]/40 md:scale-105 relative">
+            <div className="absolute -top-2.5 left-1/2 -translate-x-1/2 px-2.5 py-0.5 rounded-full text-[10px] font-semibold bg-gradient-to-r [#9BC9EB] text-[#090B0F]">
               POPULAR
             </div>
             <div className="flex-1">
-              <div className="text-xs uppercase tracking-wider text-[#8B7CFF] mb-2 flex items-center gap-1.5">
+              <div className="text-xs uppercase tracking-wider text-[#9BC9EB] mb-2 flex items-center gap-1.5">
                 <Sparkles className="h-3 w-3" /> OTHERSPACE PLUS
               </div>
-              <div className="text-4xl font-bold text-white">$3.99<span className="text-sm text-[#919BB0] font-normal">{t('premium.per.month')}</span></div>
-              <p className="text-sm text-[#919BB0] mt-2">Reserve your identity and look the part.</p>
+              <div className="text-4xl font-bold text-white">$3.99<span className="text-sm text-[#8D98A8] font-normal">{t('premium.per.month')}</span></div>
+              <p className="text-sm text-[#8D98A8] mt-2">Reserve your identity and look the part.</p>
               <ul className="mt-5 space-y-2.5">
                 {PLUS_FEATURES.map((f) => (
-                  <li key={f} className="flex items-start gap-2 text-sm text-[#F3F5FA]">
-                    <Check className="h-4 w-4 text-[#43D9FF] mt-0.5 shrink-0" />
+                  <li key={f} className="flex items-start gap-2 text-sm text-[#D3D8E0]">
+                    <Check className="h-4 w-4 text-[#9BC9EB] mt-0.5 shrink-0" />
                     <span>{f}</span>
                   </li>
                 ))}
@@ -122,7 +122,7 @@ export function PricingView() {
             </div>
             <Button
               size="lg"
-              className="mt-6 bg-gradient-to-r from-[#8B7CFF] to-[#43D9FF] text-[#080B12] hover:opacity-90 font-semibold"
+              className="mt-6 bg-gradient-to-r [#9BC9EB] text-[#090B0F] hover:opacity-90 font-semibold"
               onClick={() => navigate({ name: 'enter' })}
             >
               {t('hero.cta.enter')}
@@ -131,17 +131,17 @@ export function PricingView() {
           </Card>
 
           {/* Supporter */}
-          <Card className="os-glass p-6 flex flex-col os-ring-hover border-[#F4B85B]/40">
+          <Card className="os-glass p-6 flex flex-col os-ring-hover border-[#B9A78D]/40">
             <div className="flex-1">
-              <div className="text-xs uppercase tracking-wider text-[#F4B85B] mb-2 flex items-center gap-1.5">
+              <div className="text-xs uppercase tracking-wider text-[#B9A78D] mb-2 flex items-center gap-1.5">
                 <Crown className="h-3 w-3" /> OTHERSPACE SUPPORTER
               </div>
-              <div className="text-4xl font-bold text-white">$7.99<span className="text-sm text-[#919BB0] font-normal">{t('premium.per.month')}</span></div>
-              <p className="text-sm text-[#919BB0] mt-2">Everything in PLUS, plus exclusive cosmetics.</p>
+              <div className="text-4xl font-bold text-white">$7.99<span className="text-sm text-[#8D98A8] font-normal">{t('premium.per.month')}</span></div>
+              <p className="text-sm text-[#8D98A8] mt-2">Everything in PLUS, plus exclusive cosmetics.</p>
               <ul className="mt-5 space-y-2.5">
                 {SUPPORTER_FEATURES.map((f) => (
-                  <li key={f} className="flex items-start gap-2 text-sm text-[#F3F5FA]">
-                    <Check className="h-4 w-4 text-[#F4B85B] mt-0.5 shrink-0" />
+                  <li key={f} className="flex items-start gap-2 text-sm text-[#D3D8E0]">
+                    <Check className="h-4 w-4 text-[#B9A78D] mt-0.5 shrink-0" />
                     <span>{f}</span>
                   </li>
                 ))}
@@ -150,7 +150,7 @@ export function PricingView() {
             <Button
               size="lg"
               variant="outline"
-              className="mt-6 border-[#F4B85B]/40 text-white hover:bg-[#F4B85B]/10"
+              className="mt-6 border-[#B9A78D]/40 text-white hover:bg-[#B9A78D]/10"
               onClick={() => navigate({ name: 'enter' })}
             >
               {t('hero.cta.enter')}
@@ -164,7 +164,7 @@ export function PricingView() {
       <section className="px-4 sm:px-6 lg:px-8 py-12 border-t border-white/5">
         <div className="max-w-5xl mx-auto">
           <h2 className="text-2xl sm:text-3xl font-bold text-white text-center">Why we offer premium</h2>
-          <p className="text-[#919BB0] mt-3 text-center max-w-2xl mx-auto">
+          <p className="text-[#8D98A8] mt-3 text-center max-w-2xl mx-auto">
             OTHERSPACE is built to stay free for everyone, forever. Premium memberships fund infrastructure, moderation, and new features — without locking essential functionality behind a paywall.
           </p>
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 mt-10">
@@ -180,10 +180,10 @@ export function PricingView() {
       <section className="px-4 sm:px-6 lg:px-8 py-16 border-t border-white/5">
         <div className="max-w-3xl mx-auto text-center">
           <h2 className="text-3xl sm:text-4xl font-bold os-gradient-text">The world is closer than you think.</h2>
-          <p className="text-[#919BB0] mt-3 text-lg">Free to enter. Free to stay. Optional premium whenever you want more.</p>
+          <p className="text-[#8D98A8] mt-3 text-lg">Free to enter. Free to stay. Optional premium whenever you want more.</p>
           <Button
             size="lg"
-            className="mt-6 bg-gradient-to-r from-[#8B7CFF] to-[#43D9FF] text-[#080B12] hover:opacity-90 font-semibold px-8 h-12 text-base"
+            className="mt-6 bg-gradient-to-r [#9BC9EB] text-[#090B0F] hover:opacity-90 font-semibold px-8 h-12 text-base"
             onClick={() => navigate({ name: 'enter' })}
           >
             {t('hero.cta.enter')}
@@ -197,11 +197,11 @@ export function PricingView() {
 function FeatureBlock({ icon: Icon, title, desc }: { icon: React.ComponentType<{ className?: string }>; title: string; desc: string }) {
   return (
     <Card className="os-glass p-5 os-ring-hover">
-      <div className="w-9 h-9 rounded-lg bg-gradient-to-br from-[#8B7CFF]/20 to-[#43D9FF]/20 border border-white/5 flex items-center justify-center mb-3">
-        <Icon className="h-4 w-4 text-[#43D9FF]" />
+      <div className="w-9 h-9 rounded-lg bg-gradient-to-br from-[#9BC9EB]/20 to-[#9BC9EB]/20 border border-white/5 flex items-center justify-center mb-3">
+        <Icon className="h-4 w-4 text-[#9BC9EB]" />
       </div>
       <h3 className="font-semibold text-white text-sm">{title}</h3>
-      <p className="text-xs text-[#919BB0] mt-1 leading-relaxed">{desc}</p>
+      <p className="text-xs text-[#8D98A8] mt-1 leading-relaxed">{desc}</p>
     </Card>
   )
 }

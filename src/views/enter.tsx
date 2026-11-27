@@ -161,7 +161,7 @@ export function EnterView() {
       {/* Top bar */}
       <header className="border-b border-white/5 os-glass-strong">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between">
-          <button onClick={() => navigate({ name: 'landing' })} className="flex items-center gap-2 text-sm text-[#919BB0] hover:text-white transition">
+          <button onClick={() => navigate({ name: 'landing' })} className="flex items-center gap-2 text-sm text-[#8D98A8] hover:text-[#D3D8E0] transition">
             <ArrowLeft className="h-4 w-4 os-flip" />
             Back
           </button>
@@ -173,17 +173,20 @@ export function EnterView() {
       <div className="flex-1 flex items-center justify-center px-4 py-12">
         <div className="w-full max-w-md">
           <div className="text-center mb-8">
-            <div className="inline-flex items-center justify-center w-16 h-16 rounded-2xl bg-gradient-to-br from-[#8B7CFF]/20 to-[#43D9FF]/20 border border-white/5 mb-6">
-              <Sparkles className="h-8 w-8 text-[#43D9FF]" />
+            <div className="inline-flex items-center justify-center w-16 h-16 rounded-2xl mb-6" style={{
+              background: 'linear-gradient(135deg, rgba(155,201,235,0.12), rgba(185,167,141,0.06))',
+              border: '1px solid rgba(155,201,235,0.15)',
+            }}>
+              <Sparkles className="h-8 w-8 text-[#9BC9EB]" />
             </div>
-            <h1 className="text-3xl sm:text-4xl font-bold text-white">{t('enter.title')}</h1>
-            <p className="text-[#919BB0] mt-2">{t('enter.subtitle')}</p>
+            <h1 className="font-display text-3xl sm:text-4xl font-bold text-[#D3D8E0]">{t('enter.title')}</h1>
+            <p className="text-[#8D98A8] mt-2">{t('enter.subtitle')}</p>
           </div>
 
           <Card className="os-glass p-6 os-ring-hover">
             <div className="space-y-5">
               <div className="space-y-2">
-                <Label htmlFor="nick" className="text-[#919BB0] text-sm">
+                <Label htmlFor="nick" className="text-[#8D98A8] text-sm">
                   Nickname
                 </Label>
                 <div className="relative">
@@ -196,25 +199,25 @@ export function EnterView() {
                     value={nickname}
                     onChange={(e) => onChange(e.target.value)}
                     onKeyDown={(e) => { if (e.key === 'Enter' && checkState === 'available' && ageConfirmed) submit() }}
-                    className="bg-[#0B0F18] border-white/10 text-white placeholder:text-[#5C6478] focus-visible:border-[#8B7CFF] focus-visible:ring-[#8B7CFF]/30 pr-10 h-12 text-lg"
+                    className="bg-[#0C0F14] border-[rgba(155,201,235,0.10)] text-[#D3D8E0] placeholder:text-[#5C6478] focus-visible:border-[#9BC9EB] focus-visible:ring-[#9BC9EB]/30 pr-10 h-12 text-lg"
                     maxLength={20}
                   />
                   <div className="absolute right-3 top-1/2 -translate-y-1/2">
-                    {checkState === 'checking' && <Loader2 className="h-4 w-4 animate-spin text-[#919BB0]" />}
-                    {checkState === 'available' && <Check className="h-5 w-5 text-[#35C98B]" />}
-                    {checkState === 'taken' && <X className="h-5 w-5 text-[#FF647C]" />}
-                    {checkState === 'invalid' && <X className="h-5 w-5 text-[#F4B85B]" />}
+                    {checkState === 'checking' && <Loader2 className="h-4 w-4 animate-spin text-[#8D98A8]" />}
+                    {checkState === 'available' && <Check className="h-5 w-5 text-[#54C99A]" />}
+                    {checkState === 'taken' && <X className="h-5 w-5 text-[#E47B7B]" />}
+                    {checkState === 'invalid' && <X className="h-5 w-5 text-[#B9A78D]" />}
                   </div>
                 </div>
                 <div className="min-h-[20px] text-xs">
                   {checkState === 'available' && (
-                    <span className="text-[#35C98B]">{t('enter.available')}</span>
+                    <span className="text-[#54C99A]">{t('enter.available')}</span>
                   )}
                   {checkState === 'taken' && (
-                    <span className="text-[#FF647C]">{t('enter.taken')}</span>
+                    <span className="text-[#E47B7B]">{t('enter.taken')}</span>
                   )}
                   {checkState === 'invalid' && checkReason && (
-                    <span className="text-[#F4B85B]">{checkReason}</span>
+                    <span className="text-[#B9A78D]">{checkReason}</span>
                   )}
                   {checkState === 'idle' && nickname.length === 0 && (
                     <span className="text-[#5C6478]">3–20 characters. Letters, numbers, . _ -</span>
@@ -227,9 +230,9 @@ export function EnterView() {
                   id="age"
                   checked={ageConfirmed}
                   onCheckedChange={(v) => setAgeConfirmed(v === true)}
-                  className="border-white/20 data-[state=checked]:bg-[#8B7CFF] data-[state=checked]:border-[#8B7CFF] mt-1"
+                  className="border-[rgba(155,201,235,0.20)] data-[state=checked]:bg-[#9BC9EB] data-[state=checked]:border-[#9BC9EB] mt-1"
                 />
-                <Label htmlFor="age" className="text-sm text-[#919BB0] cursor-pointer leading-snug">
+                <Label htmlFor="age" className="text-sm text-[#8D98A8] cursor-pointer leading-snug">
                   {t('enter.ageConfirm')}
                 </Label>
               </div>
@@ -237,7 +240,7 @@ export function EnterView() {
               <Button
                 onClick={submit}
                 disabled={submitting || checkState !== 'available' || !ageConfirmed}
-                className="w-full h-11 bg-gradient-to-r from-[#8B7CFF] to-[#43D9FF] text-[#080B12] hover:opacity-90 font-semibold disabled:opacity-40"
+                className="w-full h-11 bg-[#9BC9EB] text-[#090B0F] hover:bg-[#9BC9EB]/90 font-semibold disabled:opacity-40"
               >
                 {submitting ? <Loader2 className="h-4 w-4 animate-spin" /> : t('enter.button')}
               </Button>
@@ -251,7 +254,7 @@ export function EnterView() {
               <Button
                 variant="outline"
                 onClick={generateRandom}
-                className="w-full h-11 border-white/10 text-white hover:bg-white/5 hover:text-white"
+                className="w-full h-11 border-[rgba(155,201,235,0.10)] text-[#D3D8E0] hover:bg-white/[0.03] hover:text-white"
               >
                 <Shuffle className="h-4 w-4 mr-2" />
                 {t('enter.random')}
@@ -266,7 +269,7 @@ export function EnterView() {
               <Button
                 variant="ghost"
                 onClick={() => setShowLogin(true)}
-                className="w-full h-11 text-[#43D9FF] hover:bg-[#43D9FF]/10 hover:text-[#43D9FF]"
+                className="w-full h-11 text-[#9BC9EB] hover:bg-[#9BC9EB]/10 hover:text-[#9BC9EB]"
               >
                 Log in to existing account
               </Button>
@@ -278,10 +281,10 @@ export function EnterView() {
               <div className="space-y-4">
                 <div className="flex items-center justify-between">
                   <h3 className="font-semibold text-white">Log in</h3>
-                  <button onClick={() => setShowLogin(false)} className="text-[#919BB0] hover:text-white text-sm">Cancel</button>
+                  <button onClick={() => setShowLogin(false)} className="text-[#8D98A8] hover:text-white text-sm">Cancel</button>
                 </div>
                 <div className="space-y-2">
-                  <Label className="text-[#919BB0] text-sm">Nickname</Label>
+                  <Label className="text-[#8D98A8] text-sm">Nickname</Label>
                   <Input
                     value={loginNick}
                     onChange={(e) => setLoginNick(e.target.value)}
@@ -290,7 +293,7 @@ export function EnterView() {
                   />
                 </div>
                 <div className="space-y-2">
-                  <Label className="text-[#919BB0] text-sm">Password</Label>
+                  <Label className="text-[#8D98A8] text-sm">Password</Label>
                   <Input
                     type="password"
                     value={loginPass}
@@ -303,7 +306,7 @@ export function EnterView() {
                 <Button
                   onClick={doLogin}
                   disabled={loginLoading || !loginNick || !loginPass}
-                  className="w-full h-11 bg-gradient-to-r from-[#8B7CFF] to-[#43D9FF] text-[#080B12] hover:opacity-90 font-semibold disabled:opacity-40"
+                  className="w-full h-11 bg-[#9BC9EB] text-[#090B0F] hover:opacity-90 font-semibold disabled:opacity-40"
                 >
                   {loginLoading ? <Loader2 className="h-4 w-4 animate-spin" /> : 'Log in'}
                 </Button>
@@ -315,14 +318,14 @@ export function EnterView() {
           )}
 
           <div className="mt-6 space-y-2">
-            <p className="text-xs text-[#919BB0] text-center">
+            <p className="text-xs text-[#8D98A8] text-center">
               {t('enter.guest')} · {t('enter.ageNotice')}
             </p>
             <p className="text-xs text-[#5C6478] text-center">
               By entering you agree to the{' '}
-              <button onClick={() => navigate({ name: 'terms' })} className="text-[#43D9FF] hover:underline">Terms</button>
+              <button onClick={() => navigate({ name: 'terms' })} className="text-[#9BC9EB] hover:underline">Terms</button>
               {' '}and{' '}
-              <button onClick={() => navigate({ name: 'guidelines' })} className="text-[#43D9FF] hover:underline">Community Guidelines</button>.
+              <button onClick={() => navigate({ name: 'guidelines' })} className="text-[#9BC9EB] hover:underline">Community Guidelines</button>.
             </p>
           </div>
         </div>

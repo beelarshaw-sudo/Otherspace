@@ -37,7 +37,7 @@ export function RoleBadge({ role, className }: { role: string; className?: strin
   }
   if (role === 'support') {
     return (
-      <span className={cn('inline-flex items-center gap-1 px-1.5 py-0.5 rounded text-[10px] font-semibold bg-[#1B2233] text-[#43D9FF] border border-[#43D9FF]/30', className)}>
+      <span className={cn('inline-flex items-center gap-1 px-1.5 py-0.5 rounded text-[10px] font-semibold bg-[#1B2233] text-[#9BC9EB] border border-[#9BC9EB]/30', className)}>
         SUPPORT
       </span>
     )
@@ -46,12 +46,12 @@ export function RoleBadge({ role, className }: { role: string; className?: strin
 }
 
 const AVATAR_GRADIENTS = [
-  'from-[#8B7CFF] to-[#43D9FF]',
-  'from-[#43D9FF] to-[#35C98B]',
-  'from-[#F4B85B] to-[#FF647C]',
-  'from-[#FF647C] to-[#8B7CFF]',
-  'from-[#35C98B] to-[#43D9FF]',
-  'from-[#8B7CFF] to-[#FF647C]',
+  '[#9BC9EB]',
+  'from-[#9BC9EB] to-[#54C99A]',
+  'from-[#B9A78D] to-[#E47B7B]',
+  'from-[#E47B7B] to-[#9BC9EB]',
+  'from-[#54C99A] to-[#9BC9EB]',
+  'from-[#9BC9EB] to-[#E47B7B]',
 ]
 
 function hashString(s: string): number {

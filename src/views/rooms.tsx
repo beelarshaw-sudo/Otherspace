@@ -78,12 +78,12 @@ export function RoomsView() {
       {/* Top nav */}
       <header className="sticky top-0 z-30 os-glass-strong border-b border-white/5">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between">
-          <button onClick={() => navigate({ name: 'landing' })} className="flex items-center gap-2 text-sm text-[#919BB0] hover:text-white transition">
+          <button onClick={() => navigate({ name: 'landing' })} className="flex items-center gap-2 text-sm text-[#8D98A8] hover:text-white transition">
             <span className="text-lg font-semibold tracking-[0.18em] os-gradient-text">OTHERSPACE</span>
           </button>
           <Button
             size="sm"
-            className="bg-gradient-to-r from-[#8B7CFF] to-[#43D9FF] text-[#080B12] hover:opacity-90 font-medium"
+            className="bg-gradient-to-r [#9BC9EB] text-[#090B0F] hover:opacity-90 font-medium"
             onClick={() => navigate({ name: 'enter' })}
           >
             {t('hero.cta.enter')}
@@ -95,10 +95,10 @@ export function RoomsView() {
       <section className="px-4 sm:px-6 lg:px-8 pt-12 pb-6">
         <div className="max-w-7xl mx-auto">
           <div className="flex items-center gap-3 mb-2">
-            <Hash className="h-7 w-7 text-[#43D9FF]" />
+            <Hash className="h-7 w-7 text-[#9BC9EB]" />
             <h1 className="text-3xl sm:text-4xl font-bold text-white">{t('rooms.title')}</h1>
           </div>
-          <p className="text-[#919BB0]">Browse all {rooms.length} public chatrooms on OTHERSPACE.</p>
+          <p className="text-[#8D98A8]">Browse all {rooms.length} public chatrooms on OTHERSPACE.</p>
         </div>
       </section>
 
@@ -116,7 +116,7 @@ export function RoomsView() {
           </div>
           <Select value={sort} onValueChange={(v) => setSort(v as SortMode)}>
             <SelectTrigger className="h-11 w-full sm:w-48 bg-[#0B0F18] border-white/10 text-white">
-              <List className="h-3.5 w-3.5 mr-1 text-[#919BB0]" />
+              <List className="h-3.5 w-3.5 mr-1 text-[#8D98A8]" />
               <SelectValue />
             </SelectTrigger>
             <SelectContent className="bg-[#101522] border-white/10">
@@ -145,8 +145,8 @@ export function RoomsView() {
                 className={cn(
                   'flex items-center gap-1.5 px-3 py-1.5 rounded-md text-xs font-medium transition border',
                   active
-                    ? 'bg-gradient-to-r from-[#8B7CFF]/20 to-[#43D9FF]/20 border-[#8B7CFF]/40 text-white'
-                    : 'bg-[#0B0F18] border-white/5 text-[#919BB0]',
+                    ? 'bg-gradient-to-r from-[#9BC9EB]/20 to-[#9BC9EB]/20 border-[#9BC9EB]/40 text-white'
+                    : 'bg-[#0B0F18] border-white/5 text-[#8D98A8]',
                 )}
               >
                 <Icon className="h-3 w-3" />
@@ -171,33 +171,33 @@ export function RoomsView() {
           ) : filtered.length === 0 ? (
             <div className="text-center py-16">
               <Hash className="h-10 w-10 mx-auto text-[#5C6478] mb-3" />
-              <p className="text-[#919BB0]">{t('rooms.empty')}</p>
+              <p className="text-[#8D98A8]">{t('rooms.empty')}</p>
             </div>
           ) : (
             <div className="grid grid-cols-1 md:grid-cols-2 gap-3">
               {filtered.map((r) => (
                 <Card
                   key={r.id}
-                  className="os-glass p-4 os-ring-hover cursor-pointer hover:border-[#8B7CFF]/40 transition"
+                  className="os-glass p-4 os-ring-hover cursor-pointer hover:border-[#9BC9EB]/40 transition"
                   onClick={() => navigate({ name: 'chat', roomId: r.id })}
                 >
                   <div className="flex items-start gap-3">
-                    <div className="w-11 h-11 rounded-lg bg-gradient-to-br from-[#8B7CFF] to-[#43D9FF] flex items-center justify-center shrink-0">
-                      <Hash className="h-5 w-5 text-[#080B12]" />
+                    <div className="w-11 h-11 rounded-lg bg-gradient-to-br [#9BC9EB] flex items-center justify-center shrink-0">
+                      <Hash className="h-5 w-5 text-[#090B0F]" />
                     </div>
                     <div className="min-w-0 flex-1">
                       <div className="flex items-center gap-2">
                         <h3 className="font-semibold text-white truncate">{r.name}</h3>
                         {r.isOfficial && (
-                          <span className="text-[9px] text-[#43D9FF] px-1.5 py-0.5 rounded bg-[#43D9FF]/10 border border-[#43D9FF]/20 shrink-0">OFFICIAL</span>
+                          <span className="text-[9px] text-[#9BC9EB] px-1.5 py-0.5 rounded bg-[#9BC9EB]/10 border border-[#9BC9EB]/20 shrink-0">OFFICIAL</span>
                         )}
                         {sort === 'trending' && r.messageCount / Math.max(1, r.memberCount) > 5 && (
-                          <Flame className="h-3.5 w-3.5 text-[#F4B85B] shrink-0" />
+                          <Flame className="h-3.5 w-3.5 text-[#B9A78D] shrink-0" />
                         )}
                       </div>
-                      <p className="text-xs text-[#919BB0] mt-0.5 capitalize">{r.category}</p>
+                      <p className="text-xs text-[#8D98A8] mt-0.5 capitalize">{r.category}</p>
                       {r.description && (
-                        <p className="text-sm text-[#919BB0] mt-1 line-clamp-2">{r.description}</p>
+                        <p className="text-sm text-[#8D98A8] mt-1 line-clamp-2">{r.description}</p>
                       )}
                       <div className="mt-2 flex items-center justify-between text-[11px] text-[#5C6478]">
                         <div className="flex items-center gap-3">
@@ -209,7 +209,7 @@ export function RoomsView() {
                         )}
                       </div>
                     </div>
-                    <ArrowRight className="h-4 w-4 text-[#43D9FF] shrink-0 os-flip mt-1" />
+                    <ArrowRight className="h-4 w-4 text-[#9BC9EB] shrink-0 os-flip mt-1" />
                   </div>
                 </Card>
               ))}

@@ -7,8 +7,8 @@ import { cookies } from 'next/headers'
 import { db } from './db'
 
 const SESSION_COOKIE = 'os_session'
-const SESSION_TTL_MS = 1000 * 60 * 60 * 24 * 30 // 30 days absolute expiry
-const SESSION_IDLE_TIMEOUT_MS = 1000 * 60 * 60 * 24 * 7 // 7 days idle timeout
+const SESSION_TTL_MS = 1000 * 60 * 60 * 24 // 24 hours absolute expiry
+const SESSION_IDLE_TIMEOUT_MS = 1000 * 60 * 30 // 30 minutes idle timeout
 const TOKEN_BYTES = 32 // 256 bits of entropy
 
 function sha256(value: string): string {

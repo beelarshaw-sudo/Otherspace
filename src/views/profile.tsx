@@ -236,8 +236,8 @@ export function ProfileView({ nickname }: { nickname?: string }) {
 
   if (!profile) {
     return (
-      <div className="h-screen flex flex-col items-center justify-center bg-[#080B12]">
-        <p className="text-[#919BB0]">Profile not found.</p>
+      <div className="h-screen flex flex-col items-center justify-center bg-[#090B0F]">
+        <p className="text-[#8D98A8]">Profile not found.</p>
         <Button variant="outline" className="mt-4 border-white/10 text-white hover:bg-white/5" onClick={() => navigate({ name: 'chat' })}>
           <ArrowLeft className="h-4 w-4 os-flip" /> Back to chat
         </Button>
@@ -248,10 +248,10 @@ export function ProfileView({ nickname }: { nickname?: string }) {
   const isOwnProfile = isSelf || (user && profile.id === user.id)
 
   return (
-    <div className="h-screen flex flex-col bg-[#080B12] overflow-hidden">
+    <div className="h-screen flex flex-col bg-[#090B0F] overflow-hidden">
       <header className="flex items-center justify-between h-14 px-4 border-b border-white/5 os-glass-strong shrink-0">
         <div className="flex items-center gap-2">
-          <Button variant="ghost" size="icon" className="h-9 w-9 text-[#919BB0]" onClick={() => navigate({ name: 'chat' })}>
+          <Button variant="ghost" size="icon" className="h-9 w-9 text-[#8D98A8]" onClick={() => navigate({ name: 'chat' })}>
             <ArrowLeft className="h-4 w-4 os-flip" />
           </Button>
           <h1 className="text-base font-semibold text-white">{isOwnProfile ? t('nav.profile') : 'Profile'}</h1>
@@ -282,19 +282,19 @@ export function ProfileView({ nickname }: { nickname?: string }) {
                   <MembershipBadge tier={profile.membershipTier} />
                   {profile.role && profile.role !== 'user' && <RoleBadge role={profile.role} />}
                 </div>
-                <div className="text-sm text-[#919BB0] mt-1 flex items-center gap-1.5">
+                <div className="text-sm text-[#8D98A8] mt-1 flex items-center gap-1.5">
                   <span className="capitalize">{profile.accountType}</span>
                   <span>·</span>
                   <span className="capitalize">{profile.membershipTier}</span>
                   {profile.status === 'suspended' && (
                     <>
                       <span>·</span>
-                      <span className="text-[#F4B85B]">Suspended</span>
+                      <span className="text-[#B9A78D]">Suspended</span>
                     </>
                   )}
                 </div>
                 {profile.bio && (
-                  <p className="text-sm text-[#F3F5FA] mt-3 leading-relaxed">{profile.bio}</p>
+                  <p className="text-sm text-[#D3D8E0] mt-3 leading-relaxed">{profile.bio}</p>
                 )}
               </div>
             </div>
@@ -305,7 +305,7 @@ export function ProfileView({ nickname }: { nickname?: string }) {
                 <Button
                   size="sm"
                   onClick={messageUser}
-                  className="bg-gradient-to-r from-[#8B7CFF] to-[#43D9FF] text-[#080B12] hover:opacity-90"
+                  className="bg-gradient-to-r [#9BC9EB] text-[#090B0F] hover:opacity-90"
                 >
                   <MessageSquare className="h-3.5 w-3.5" />
                   {t('profile.message')}
@@ -317,32 +317,32 @@ export function ProfileView({ nickname }: { nickname?: string }) {
                   </Button>
                 )}
                 {friendStatus === 'outgoing' && (
-                  <Button size="sm" variant="outline" disabled className="border-white/10 text-[#919BB0]">
+                  <Button size="sm" variant="outline" disabled className="border-white/10 text-[#8D98A8]">
                     <UserCheck className="h-3.5 w-3.5" />
                     Request sent
                   </Button>
                 )}
                 {friendStatus === 'incoming' && (
-                  <Button size="sm" variant="outline" onClick={() => navigate({ name: 'friends' })} className="border-[#43D9FF]/40 text-[#43D9FF] hover:bg-[#43D9FF]/10">
+                  <Button size="sm" variant="outline" onClick={() => navigate({ name: 'friends' })} className="border-[#9BC9EB]/40 text-[#9BC9EB] hover:bg-[#9BC9EB]/10">
                     <UserCheck className="h-3.5 w-3.5" />
                     Accept request
                   </Button>
                 )}
                 {friendStatus === 'friends' && (
-                  <Button size="sm" variant="outline" disabled className="border-[#35C98B]/40 text-[#35C98B]">
+                  <Button size="sm" variant="outline" disabled className="border-[#54C99A]/40 text-[#54C99A]">
                     <Heart className="h-3.5 w-3.5" />
                     Friends
                   </Button>
                 )}
                 {!blocked ? (
-                  <Button size="sm" variant="ghost" onClick={blockUser} className="text-[#919BB0] hover:text-[#F4B85B] hover:bg-[#F4B85B]/10">
+                  <Button size="sm" variant="ghost" onClick={blockUser} className="text-[#8D98A8] hover:text-[#B9A78D] hover:bg-[#B9A78D]/10">
                     <Ban className="h-3.5 w-3.5" />
                     {t('profile.block')}
                   </Button>
                 ) : (
-                  <span className="text-xs text-[#F4B85B] px-3 py-1 rounded bg-[#F4B85B]/10">Blocked</span>
+                  <span className="text-xs text-[#B9A78D] px-3 py-1 rounded bg-[#B9A78D]/10">Blocked</span>
                 )}
-                <Button size="sm" variant="ghost" onClick={reportUser} className="text-[#919BB0] hover:text-[#FF647C] hover:bg-[#FF647C]/10">
+                <Button size="sm" variant="ghost" onClick={reportUser} className="text-[#8D98A8] hover:text-[#E47B7B] hover:bg-[#E47B7B]/10">
                   <ShieldAlert className="h-3.5 w-3.5" />
                   {t('profile.report')}
                 </Button>
@@ -380,7 +380,7 @@ export function ProfileView({ nickname }: { nickname?: string }) {
                 </h3>
                 <div className="flex flex-wrap gap-1.5">
                   {profile.languages.map((l) => (
-                    <span key={l} className="text-xs px-2 py-0.5 rounded-md bg-[#8B7CFF]/10 border border-[#8B7CFF]/20 text-[#8B7CFF]">{l}</span>
+                    <span key={l} className="text-xs px-2 py-0.5 rounded-md bg-[#9BC9EB]/10 border border-[#9BC9EB]/20 text-[#9BC9EB]">{l}</span>
                   ))}
                 </div>
               </Card>
@@ -394,7 +394,7 @@ export function ProfileView({ nickname }: { nickname?: string }) {
                 </h3>
                 <div className="flex flex-wrap gap-1.5">
                   {profile.interests.map((i) => (
-                    <span key={i} className="text-xs px-2 py-0.5 rounded-md bg-[#43D9FF]/10 border border-[#43D9FF]/20 text-[#43D9FF]">{i}</span>
+                    <span key={i} className="text-xs px-2 py-0.5 rounded-md bg-[#9BC9EB]/10 border border-[#9BC9EB]/20 text-[#9BC9EB]">{i}</span>
                   ))}
                 </div>
               </Card>
@@ -410,7 +410,7 @@ export function ProfileView({ nickname }: { nickname?: string }) {
               <span className="text-sm font-medium capitalize text-white">{profile.membershipTier}</span>
               <MembershipBadge tier={profile.membershipTier} />
               {isOwnProfile && profile.membershipTier === 'free' && (
-                <Button size="sm" variant="link" className="text-[#43D9FF] p-0 h-auto ml-auto" onClick={() => navigate({ name: 'membership' })}>
+                <Button size="sm" variant="link" className="text-[#9BC9EB] p-0 h-auto ml-auto" onClick={() => navigate({ name: 'membership' })}>
                   Upgrade →
                 </Button>
               )}
@@ -471,13 +471,13 @@ function EditProfileDialog({
       <DialogContent className="bg-[#101522] border-white/10 text-white max-w-lg">
         <DialogHeader>
           <DialogTitle className="text-white">{t('profile.edit')}</DialogTitle>
-          <DialogDescription className="text-[#919BB0]">
+          <DialogDescription className="text-[#8D98A8]">
             Update how others see you on OTHERSPACE.
           </DialogDescription>
         </DialogHeader>
         <div className="space-y-4 max-h-[60vh] overflow-y-auto os-scroll pr-1">
           <div className="space-y-2">
-            <Label className="text-[#919BB0]">Bio</Label>
+            <Label className="text-[#8D98A8]">Bio</Label>
             <Textarea
               value={bio}
               onChange={(e) => setBio(e.target.value)}
@@ -488,7 +488,7 @@ function EditProfileDialog({
             <p className="text-[10px] text-[#5C6478] text-right">{bio.length}/500</p>
           </div>
           <div className="space-y-2">
-            <Label className="text-[#919BB0]">Avatar URL</Label>
+            <Label className="text-[#8D98A8]">Avatar URL</Label>
             <Input
               value={avatarUrl}
               onChange={(e) => setAvatarUrl(e.target.value)}
@@ -497,7 +497,7 @@ function EditProfileDialog({
             />
           </div>
           <div className="space-y-2">
-            <Label className="text-[#919BB0]">Country</Label>
+            <Label className="text-[#8D98A8]">Country</Label>
             <Input
               value={country}
               onChange={(e) => setCountry(e.target.value)}
@@ -507,7 +507,7 @@ function EditProfileDialog({
             />
           </div>
           <div className="space-y-2">
-            <Label className="text-[#919BB0]">Languages (comma separated)</Label>
+            <Label className="text-[#8D98A8]">Languages (comma separated)</Label>
             <Input
               value={languages}
               onChange={(e) => setLanguages(e.target.value)}
@@ -516,7 +516,7 @@ function EditProfileDialog({
             />
           </div>
           <div className="space-y-2">
-            <Label className="text-[#919BB0]">Interests (comma separated)</Label>
+            <Label className="text-[#8D98A8]">Interests (comma separated)</Label>
             <Input
               value={interests}
               onChange={(e) => setInterests(e.target.value)}
@@ -525,7 +525,7 @@ function EditProfileDialog({
             />
           </div>
           <div className="space-y-2">
-            <Label className="text-[#919BB0]">Profile visibility</Label>
+            <Label className="text-[#8D98A8]">Profile visibility</Label>
             <Select value={profileVisibility} onValueChange={setProfileVisibility}>
               <SelectTrigger className="bg-[#0B0F18] border-white/10 text-white">
                 <SelectValue />
@@ -542,7 +542,7 @@ function EditProfileDialog({
           <Button variant="outline" onClick={() => onOpenChange(false)} className="border-white/10 text-white hover:bg-white/5">
             {t('common.cancel')}
           </Button>
-          <Button onClick={save} disabled={saving} className="bg-gradient-to-r from-[#8B7CFF] to-[#43D9FF] text-[#080B12] hover:opacity-90">
+          <Button onClick={save} disabled={saving} className="bg-gradient-to-r [#9BC9EB] text-[#090B0F] hover:opacity-90">
             <Save className="h-3.5 w-3.5" />
             {t('profile.save')}
           </Button>

@@ -169,10 +169,10 @@ export function FriendsView() {
   }
 
   return (
-    <div className="h-screen flex flex-col bg-[#080B12] overflow-hidden">
+    <div className="h-screen flex flex-col bg-[#090B0F] overflow-hidden">
       <header className="flex items-center justify-between h-14 px-4 border-b border-white/5 os-glass-strong shrink-0">
         <h1 className="text-base font-semibold text-white">{t('friends.title')}</h1>
-        <span className="text-xs text-[#919BB0]">{friends.length} friends · {incoming.length} requests</span>
+        <span className="text-xs text-[#8D98A8]">{friends.length} friends · {incoming.length} requests</span>
       </header>
 
       <div className="p-3 border-b border-white/5">
@@ -238,11 +238,11 @@ export function FriendsView() {
           {/* All friends */}
           <Section title={t('friends.all')} icon={<Users className="h-3.5 w-3.5" />} count={filteredFriends.length}>
             {loading ? (
-              <p className="text-sm text-[#919BB0] py-4 text-center">{t('common.loading')}</p>
+              <p className="text-sm text-[#8D98A8] py-4 text-center">{t('common.loading')}</p>
             ) : filteredFriends.length === 0 ? (
               <div className="py-10 text-center">
                 <Users className="h-8 w-8 mx-auto text-[#5C6478] mb-2" />
-                <p className="text-sm text-[#919BB0]">
+                <p className="text-sm text-[#8D98A8]">
                   {query ? 'No friends match your search.' : t('friends.empty')}
                 </p>
                 {!query && (
@@ -280,7 +280,7 @@ function Section({ title, icon, count, children }: { title: string; icon: React.
       <h2 className="text-xs uppercase tracking-wider text-[#5C6478] font-semibold mb-3 flex items-center gap-1.5">
         {icon}
         {title}
-        {count !== undefined && <span className="text-[#43D9FF]">· {count}</span>}
+        {count !== undefined && <span className="text-[#9BC9EB]">· {count}</span>}
       </h2>
       <div className="space-y-2">{children}</div>
     </div>
@@ -305,7 +305,7 @@ function FriendCard({
       <button onClick={onViewProfile} className="relative shrink-0">
         <Avatar nickname={friend.nickname} url={friend.avatarUrl} size={44} tier={friend.membershipTier} />
         {isOnline && (
-          <span className="absolute -bottom-0.5 -right-0.5 w-3 h-3 rounded-full bg-[#35C98B] border-2 border-[#0B0F18]" />
+          <span className="absolute -bottom-0.5 -right-0.5 w-3 h-3 rounded-full bg-[#54C99A] border-2 border-[#0B0F18]" />
         )}
       </button>
       <div className="min-w-0 flex-1">
@@ -315,9 +315,9 @@ function FriendCard({
             {friend.membershipTier && friend.membershipTier !== 'free' && <MembershipBadge tier={friend.membershipTier} />}
           </div>
         </button>
-        <div className="text-[11px] text-[#919BB0] truncate">
+        <div className="text-[11px] text-[#8D98A8] truncate">
           {isOnline ? (
-            <span className="text-[#35C98B]">Online now</span>
+            <span className="text-[#54C99A]">Online now</span>
           ) : friend.lastSeenAt ? (
             `Last seen ${formatDistanceToNow(new Date(friend.lastSeenAt), { addSuffix: true })}`
           ) : (
@@ -333,7 +333,7 @@ function FriendCard({
           size="sm"
           variant="ghost"
           onClick={onMessage}
-          className="h-8 w-8 p-0 text-[#919BB0] hover:text-[#43D9FF] hover:bg-[#43D9FF]/10"
+          className="h-8 w-8 p-0 text-[#8D98A8] hover:text-[#9BC9EB] hover:bg-[#9BC9EB]/10"
           title={t('profile.message')}
         >
           <MessageSquare className="h-4 w-4" />
@@ -342,7 +342,7 @@ function FriendCard({
           size="sm"
           variant="ghost"
           onClick={onRemove}
-          className="h-8 w-8 p-0 text-[#919BB0] hover:text-[#FF647C] hover:bg-[#FF647C]/10"
+          className="h-8 w-8 p-0 text-[#8D98A8] hover:text-[#E47B7B] hover:bg-[#E47B7B]/10"
           title={t('friends.remove')}
         >
           <UserMinus className="h-4 w-4" />
@@ -382,7 +382,7 @@ function RequestCard({
             {target.membershipTier && target.membershipTier !== 'free' && <MembershipBadge tier={target.membershipTier} />}
           </div>
         </button>
-        <div className="text-[11px] text-[#919BB0] truncate">
+        <div className="text-[11px] text-[#8D98A8] truncate">
           {direction === 'incoming' ? (req.message || 'Sent you a friend request') : 'Pending request'}
           {' · '}
           {formatDistanceToNow(new Date(req.createdAt), { addSuffix: true })}
@@ -393,7 +393,7 @@ function RequestCard({
           <Button
             size="sm"
             onClick={onAccept}
-            className="h-8 px-3 bg-[#35C98B] text-[#080B12] hover:bg-[#35C98B]/80"
+            className="h-8 px-3 bg-[#54C99A] text-[#090B0F] hover:bg-[#54C99A]/80"
           >
             <Check className="h-3.5 w-3.5" />
             {t('friends.accept')}
@@ -402,7 +402,7 @@ function RequestCard({
             size="sm"
             variant="outline"
             onClick={onDecline}
-            className="h-8 px-3 border-white/10 text-[#919BB0] hover:text-[#FF647C] hover:border-[#FF647C]/40"
+            className="h-8 px-3 border-white/10 text-[#8D98A8] hover:text-[#E47B7B] hover:border-[#E47B7B]/40"
           >
             <X className="h-3.5 w-3.5" />
             {t('friends.decline')}
@@ -413,7 +413,7 @@ function RequestCard({
           size="sm"
           variant="outline"
           onClick={onCancel}
-          className="h-8 px-3 border-white/10 text-[#919BB0] hover:text-[#FF647C] hover:border-[#FF647C]/40"
+          className="h-8 px-3 border-white/10 text-[#8D98A8] hover:text-[#E47B7B] hover:border-[#E47B7B]/40"
         >
           <UserX className="h-3.5 w-3.5" />
           Cancel

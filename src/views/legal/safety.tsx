@@ -60,14 +60,14 @@ export function SafetyView() {
     <div className="min-h-screen flex flex-col">
       <header className="sticky top-0 z-30 os-glass-strong border-b border-white/5">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between">
-          <button onClick={() => navigate({ name: 'landing' })} className="flex items-center gap-2 text-sm text-[#919BB0] hover:text-white transition">
+          <button onClick={() => navigate({ name: 'landing' })} className="flex items-center gap-2 text-sm text-[#8D98A8] hover:text-white transition">
             <ArrowLeft className="h-4 w-4 os-flip" />
             Back
           </button>
           <Logo size={22} />
           <Button
             size="sm"
-            className="bg-gradient-to-r from-[#8B7CFF] to-[#43D9FF] text-[#080B12] hover:opacity-90"
+            className="bg-gradient-to-r [#9BC9EB] text-[#090B0F] hover:opacity-90"
             onClick={() => navigate({ name: 'enter' })}
           >
             {t('hero.cta.enter')}
@@ -77,11 +77,11 @@ export function SafetyView() {
 
       <section className="px-4 sm:px-6 lg:px-8 pt-16 pb-10 text-center">
         <div className="max-w-3xl mx-auto">
-          <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#FF647C]/15 border border-[#FF647C]/30 text-xs text-[#FF647C] mb-5">
+          <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#E47B7B]/15 border border-[#E47B7B]/30 text-xs text-[#E47B7B] mb-5">
             <Shield className="h-3 w-3" /> Safety information
           </div>
           <h1 className="text-3xl sm:text-5xl font-bold tracking-tight os-gradient-text">Talk to strangers, safely.</h1>
-          <p className="mt-4 text-lg text-[#919BB0] max-w-2xl mx-auto">
+          <p className="mt-4 text-lg text-[#8D98A8] max-w-2xl mx-auto">
             OTHERSPACE gives you tools to stay in control. Here is how to use them — and what to do when something goes wrong.
           </p>
         </div>
@@ -94,23 +94,23 @@ export function SafetyView() {
             return (
               <Card key={i} className="os-glass p-5 os-ring-hover">
                 <div className="flex items-start gap-3">
-                  <div className="w-10 h-10 rounded-lg bg-gradient-to-br from-[#8B7CFF]/20 to-[#43D9FF]/20 border border-white/5 flex items-center justify-center shrink-0">
-                    <Icon className="h-4 w-4 text-[#43D9FF]" />
+                  <div className="w-10 h-10 rounded-lg bg-gradient-to-br from-[#9BC9EB]/20 to-[#9BC9EB]/20 border border-white/5 flex items-center justify-center shrink-0">
+                    <Icon className="h-4 w-4 text-[#9BC9EB]" />
                   </div>
                   <div className="min-w-0">
                     <h2 className="text-base font-semibold text-white">{s.title}</h2>
-                    <p className="text-sm text-[#919BB0] mt-2 leading-relaxed">{s.body}</p>
+                    <p className="text-sm text-[#8D98A8] mt-2 leading-relaxed">{s.body}</p>
                   </div>
                 </div>
               </Card>
             )
           })}
 
-          <Card className="os-glass p-5 border-[#F4B85B]/20">
-            <h2 className="text-base font-semibold text-[#F4B85B] flex items-center gap-2">
+          <Card className="os-glass p-5 border-[#B9A78D]/20">
+            <h2 className="text-base font-semibold text-[#B9A78D] flex items-center gap-2">
               <Phone className="h-4 w-4" /> Crisis resources
             </h2>
-            <ul className="mt-3 space-y-2 text-sm text-[#919BB0]">
+            <ul className="mt-3 space-y-2 text-sm text-[#8D98A8]">
               <li><span className="text-white">United States:</span> 988 (Suicide and Crisis Lifeline) · Text 988</li>
               <li><span className="text-white">United Kingdom:</span> 116 123 (Samaritans)</li>
               <li><span className="text-white">International:</span> findahelpline.com lists free, confidential hotlines in over 130 countries.</li>
@@ -123,8 +123,8 @@ export function SafetyView() {
 
           <Card className="os-glass p-5">
             <h2 className="text-base font-semibold text-white">Contacting safety & moderation</h2>
-            <p className="text-sm text-[#919BB0] mt-2 leading-relaxed">
-              For non-urgent safety concerns that don't fit the in-app report flow, reach us via our <button onClick={() => navigate({ name: 'contact' })} className="text-[#43D9FF] hover:underline">contact page</button>. For urgent legal or law-enforcement requests, please use the contact page with subject "Legal request" — staff will respond promptly.
+            <p className="text-sm text-[#8D98A8] mt-2 leading-relaxed">
+              For non-urgent safety concerns that don't fit the in-app report flow, reach us via our <button onClick={() => navigate({ name: 'contact' })} className="text-[#9BC9EB] hover:underline">contact page</button>. For urgent legal or law-enforcement requests, please use the contact page with subject "Legal request" — staff will respond promptly.
             </p>
           </Card>
         </div>

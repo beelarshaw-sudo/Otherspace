@@ -152,7 +152,7 @@ export function ChatApp({ roomId }: { roomId?: string }) {
   }, [rooms])
 
   return (
-    <div className="h-screen flex flex-col bg-[#080B12] overflow-hidden">
+    <div className="h-screen flex flex-col bg-[#090B0F] overflow-hidden">
       {/* Top bar (mobile) */}
       <header className="md:hidden flex items-center justify-between h-14 px-3 border-b border-white/5 os-glass-strong">
         <Sheet open={mobileNavOpen} onOpenChange={setMobileNavOpen}>
@@ -177,11 +177,11 @@ export function ChatApp({ roomId }: { roomId?: string }) {
         </aside>
 
         {/* Rooms list */}
-        <aside className="hidden md:flex w-60 lg:w-72 flex-col border-r border-white/5 bg-[#080B12] shrink-0">
+        <aside className="hidden md:flex w-60 lg:w-72 flex-col border-r border-white/5 bg-[#090B0F] shrink-0">
           <div className="p-3 border-b border-white/5">
             <div className="flex items-center justify-between mb-2">
-              <h2 className="text-xs font-semibold text-[#919BB0] uppercase tracking-wider">Public rooms</h2>
-              <span className="text-[10px] text-[#35C98B] flex items-center gap-1">
+              <h2 className="text-xs font-semibold text-[#8D98A8] uppercase tracking-wider">Public rooms</h2>
+              <span className="text-[10px] text-[#54C99A] flex items-center gap-1">
                 <span className="os-presence-dot" style={{ width: 6, height: 6 }} />
                 {onlineCount} online
               </span>
@@ -197,14 +197,14 @@ export function ChatApp({ roomId }: { roomId?: string }) {
                       key={r.id}
                       onClick={() => setActiveRoomId(r.id)}
                       className={`w-full text-left px-2.5 py-2 rounded-md transition flex items-start gap-2 ${
-                        activeRoomId === r.id ? 'bg-white/5 text-white' : 'text-[#919BB0] hover:bg-white/5 hover:text-white'
+                        activeRoomId === r.id ? 'bg-white/5 text-white' : 'text-[#8D98A8] hover:bg-white/5 hover:text-white'
                       }`}
                     >
-                      <Hash className="h-4 w-4 mt-0.5 shrink-0 text-[#43D9FF]/60" />
+                      <Hash className="h-4 w-4 mt-0.5 shrink-0 text-[#9BC9EB]/60" />
                       <div className="min-w-0 flex-1">
                         <div className="text-sm font-medium truncate flex items-center gap-1">
                           {r.name}
-                          {r.isOfficial && <span className="text-[9px] text-[#43D9FF]">●</span>}
+                          {r.isOfficial && <span className="text-[9px] text-[#9BC9EB]">●</span>}
                         </div>
                         <div className="text-[11px] text-[#5C6478] truncate">{r.memberCount} members · {r.messageCount} msgs</div>
                       </div>
@@ -223,11 +223,11 @@ export function ChatApp({ roomId }: { roomId?: string }) {
           ) : (
             <div className="flex-1 flex items-center justify-center text-center p-8">
               <div>
-                <div className="inline-flex items-center justify-center w-16 h-16 rounded-2xl bg-gradient-to-br from-[#8B7CFF]/20 to-[#43D9FF]/20 mb-4">
-                  <Sparkles className="h-8 w-8 text-[#43D9FF]" />
+                <div className="inline-flex items-center justify-center w-16 h-16 rounded-2xl bg-gradient-to-br from-[#9BC9EB]/20 to-[#9BC9EB]/20 mb-4">
+                  <Sparkles className="h-8 w-8 text-[#9BC9EB]" />
                 </div>
                 <h2 className="text-xl font-semibold text-white">Select a room to start chatting</h2>
-                <p className="text-[#919BB0] mt-2">Pick one from the left, or explore more.</p>
+                <p className="text-[#8D98A8] mt-2">Pick one from the left, or explore more.</p>
                 <Button
                   variant="outline"
                   size="sm"
@@ -252,13 +252,13 @@ export function ChatApp({ roomId }: { roomId?: string }) {
               key={i}
               onClick={item.onClick}
               className={`flex flex-col items-center gap-0.5 px-3 py-1 relative ${
-                item.active ? 'text-[#43D9FF]' : 'text-[#919BB0]'
+                item.active ? 'text-[#9BC9EB]' : 'text-[#8D98A8]'
               }`}
             >
               <Icon className="h-5 w-5" />
               <span className="text-[10px]">{item.label}</span>
               {item.badge ? (
-                <span className="absolute top-0 right-1 bg-[#FF647C] text-white text-[9px] rounded-full px-1.5 py-0.5 min-w-[16px] h-4 flex items-center justify-center">
+                <span className="absolute top-0 right-1 bg-[#E47B7B] text-white text-[9px] rounded-full px-1.5 py-0.5 min-w-[16px] h-4 flex items-center justify-center">
                   {item.badge > 9 ? '9+' : item.badge}
                 </span>
               ) : null}
@@ -287,13 +287,13 @@ export function ChatApp({ roomId }: { roomId?: string }) {
                   key={i}
                   onClick={item.onClick}
                   className={`w-full flex items-center gap-3 px-3 py-2 rounded-md text-sm transition relative ${
-                    item.active ? 'bg-white/5 text-white' : 'text-[#919BB0] hover:bg-white/5 hover:text-white'
+                    item.active ? 'bg-white/5 text-white' : 'text-[#8D98A8] hover:bg-white/5 hover:text-white'
                   }`}
                 >
                   <Icon className="h-4 w-4 shrink-0" />
                   <span className="flex-1 text-left">{item.label}</span>
                   {item.badge ? (
-                    <span className="bg-[#FF647C] text-white text-[10px] rounded-full px-1.5 min-w-[18px] h-4 flex items-center justify-center">
+                    <span className="bg-[#E47B7B] text-white text-[10px] rounded-full px-1.5 min-w-[18px] h-4 flex items-center justify-center">
                       {item.badge > 9 ? '9+' : item.badge}
                     </span>
                   ) : null}
@@ -301,25 +301,25 @@ export function ChatApp({ roomId }: { roomId?: string }) {
               )
             })}
             <div className="my-2 border-t border-white/5" />
-            <button onClick={() => navigate({ name: 'profile', nickname: user.nickname })} className="w-full flex items-center gap-3 px-3 py-2 rounded-md text-sm text-[#919BB0] hover:bg-white/5 hover:text-white transition">
+            <button onClick={() => navigate({ name: 'profile', nickname: user.nickname })} className="w-full flex items-center gap-3 px-3 py-2 rounded-md text-sm text-[#8D98A8] hover:bg-white/5 hover:text-white transition">
               <UserIcon className="h-4 w-4 shrink-0" />
               {t('nav.profile')}
             </button>
-            <button onClick={() => navigate({ name: 'membership' })} className="w-full flex items-center gap-3 px-3 py-2 rounded-md text-sm text-[#919BB0] hover:bg-white/5 hover:text-white transition">
-              <Crown className="h-4 w-4 shrink-0 text-[#F4B85B]" />
+            <button onClick={() => navigate({ name: 'membership' })} className="w-full flex items-center gap-3 px-3 py-2 rounded-md text-sm text-[#8D98A8] hover:bg-white/5 hover:text-white transition">
+              <Crown className="h-4 w-4 shrink-0 text-[#B9A78D]" />
               {t('nav.premium')}
             </button>
-            <button onClick={() => navigate({ name: 'settings' })} className="w-full flex items-center gap-3 px-3 py-2 rounded-md text-sm text-[#919BB0] hover:bg-white/5 hover:text-white transition">
+            <button onClick={() => navigate({ name: 'settings' })} className="w-full flex items-center gap-3 px-3 py-2 rounded-md text-sm text-[#8D98A8] hover:bg-white/5 hover:text-white transition">
               <Settings className="h-4 w-4 shrink-0" />
               {t('nav.settings')}
             </button>
             {isAdmin && (
-              <button onClick={() => navigate({ name: 'admin' })} className="w-full flex items-center gap-3 px-3 py-2 rounded-md text-sm text-[#43D9FF] hover:bg-white/5 transition">
+              <button onClick={() => navigate({ name: 'admin' })} className="w-full flex items-center gap-3 px-3 py-2 rounded-md text-sm text-[#9BC9EB] hover:bg-white/5 transition">
                 <Shield className="h-4 w-4 shrink-0" />
                 {t('nav.admin')}
               </button>
             )}
-            <button onClick={logout} className="w-full flex items-center gap-3 px-3 py-2 rounded-md text-sm text-[#FF647C] hover:bg-[#FF647C]/10 transition">
+            <button onClick={logout} className="w-full flex items-center gap-3 px-3 py-2 rounded-md text-sm text-[#E47B7B] hover:bg-[#E47B7B]/10 transition">
               <LogOut className="h-4 w-4 shrink-0 os-flip" />
               {t('nav.logout')}
             </button>
@@ -337,7 +337,7 @@ export function ChatApp({ roomId }: { roomId?: string }) {
                 {user.nickname}
                 <MembershipBadge tier={user.membershipTier} />
               </div>
-              <div className="text-[11px] text-[#919BB0] truncate flex items-center gap-1">
+              <div className="text-[11px] text-[#8D98A8] truncate flex items-center gap-1">
                 <RoleBadge role={user.role} />
                 {user.accountType === 'guest' ? 'Guest' : 'Registered'}
               </div>

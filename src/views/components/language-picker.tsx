@@ -37,14 +37,14 @@ export function LanguagePicker({
   return (
     <Select value={locale} onValueChange={(v) => handleChange(v as Locale)}>
       <SelectTrigger className="w-[140px] h-9 bg-[#0B0F18] border-white/10 text-white text-sm">
-        <Globe className="h-3.5 w-3.5 mr-2 text-[#919BB0]" />
+        <Globe className="h-3.5 w-3.5 mr-2 text-[#8D98A8]" />
         <SelectValue />
       </SelectTrigger>
       <SelectContent className="bg-[#101522] border-white/10">
         {(Object.keys(LOCALE_NAMES) as Locale[]).map((l) => (
           <SelectItem key={l} value={l} className="text-white focus:bg-white/5">
             <span className="flex items-center gap-2">
-              {RTL_LOCALES.includes(l) && <span className="text-[10px] text-[#43D9FF]">RTL</span>}
+              {RTL_LOCALES.includes(l) && <span className="text-[10px] text-[#9BC9EB]">RTL</span>}
               {LOCALE_NAMES[l]}
             </span>
           </SelectItem>

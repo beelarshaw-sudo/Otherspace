@@ -58,14 +58,14 @@ export function AboutView() {
     <div className="min-h-screen flex flex-col">
       <header className="sticky top-0 z-30 os-glass-strong border-b border-white/5">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between">
-          <button onClick={() => navigate({ name: 'landing' })} className="flex items-center gap-2 text-sm text-[#919BB0] hover:text-white transition">
+          <button onClick={() => navigate({ name: 'landing' })} className="flex items-center gap-2 text-sm text-[#8D98A8] hover:text-white transition">
             <ArrowLeft className="h-4 w-4 os-flip" />
             Back
           </button>
           <Logo size={22} />
           <Button
             size="sm"
-            className="bg-gradient-to-r from-[#8B7CFF] to-[#43D9FF] text-[#080B12] hover:opacity-90"
+            className="bg-gradient-to-r [#9BC9EB] text-[#090B0F] hover:opacity-90"
             onClick={() => navigate({ name: 'enter' })}
           >
             {t('hero.cta.enter')}
@@ -75,11 +75,11 @@ export function AboutView() {
 
       <section className="px-4 sm:px-6 lg:px-8 pt-16 pb-10 text-center">
         <div className="max-w-3xl mx-auto">
-          <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-gradient-to-r from-[#8B7CFF]/15 to-[#43D9FF]/15 border border-white/10 text-xs text-[#43D9FF] mb-5">
+          <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-gradient-to-r from-[#9BC9EB]/15 to-[#9BC9EB]/15 border border-white/10 text-xs text-[#9BC9EB] mb-5">
             <Sparkles className="h-3 w-3" /> About OTHERSPACE
           </div>
           <h1 className="text-3xl sm:text-5xl font-bold tracking-tight os-gradient-text">The world is closer than you think.</h1>
-          <p className="mt-4 text-lg text-[#919BB0] max-w-2xl mx-auto">
+          <p className="mt-4 text-lg text-[#8D98A8] max-w-2xl mx-auto">
             OTHERSPACE is a global, pseudonymous chat platform for strangers to meet, talk, and discover perspectives they wouldn't otherwise encounter.
           </p>
         </div>
@@ -89,7 +89,7 @@ export function AboutView() {
         <div className="max-w-3xl mx-auto">
           <Card className="os-glass p-6 os-ring-hover">
             <h2 className="text-xl font-semibold text-white">Our story</h2>
-            <div className="mt-4 space-y-3 text-sm text-[#919BB0] leading-relaxed">
+            <div className="mt-4 space-y-3 text-sm text-[#8D98A8] leading-relaxed">
               <p>
                 OTHERSPACE started as a simple question: what if talking to a stranger on the other side of the world could feel as natural as sending a text? Social platforms had become about curating audiences and optimizing engagement. We wanted to build something quieter and stranger — a place where you could show up, pick a name, and just talk.
               </p>
@@ -115,11 +115,11 @@ export function AboutView() {
               const Icon = v.icon
               return (
                 <Card key={v.title} className="os-glass p-5 os-ring-hover">
-                  <div className="w-10 h-10 rounded-lg bg-gradient-to-br from-[#8B7CFF]/20 to-[#43D9FF]/20 border border-white/5 flex items-center justify-center mb-3">
-                    <Icon className="h-4 w-4 text-[#43D9FF]" />
+                  <div className="w-10 h-10 rounded-lg bg-gradient-to-br from-[#9BC9EB]/20 to-[#9BC9EB]/20 border border-white/5 flex items-center justify-center mb-3">
+                    <Icon className="h-4 w-4 text-[#9BC9EB]" />
                   </div>
                   <h3 className="font-semibold text-white">{v.title}</h3>
-                  <p className="text-sm text-[#919BB0] mt-2 leading-relaxed">{v.body}</p>
+                  <p className="text-sm text-[#8D98A8] mt-2 leading-relaxed">{v.body}</p>
                 </Card>
               )
             })}
@@ -135,9 +135,9 @@ export function AboutView() {
               const Icon = s.icon
               return (
                 <Card key={s.label} className="os-glass p-4 text-center">
-                  <Icon className="h-5 w-5 mx-auto text-[#43D9FF] mb-2" />
+                  <Icon className="h-5 w-5 mx-auto text-[#9BC9EB] mb-2" />
                   <div className="text-xl font-bold text-white">{s.value}</div>
-                  <div className="text-[11px] text-[#919BB0] mt-0.5">{s.label}</div>
+                  <div className="text-[11px] text-[#8D98A8] mt-0.5">{s.label}</div>
                 </Card>
               )
             })}
@@ -149,12 +149,12 @@ export function AboutView() {
         <div className="max-w-3xl mx-auto">
           <Card className="os-glass p-6">
             <h2 className="text-lg font-semibold text-white flex items-center gap-2">
-              <Code className="h-4 w-4 text-[#43D9FF]" /> Built with
+              <Code className="h-4 w-4 text-[#9BC9EB]" /> Built with
             </h2>
             <ul className="mt-3 space-y-1.5">
               {TECH_STACK.map((line) => (
-                <li key={line} className="text-sm text-[#919BB0] flex items-start gap-2">
-                  <span className="text-[#43D9FF] mt-0.5">·</span>
+                <li key={line} className="text-sm text-[#8D98A8] flex items-start gap-2">
+                  <span className="text-[#9BC9EB] mt-0.5">·</span>
                   <span>{line}</span>
                 </li>
               ))}
@@ -165,13 +165,13 @@ export function AboutView() {
 
       <section className="px-4 sm:px-6 lg:px-8 pb-16 border-t border-white/5 pt-12">
         <div className="max-w-3xl mx-auto text-center">
-          <Zap className="h-8 w-8 mx-auto text-[#F4B85B] mb-3" />
+          <Zap className="h-8 w-8 mx-auto text-[#B9A78D] mb-3" />
           <h2 className="text-2xl sm:text-3xl font-bold text-white">Step in.</h2>
-          <p className="text-[#919BB0] mt-2">Pick a nickname. Say hello to someone new.</p>
+          <p className="text-[#8D98A8] mt-2">Pick a nickname. Say hello to someone new.</p>
           <div className="mt-6 flex flex-col sm:flex-row items-center justify-center gap-3">
             <Button
               size="lg"
-              className="bg-gradient-to-r from-[#8B7CFF] to-[#43D9FF] text-[#080B12] hover:opacity-90 font-semibold px-8 h-12"
+              className="bg-gradient-to-r [#9BC9EB] text-[#090B0F] hover:opacity-90 font-semibold px-8 h-12"
               onClick={() => navigate({ name: 'enter' })}
             >
               {t('hero.cta.enter')}
@@ -182,7 +182,7 @@ export function AboutView() {
               className="border-white/10 text-white hover:bg-white/5 h-12"
               onClick={() => navigate({ name: 'pricing' })}
             >
-              <Crown className="h-4 w-4 text-[#F4B85B]" /> See plans
+              <Crown className="h-4 w-4 text-[#B9A78D]" /> See plans
             </Button>
           </div>
         </div>

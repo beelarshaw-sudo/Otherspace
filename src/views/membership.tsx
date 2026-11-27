@@ -91,10 +91,10 @@ export function MembershipView() {
   const sortedPlans = [...plans].sort((a, b) => a.priceMonthly - b.priceMonthly)
 
   return (
-    <div className="h-screen flex flex-col bg-[#080B12] overflow-hidden">
+    <div className="h-screen flex flex-col bg-[#090B0F] overflow-hidden">
       <header className="flex items-center justify-between h-14 px-4 border-b border-white/5 os-glass-strong shrink-0">
         <div className="flex items-center gap-2">
-          <Button variant="ghost" size="icon" className="h-9 w-9 text-[#919BB0]" onClick={() => navigate({ name: 'chat' })}>
+          <Button variant="ghost" size="icon" className="h-9 w-9 text-[#8D98A8]" onClick={() => navigate({ name: 'chat' })}>
             <ArrowLeft className="h-4 w-4 os-flip" />
           </Button>
           <h1 className="text-base font-semibold text-white">{t('premium.title')}</h1>
@@ -108,18 +108,18 @@ export function MembershipView() {
             <Card className={cn(
               'p-5 os-glass os-ring-hover',
               user.membershipTier === 'free' ? 'border-white/10' :
-              user.membershipTier === 'plus' ? 'border-[#8B7CFF]/30' : 'border-[#F4B85B]/30',
+              user.membershipTier === 'plus' ? 'border-[#9BC9EB]/30' : 'border-[#B9A78D]/30',
             )}>
               <div className="flex items-center gap-4">
                 <Avatar nickname={user.nickname} url={user.avatarUrl} size={56} tier={user.membershipTier} frame={user.avatarFrame} />
                 <div className="min-w-0 flex-1">
-                  <div className="text-xs text-[#919BB0] uppercase tracking-wider">{t('premium.current')}</div>
+                  <div className="text-xs text-[#8D98A8] uppercase tracking-wider">{t('premium.current')}</div>
                   <div className="text-lg font-bold text-white flex items-center gap-2 capitalize">
                     {user.membershipTier === 'free' ? t('premium.free') :
                      user.membershipTier === 'plus' ? t('premium.plus') : t('premium.supporter')}
                     <MembershipBadge tier={user.membershipTier} />
                   </div>
-                  <p className="text-xs text-[#919BB0] mt-1">
+                  <p className="text-xs text-[#8D98A8] mt-1">
                     {user.membershipTier === 'free'
                       ? 'You are on the free plan. Core platform is always free — upgrade for premium perks.'
                       : `Thanks for supporting OTHERSPACE. Your subscription is active.`}
@@ -135,12 +135,12 @@ export function MembershipView() {
             <Card className="os-glass p-5 flex flex-col">
               <div className="flex-1">
                 <div className="text-xs uppercase tracking-wider text-[#5C6478] mb-1">{t('premium.free')}</div>
-                <div className="text-3xl font-bold text-white">$0<span className="text-sm text-[#919BB0] font-normal">{t('premium.per.month')}</span></div>
-                <p className="text-xs text-[#919BB0] mt-2">The full OTHERSPACE experience.</p>
+                <div className="text-3xl font-bold text-white">$0<span className="text-sm text-[#8D98A8] font-normal">{t('premium.per.month')}</span></div>
+                <p className="text-xs text-[#8D98A8] mt-2">The full OTHERSPACE experience.</p>
                 <ul className="mt-4 space-y-2">
                   {FREE_FEATURES.map((f) => (
-                    <li key={f} className="flex items-start gap-2 text-sm text-[#F3F5FA]">
-                      <Check className="h-3.5 w-3.5 text-[#35C98B] mt-0.5 shrink-0" />
+                    <li key={f} className="flex items-start gap-2 text-sm text-[#D3D8E0]">
+                      <Check className="h-3.5 w-3.5 text-[#54C99A] mt-0.5 shrink-0" />
                       <span>{f}</span>
                     </li>
                   ))}
@@ -158,7 +158,7 @@ export function MembershipView() {
 
             {loading ? (
               <Card className="os-glass p-5 col-span-2 flex items-center justify-center">
-                <Loader2 className="h-5 w-5 animate-spin text-[#919BB0]" />
+                <Loader2 className="h-5 w-5 animate-spin text-[#8D98A8]" />
               </Card>
             ) : sortedPlans.map((plan, idx) => {
               const isCurrent = user?.membershipTier === plan.tier
@@ -168,28 +168,28 @@ export function MembershipView() {
                   key={plan.id}
                   className={cn(
                     'p-5 flex flex-col relative',
-                    plan.tier === 'supporter' ? 'os-glass border-[#F4B85B]/30' : 'os-glass border-[#8B7CFF]/30',
-                    isPopular && 'md:scale-105 md:shadow-xl md:shadow-[#8B7CFF]/10',
+                    plan.tier === 'supporter' ? 'os-glass border-[#B9A78D]/30' : 'os-glass border-[#9BC9EB]/30',
+                    isPopular && 'md:scale-105 md:shadow-xl md:shadow-[#9BC9EB]/10',
                   )}
                 >
                   {isPopular && (
-                    <div className="absolute -top-2.5 left-1/2 -translate-x-1/2 px-2 py-0.5 rounded-full text-[10px] font-semibold bg-gradient-to-r from-[#8B7CFF] to-[#43D9FF] text-[#080B12]">
+                    <div className="absolute -top-2.5 left-1/2 -translate-x-1/2 px-2 py-0.5 rounded-full text-[10px] font-semibold bg-gradient-to-r [#9BC9EB] text-[#090B0F]">
                       POPULAR
                     </div>
                   )}
                   <div className="flex-1">
                     <div className="text-xs uppercase tracking-wider text-[#5C6478] mb-1 flex items-center gap-1.5">
-                      {plan.tier === 'supporter' ? <Crown className="h-3 w-3 text-[#F4B85B]" /> : <Sparkles className="h-3 w-3 text-[#8B7CFF]" />}
+                      {plan.tier === 'supporter' ? <Crown className="h-3 w-3 text-[#B9A78D]" /> : <Sparkles className="h-3 w-3 text-[#9BC9EB]" />}
                       {plan.name}
                     </div>
                     <div className="text-3xl font-bold text-white">
-                      {plan.priceMonthlyDisplay}<span className="text-sm text-[#919BB0] font-normal">{t('premium.per.month')}</span>
+                      {plan.priceMonthlyDisplay}<span className="text-sm text-[#8D98A8] font-normal">{t('premium.per.month')}</span>
                     </div>
-                    {plan.description && <p className="text-xs text-[#919BB0] mt-2">{plan.description}</p>}
+                    {plan.description && <p className="text-xs text-[#8D98A8] mt-2">{plan.description}</p>}
                     <ul className="mt-4 space-y-2">
                       {plan.features.map((f) => (
-                        <li key={f} className="flex items-start gap-2 text-sm text-[#F3F5FA]">
-                          <Check className={cn('h-3.5 w-3.5 mt-0.5 shrink-0', plan.tier === 'supporter' ? 'text-[#F4B85B]' : 'text-[#43D9FF]')} />
+                        <li key={f} className="flex items-start gap-2 text-sm text-[#D3D8E0]">
+                          <Check className={cn('h-3.5 w-3.5 mt-0.5 shrink-0', plan.tier === 'supporter' ? 'text-[#B9A78D]' : 'text-[#9BC9EB]')} />
                           <span>{f}</span>
                         </li>
                       ))}
@@ -201,8 +201,8 @@ export function MembershipView() {
                     className={cn(
                       'mt-5 font-semibold',
                       plan.tier === 'supporter'
-                        ? 'bg-gradient-to-r from-[#F4B85B] to-[#FF647C] text-[#080B12] hover:opacity-90'
-                        : 'bg-gradient-to-r from-[#8B7CFF] to-[#43D9FF] text-[#080B12] hover:opacity-90',
+                        ? 'bg-gradient-to-r from-[#B9A78D] to-[#E47B7B] text-[#090B0F] hover:opacity-90'
+                        : 'bg-gradient-to-r [#9BC9EB] text-[#090B0F] hover:opacity-90',
                     )}
                   >
                     {purchasing === plan.id ? (
@@ -220,7 +220,7 @@ export function MembershipView() {
 
           <Card className="os-glass p-5">
             <h3 className="text-sm font-semibold text-white mb-2">Payment & billing</h3>
-            <p className="text-xs text-[#919BB0] leading-relaxed">
+            <p className="text-xs text-[#8D98A8] leading-relaxed">
               In production, clicking <strong>Upgrade</strong> redirects to a secure checkout hosted by our payment provider.
               In this sandbox, payment is simulated and your membership is activated immediately for demonstration purposes.
               All plans renew monthly. Cancel anytime from your account settings. Prices are shown in USD; local taxes may apply.

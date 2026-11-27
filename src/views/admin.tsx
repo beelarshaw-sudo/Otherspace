@@ -151,10 +151,10 @@ export function AdminView({ tab }: { tab?: string }) {
   // Guard
   if (!user || !['owner','admin','global_mod','support'].includes(user.role)) {
     return (
-      <div className="h-screen flex flex-col items-center justify-center bg-[#080B12] text-center p-4">
-        <ShieldAlert className="h-12 w-12 text-[#FF647C] mb-4" />
+      <div className="h-screen flex flex-col items-center justify-center bg-[#090B0F] text-center p-4">
+        <ShieldAlert className="h-12 w-12 text-[#E47B7B] mb-4" />
         <h1 className="text-xl font-bold text-white">Access denied</h1>
-        <p className="text-[#919BB0] mt-2 max-w-md">
+        <p className="text-[#8D98A8] mt-2 max-w-md">
           You do not have permission to view this page. Administration tools are restricted to staff.
         </p>
         <Button variant="outline" className="mt-4 border-white/10 text-white hover:bg-white/5" onClick={() => navigate({ name: 'chat' })}>
@@ -170,43 +170,43 @@ export function AdminView({ tab }: { tab?: string }) {
   }
 
   return (
-    <div className="h-screen flex flex-col bg-[#080B12] overflow-hidden">
+    <div className="h-screen flex flex-col bg-[#090B0F] overflow-hidden">
       <header className="flex items-center justify-between h-14 px-4 border-b border-white/5 os-glass-strong shrink-0">
         <div className="flex items-center gap-2">
-          <ShieldAlert className="h-4 w-4 text-[#FF647C]" />
+          <ShieldAlert className="h-4 w-4 text-[#E47B7B]" />
           <h1 className="text-base font-semibold text-white">{t('admin.title')}</h1>
-          <span className="text-xs text-[#919BB0] hidden sm:inline">· {user.role}</span>
+          <span className="text-xs text-[#8D98A8] hidden sm:inline">· {user.role}</span>
         </div>
       </header>
 
       <Tabs value={activeTab} onValueChange={onTabChange} className="flex-1 flex flex-col overflow-hidden">
         <div className="border-b border-white/5 os-glass px-2">
           <TabsList className="bg-transparent h-12 p-0 gap-1 overflow-x-auto">
-            <TabsTrigger value="overview" className="data-[state=active]:bg-white/5 text-[#919BB0] data-[state=active]:text-white gap-1.5 px-3">
+            <TabsTrigger value="overview" className="data-[state=active]:bg-white/5 text-[#8D98A8] data-[state=active]:text-white gap-1.5 px-3">
               <Activity className="h-3.5 w-3.5" /> Overview
             </TabsTrigger>
-            <TabsTrigger value="users" className="data-[state=active]:bg-white/5 text-[#919BB0] data-[state=active]:text-white gap-1.5 px-3">
+            <TabsTrigger value="users" className="data-[state=active]:bg-white/5 text-[#8D98A8] data-[state=active]:text-white gap-1.5 px-3">
               <Users className="h-3.5 w-3.5" /> Users
             </TabsTrigger>
-            <TabsTrigger value="rooms" className="data-[state=active]:bg-white/5 text-[#919BB0] data-[state=active]:text-white gap-1.5 px-3">
+            <TabsTrigger value="rooms" className="data-[state=active]:bg-white/5 text-[#8D98A8] data-[state=active]:text-white gap-1.5 px-3">
               <Hash className="h-3.5 w-3.5" /> Rooms
             </TabsTrigger>
-            <TabsTrigger value="messages" className="data-[state=active]:bg-white/5 text-[#919BB0] data-[state=active]:text-white gap-1.5 px-3">
+            <TabsTrigger value="messages" className="data-[state=active]:bg-white/5 text-[#8D98A8] data-[state=active]:text-white gap-1.5 px-3">
               <MessageSquare className="h-3.5 w-3.5" /> Messages
             </TabsTrigger>
-            <TabsTrigger value="reports" className="data-[state=active]:bg-white/5 text-[#919BB0] data-[state=active]:text-white gap-1.5 px-3">
+            <TabsTrigger value="reports" className="data-[state=active]:bg-white/5 text-[#8D98A8] data-[state=active]:text-white gap-1.5 px-3">
               <Flag className="h-3.5 w-3.5" /> Reports
             </TabsTrigger>
-            <TabsTrigger value="memberships" className="data-[state=active]:bg-white/5 text-[#919BB0] data-[state=active]:text-white gap-1.5 px-3">
+            <TabsTrigger value="memberships" className="data-[state=active]:bg-white/5 text-[#8D98A8] data-[state=active]:text-white gap-1.5 px-3">
               <Crown className="h-3.5 w-3.5" /> Memberships
             </TabsTrigger>
             {user.role === 'owner' || user.role === 'admin' ? (
-              <TabsTrigger value="settings" className="data-[state=active]:bg-white/5 text-[#919BB0] data-[state=active]:text-white gap-1.5 px-3">
+              <TabsTrigger value="settings" className="data-[state=active]:bg-white/5 text-[#8D98A8] data-[state=active]:text-white gap-1.5 px-3">
                 <SettingsIcon className="h-3.5 w-3.5" /> Settings
               </TabsTrigger>
             ) : null}
             {(user.role === 'owner' || user.role === 'admin') && (
-              <TabsTrigger value="audit" className="data-[state=active]:bg-white/5 text-[#919BB0] data-[state=active]:text-white gap-1.5 px-3">
+              <TabsTrigger value="audit" className="data-[state=active]:bg-white/5 text-[#8D98A8] data-[state=active]:text-white gap-1.5 px-3">
                 <FileText className="h-3.5 w-3.5" /> Audit
               </TabsTrigger>
             )}
@@ -263,16 +263,16 @@ function OverviewTab() {
   if (loading || !metrics) {
     return (
       <div className="flex items-center justify-center h-full">
-        <RefreshCw className="h-5 w-5 animate-spin text-[#919BB0]" />
+        <RefreshCw className="h-5 w-5 animate-spin text-[#8D98A8]" />
       </div>
     )
   }
 
   const cards: { label: string; value: number | string; accent?: string; sub?: string }[] = [
-    { label: 'Online now', value: metrics.online, accent: '#35C98B' },
-    { label: 'Daily active', value: metrics.dau, accent: '#43D9FF' },
-    { label: 'Weekly active', value: metrics.wau, accent: '#43D9FF' },
-    { label: 'Monthly active', value: metrics.mau, accent: '#8B7CFF' },
+    { label: 'Online now', value: metrics.online, accent: '#54C99A' },
+    { label: 'Daily active', value: metrics.dau, accent: '#9BC9EB' },
+    { label: 'Weekly active', value: metrics.wau, accent: '#9BC9EB' },
+    { label: 'Monthly active', value: metrics.mau, accent: '#9BC9EB' },
     { label: 'Total users', value: metrics.totalUsers },
     { label: 'Guests', value: metrics.totalGuests },
     { label: 'Registered', value: metrics.totalRegistered },
@@ -280,11 +280,11 @@ function OverviewTab() {
     { label: 'Conversations', value: metrics.totalConversations },
     { label: 'Total rooms', value: metrics.totalRooms },
     { label: 'Active rooms', value: metrics.activeRooms },
-    { label: 'Pending reports', value: metrics.pendingReports, accent: metrics.pendingReports > 0 ? '#FF647C' : undefined },
-    { label: 'Suspended', value: metrics.suspendedUsers, accent: metrics.suspendedUsers > 0 ? '#F4B85B' : undefined },
-    { label: 'PLUS members', value: metrics.plusMembers, accent: '#8B7CFF' },
-    { label: 'SUPPORTER members', value: metrics.supporterMembers, accent: '#F4B85B' },
-    { label: 'MRR', value: metrics.mrrDisplay, accent: '#35C98B' },
+    { label: 'Pending reports', value: metrics.pendingReports, accent: metrics.pendingReports > 0 ? '#E47B7B' : undefined },
+    { label: 'Suspended', value: metrics.suspendedUsers, accent: metrics.suspendedUsers > 0 ? '#B9A78D' : undefined },
+    { label: 'PLUS members', value: metrics.plusMembers, accent: '#9BC9EB' },
+    { label: 'SUPPORTER members', value: metrics.supporterMembers, accent: '#B9A78D' },
+    { label: 'MRR', value: metrics.mrrDisplay, accent: '#54C99A' },
   ]
 
   return (
@@ -299,10 +299,10 @@ function OverviewTab() {
         <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 gap-3">
           {cards.map((c) => (
             <Card key={c.label} className="os-glass p-4">
-              <div className="text-xs text-[#919BB0] uppercase tracking-wider">{c.label}</div>
+              <div className="text-xs text-[#8D98A8] uppercase tracking-wider">{c.label}</div>
               <div
                 className="text-2xl font-bold mt-1"
-                style={{ color: c.accent ?? '#F3F5FA' }}
+                style={{ color: c.accent ?? '#D3D8E0' }}
               >
                 {typeof c.value === 'number' ? c.value.toLocaleString() : c.value}
               </div>
@@ -389,20 +389,20 @@ function UsersTab() {
       <ScrollArea className="flex-1 os-scroll">
         <div className="p-4">
           {loading ? (
-            <p className="text-sm text-[#919BB0] text-center">{t('common.loading')}</p>
+            <p className="text-sm text-[#8D98A8] text-center">{t('common.loading')}</p>
           ) : users.length === 0 ? (
-            <p className="text-sm text-[#919BB0] text-center py-8">No users match.</p>
+            <p className="text-sm text-[#8D98A8] text-center py-8">No users match.</p>
           ) : (
             <Table>
               <TableHeader>
                 <TableRow className="border-white/5">
-                  <TableHead className="text-[#919BB0]">Nickname</TableHead>
-                  <TableHead className="text-[#919BB0]">Account</TableHead>
-                  <TableHead className="text-[#919BB0]">Role</TableHead>
-                  <TableHead className="text-[#919BB0]">Status</TableHead>
-                  <TableHead className="text-[#919BB0] hidden md:table-cell">Created</TableHead>
-                  <TableHead className="text-[#919BB0] hidden lg:table-cell">Last seen</TableHead>
-                  <TableHead className="text-[#919BB0] text-right">Actions</TableHead>
+                  <TableHead className="text-[#8D98A8]">Nickname</TableHead>
+                  <TableHead className="text-[#8D98A8]">Account</TableHead>
+                  <TableHead className="text-[#8D98A8]">Role</TableHead>
+                  <TableHead className="text-[#8D98A8]">Status</TableHead>
+                  <TableHead className="text-[#8D98A8] hidden md:table-cell">Created</TableHead>
+                  <TableHead className="text-[#8D98A8] hidden lg:table-cell">Last seen</TableHead>
+                  <TableHead className="text-[#8D98A8] text-right">Actions</TableHead>
                 </TableRow>
               </TableHeader>
               <TableBody>
@@ -411,46 +411,46 @@ function UsersTab() {
                     <TableCell className="text-white font-medium">
                       {u.nickname}
                       {u.membershipTier !== 'free' && (
-                        <span className="ml-1.5 text-[9px] px-1.5 py-0.5 rounded bg-gradient-to-r from-[#8B7CFF] to-[#43D9FF] text-[#080B12] font-semibold align-middle">
+                        <span className="ml-1.5 text-[9px] px-1.5 py-0.5 rounded bg-gradient-to-r [#9BC9EB] text-[#090B0F] font-semibold align-middle">
                           {u.membershipTier.toUpperCase()}
                         </span>
                       )}
                     </TableCell>
-                    <TableCell className="text-[#919BB0] capitalize">{u.accountType}</TableCell>
-                    <TableCell className="text-[#919BB0] capitalize">{u.role}</TableCell>
+                    <TableCell className="text-[#8D98A8] capitalize">{u.accountType}</TableCell>
+                    <TableCell className="text-[#8D98A8] capitalize">{u.role}</TableCell>
                     <TableCell>
                       <span className={cn(
                         'text-xs px-1.5 py-0.5 rounded capitalize',
-                        u.status === 'active' ? 'bg-[#35C98B]/15 text-[#35C98B]' :
-                        u.status === 'suspended' ? 'bg-[#F4B85B]/15 text-[#F4B85B]' :
-                        u.status === 'banned' ? 'bg-[#FF647C]/15 text-[#FF647C]' :
-                        'bg-white/5 text-[#919BB0]',
+                        u.status === 'active' ? 'bg-[#54C99A]/15 text-[#54C99A]' :
+                        u.status === 'suspended' ? 'bg-[#B9A78D]/15 text-[#B9A78D]' :
+                        u.status === 'banned' ? 'bg-[#E47B7B]/15 text-[#E47B7B]' :
+                        'bg-white/5 text-[#8D98A8]',
                       )}>{u.status}</span>
                     </TableCell>
-                    <TableCell className="text-[#919BB0] text-xs hidden md:table-cell">
+                    <TableCell className="text-[#8D98A8] text-xs hidden md:table-cell">
                       {format(new Date(u.createdAt), 'MMM d, yyyy')}
                     </TableCell>
-                    <TableCell className="text-[#919BB0] text-xs hidden lg:table-cell">
+                    <TableCell className="text-[#8D98A8] text-xs hidden lg:table-cell">
                       {u.lastSeenAt ? formatDistanceToNow(new Date(u.lastSeenAt), { addSuffix: true }) : '—'}
                     </TableCell>
                     <TableCell className="text-right">
                       <div className="flex items-center gap-1 justify-end">
                         {u.status === 'active' && (
                           <>
-                            <Button size="sm" variant="ghost" onClick={() => openAction(u, 'suspend')} className="h-7 px-2 text-[#F4B85B] hover:bg-[#F4B85B]/10 text-xs">
+                            <Button size="sm" variant="ghost" onClick={() => openAction(u, 'suspend')} className="h-7 px-2 text-[#B9A78D] hover:bg-[#B9A78D]/10 text-xs">
                               {t('admin.suspend')}
                             </Button>
-                            <Button size="sm" variant="ghost" onClick={() => openAction(u, 'ban')} className="h-7 px-2 text-[#FF647C] hover:bg-[#FF647C]/10 text-xs">
+                            <Button size="sm" variant="ghost" onClick={() => openAction(u, 'ban')} className="h-7 px-2 text-[#E47B7B] hover:bg-[#E47B7B]/10 text-xs">
                               {t('admin.ban')}
                             </Button>
                           </>
                         )}
                         {(u.status === 'suspended' || u.status === 'banned') && (
-                          <Button size="sm" variant="ghost" onClick={() => openAction(u, 'restore')} className="h-7 px-2 text-[#35C98B] hover:bg-[#35C98B]/10 text-xs">
+                          <Button size="sm" variant="ghost" onClick={() => openAction(u, 'restore')} className="h-7 px-2 text-[#54C99A] hover:bg-[#54C99A]/10 text-xs">
                             {t('admin.restore')}
                           </Button>
                         )}
-                        <Button size="sm" variant="ghost" onClick={() => openAction(u, 'setRole')} className="h-7 px-2 text-[#43D9FF] hover:bg-[#43D9FF]/10 text-xs">
+                        <Button size="sm" variant="ghost" onClick={() => openAction(u, 'setRole')} className="h-7 px-2 text-[#9BC9EB] hover:bg-[#9BC9EB]/10 text-xs">
                           Role
                         </Button>
                       </div>
@@ -522,7 +522,7 @@ function ActionDialog({
       <DialogContent className="bg-[#101522] border-white/10 text-white max-w-md">
         <DialogHeader>
           <DialogTitle className="text-white capitalize">{action} — {user.nickname}</DialogTitle>
-          <DialogDescription className="text-[#919BB0]">
+          <DialogDescription className="text-[#8D98A8]">
             {action === 'suspend' && 'Temporarily restrict the user from chat and messaging.'}
             {action === 'ban' && 'Permanently revoke access. The user will not be able to log in.'}
             {action === 'restore' && 'Restore the user to active status.'}
@@ -532,7 +532,7 @@ function ActionDialog({
         <div className="space-y-3">
           {(action === 'suspend' || action === 'ban') && (
             <div className="space-y-2">
-              <Label className="text-[#919BB0]">Reason (visible to user)</Label>
+              <Label className="text-[#8D98A8]">Reason (visible to user)</Label>
               <Textarea
                 value={reason}
                 onChange={(e) => setReason(e.target.value)}
@@ -544,7 +544,7 @@ function ActionDialog({
           )}
           {action === 'suspend' && (
             <div className="space-y-2">
-              <Label className="text-[#919BB0]">Duration (minutes, optional)</Label>
+              <Label className="text-[#8D98A8]">Duration (minutes, optional)</Label>
               <Input
                 value={durationMinutes}
                 onChange={(e) => setDurationMinutes(e.target.value.replace(/[^0-9]/g, ''))}
@@ -556,7 +556,7 @@ function ActionDialog({
           )}
           {action === 'setRole' && (
             <div className="space-y-2">
-              <Label className="text-[#919BB0]">Role</Label>
+              <Label className="text-[#8D98A8]">Role</Label>
               <Select value={role} onValueChange={setRole}>
                 <SelectTrigger className="bg-[#0B0F18] border-white/10 text-white">
                   <SelectValue />
@@ -579,10 +579,10 @@ function ActionDialog({
             onClick={submit}
             disabled={submitting}
             className={cn(
-              action === 'ban' ? 'bg-[#FF647C] text-white hover:bg-[#FF647C]/80' :
-              action === 'suspend' ? 'bg-[#F4B85B] text-[#080B12] hover:bg-[#F4B85B]/80' :
-              action === 'restore' ? 'bg-[#35C98B] text-[#080B12] hover:bg-[#35C98B]/80' :
-              'bg-gradient-to-r from-[#8B7CFF] to-[#43D9FF] text-[#080B12] hover:opacity-90',
+              action === 'ban' ? 'bg-[#E47B7B] text-white hover:bg-[#E47B7B]/80' :
+              action === 'suspend' ? 'bg-[#B9A78D] text-[#090B0F] hover:bg-[#B9A78D]/80' :
+              action === 'restore' ? 'bg-[#54C99A] text-[#090B0F] hover:bg-[#54C99A]/80' :
+              'bg-gradient-to-r [#9BC9EB] text-[#090B0F] hover:opacity-90',
             )}
           >
             {submitting ? 'Applying...' : `Confirm ${action}`}
@@ -708,8 +708,8 @@ function RoomsTab() {
   return (
     <div className="h-full flex flex-col">
       <div className="p-3 border-b border-white/5 flex items-center justify-between">
-        <p className="text-sm text-[#919BB0]">{rooms.length} rooms total</p>
-        <Button size="sm" onClick={() => setCreating(true)} className="bg-gradient-to-r from-[#8B7CFF] to-[#43D9FF] text-[#080B12] hover:opacity-90">
+        <p className="text-sm text-[#8D98A8]">{rooms.length} rooms total</p>
+        <Button size="sm" onClick={() => setCreating(true)} className="bg-gradient-to-r [#9BC9EB] text-[#090B0F] hover:opacity-90">
           <Plus className="h-3.5 w-3.5" /> New room
         </Button>
       </div>
@@ -717,18 +717,18 @@ function RoomsTab() {
       <ScrollArea className="flex-1 os-scroll">
         <div className="p-4">
           {loading ? (
-            <p className="text-sm text-[#919BB0] text-center">Loading...</p>
+            <p className="text-sm text-[#8D98A8] text-center">Loading...</p>
           ) : (
             <Table>
               <TableHeader>
                 <TableRow className="border-white/5">
-                  <TableHead className="text-[#919BB0]">Name</TableHead>
-                  <TableHead className="text-[#919BB0]">Category</TableHead>
-                  <TableHead className="text-[#919BB0]">Owner</TableHead>
-                  <TableHead className="text-[#919BB0]">Members</TableHead>
-                  <TableHead className="text-[#919BB0]">Messages</TableHead>
-                  <TableHead className="text-[#919BB0]">Status</TableHead>
-                  <TableHead className="text-[#919BB0] text-right">Actions</TableHead>
+                  <TableHead className="text-[#8D98A8]">Name</TableHead>
+                  <TableHead className="text-[#8D98A8]">Category</TableHead>
+                  <TableHead className="text-[#8D98A8]">Owner</TableHead>
+                  <TableHead className="text-[#8D98A8]">Members</TableHead>
+                  <TableHead className="text-[#8D98A8]">Messages</TableHead>
+                  <TableHead className="text-[#8D98A8]">Status</TableHead>
+                  <TableHead className="text-[#8D98A8] text-right">Actions</TableHead>
                 </TableRow>
               </TableHeader>
               <TableBody>
@@ -736,27 +736,27 @@ function RoomsTab() {
                   <TableRow key={r.id} className="border-white/5">
                     <TableCell className="text-white font-medium">
                       {r.name}
-                      {r.isOfficial && <span className="ml-1.5 text-[9px] text-[#43D9FF]">OFFICIAL</span>}
+                      {r.isOfficial && <span className="ml-1.5 text-[9px] text-[#9BC9EB]">OFFICIAL</span>}
                     </TableCell>
-                    <TableCell className="text-[#919BB0] capitalize">{r.category}</TableCell>
-                    <TableCell className="text-[#919BB0]">{r.owner?.nickname ?? '—'}</TableCell>
-                    <TableCell className="text-[#919BB0]">{r._count.members}</TableCell>
-                    <TableCell className="text-[#919BB0]">{r._count.messages}</TableCell>
+                    <TableCell className="text-[#8D98A8] capitalize">{r.category}</TableCell>
+                    <TableCell className="text-[#8D98A8]">{r.owner?.nickname ?? '—'}</TableCell>
+                    <TableCell className="text-[#8D98A8]">{r._count.members}</TableCell>
+                    <TableCell className="text-[#8D98A8]">{r._count.messages}</TableCell>
                     <TableCell>
                       <span className={cn(
                         'text-[10px] px-1.5 py-0.5 rounded font-medium uppercase',
-                        r.status === 'active' && 'bg-[#35C98B]/15 text-[#35C98B]',
-                        r.status === 'archived' && 'bg-[#5C6478]/15 text-[#919BB0]',
-                        r.status === 'locked' && 'bg-[#F4B85B]/15 text-[#F4B85B]',
+                        r.status === 'active' && 'bg-[#54C99A]/15 text-[#54C99A]',
+                        r.status === 'archived' && 'bg-[#5C6478]/15 text-[#8D98A8]',
+                        r.status === 'locked' && 'bg-[#B9A78D]/15 text-[#B9A78D]',
                       )}>{r.status}</span>
                     </TableCell>
                     <TableCell className="text-right">
                       <div className="flex items-center gap-1 justify-end">
-                        <Button size="sm" variant="ghost" className="h-7 px-2 text-[#43D9FF] hover:bg-[#43D9FF]/10" onClick={() => openEdit(r)}>
+                        <Button size="sm" variant="ghost" className="h-7 px-2 text-[#9BC9EB] hover:bg-[#9BC9EB]/10" onClick={() => openEdit(r)}>
                           Edit
                         </Button>
                         {r.status !== 'archived' && (
-                          <Button size="sm" variant="ghost" className="h-7 px-2 text-[#FF647C] hover:bg-[#FF647C]/10" onClick={() => archiveRoom(r)}>
+                          <Button size="sm" variant="ghost" className="h-7 px-2 text-[#E47B7B] hover:bg-[#E47B7B]/10" onClick={() => archiveRoom(r)}>
                             Archive
                           </Button>
                         )}
@@ -774,25 +774,25 @@ function RoomsTab() {
         <DialogContent className="bg-[#101522] border-white/10 text-white">
           <DialogHeader>
             <DialogTitle className="text-white">Create official room</DialogTitle>
-            <DialogDescription className="text-[#919BB0]">Official rooms are public and curated by the platform.</DialogDescription>
+            <DialogDescription className="text-[#8D98A8]">Official rooms are public and curated by the platform.</DialogDescription>
           </DialogHeader>
           <div className="space-y-3">
             <div className="space-y-2">
-              <Label className="text-[#919BB0]">Name</Label>
+              <Label className="text-[#8D98A8]">Name</Label>
               <Input value={newName} onChange={(e) => setNewName(e.target.value)} placeholder="e.g. Anime Lounge" maxLength={40} className="bg-[#0B0F18] border-white/10 text-white placeholder:text-[#5C6478]" />
             </div>
             <div className="space-y-2">
-              <Label className="text-[#919BB0]">Description</Label>
+              <Label className="text-[#8D98A8]">Description</Label>
               <Textarea value={newDesc} onChange={(e) => setNewDesc(e.target.value)} placeholder="What is this room about?" maxLength={240} className="bg-[#0B0F18] border-white/10 text-white placeholder:text-[#5C6478]" />
             </div>
             <div className="space-y-2">
-              <Label className="text-[#919BB0]">Category</Label>
+              <Label className="text-[#8D98A8]">Category</Label>
               <Input value={newCat} onChange={(e) => setNewCat(e.target.value)} placeholder="general" className="bg-[#0B0F18] border-white/10 text-white placeholder:text-[#5C6478]" />
             </div>
           </div>
           <DialogFooter>
             <Button variant="outline" onClick={() => setCreating(false)} className="border-white/10 text-white hover:bg-white/5">Cancel</Button>
-            <Button onClick={createRoom} className="bg-gradient-to-r from-[#8B7CFF] to-[#43D9FF] text-[#080B12] hover:opacity-90">Create</Button>
+            <Button onClick={createRoom} className="bg-gradient-to-r [#9BC9EB] text-[#090B0F] hover:opacity-90">Create</Button>
           </DialogFooter>
         </DialogContent>
       </Dialog>
@@ -801,24 +801,24 @@ function RoomsTab() {
         <DialogContent className="bg-[#101522] border-white/10 text-white max-w-lg">
           <DialogHeader>
             <DialogTitle className="text-white">Edit room</DialogTitle>
-            <DialogDescription className="text-[#919BB0]">Update room details, status, or visibility. Changes take effect immediately.</DialogDescription>
+            <DialogDescription className="text-[#8D98A8]">Update room details, status, or visibility. Changes take effect immediately.</DialogDescription>
           </DialogHeader>
           <div className="space-y-3 max-h-[60vh] overflow-y-auto os-scroll pr-1">
             <div className="space-y-2">
-              <Label className="text-[#919BB0]">Name</Label>
+              <Label className="text-[#8D98A8]">Name</Label>
               <Input value={editName} onChange={(e) => setEditName(e.target.value)} maxLength={40} className="bg-[#0B0F18] border-white/10 text-white" />
             </div>
             <div className="space-y-2">
-              <Label className="text-[#919BB0]">Description</Label>
+              <Label className="text-[#8D98A8]">Description</Label>
               <Textarea value={editDesc} onChange={(e) => setEditDesc(e.target.value)} maxLength={240} className="bg-[#0B0F18] border-white/10 text-white" />
             </div>
             <div className="grid grid-cols-2 gap-3">
               <div className="space-y-2">
-                <Label className="text-[#919BB0]">Category</Label>
+                <Label className="text-[#8D98A8]">Category</Label>
                 <Input value={editCat} onChange={(e) => setEditCat(e.target.value)} maxLength={40} className="bg-[#0B0F18] border-white/10 text-white" />
               </div>
               <div className="space-y-2">
-                <Label className="text-[#919BB0]">Status</Label>
+                <Label className="text-[#8D98A8]">Status</Label>
                 <Select value={editStatus} onValueChange={setEditStatus}>
                   <SelectTrigger className="bg-[#0B0F18] border-white/10 text-white"><SelectValue /></SelectTrigger>
                   <SelectContent className="bg-[#101522] border-white/10">
@@ -831,7 +831,7 @@ function RoomsTab() {
             </div>
             <div className="grid grid-cols-2 gap-3">
               <div className="space-y-2">
-                <Label className="text-[#919BB0]">Visibility</Label>
+                <Label className="text-[#8D98A8]">Visibility</Label>
                 <Select value={editVisibility} onValueChange={setEditVisibility}>
                   <SelectTrigger className="bg-[#0B0F18] border-white/10 text-white"><SelectValue /></SelectTrigger>
                   <SelectContent className="bg-[#101522] border-white/10">
@@ -841,21 +841,21 @@ function RoomsTab() {
                 </Select>
               </div>
               <div className="space-y-2">
-                <Label className="text-[#919BB0]">Official</Label>
+                <Label className="text-[#8D98A8]">Official</Label>
                 <div className="flex items-center h-9">
                   <Switch checked={editOfficial} onCheckedChange={setEditOfficial} />
-                  <span className="ml-2 text-xs text-[#919BB0]">{editOfficial ? 'Yes' : 'No'}</span>
+                  <span className="ml-2 text-xs text-[#8D98A8]">{editOfficial ? 'Yes' : 'No'}</span>
                 </div>
               </div>
             </div>
             <div className="space-y-2">
-              <Label className="text-[#919BB0]">Welcome message</Label>
+              <Label className="text-[#8D98A8]">Welcome message</Label>
               <Textarea value={editWelcome} onChange={(e) => setEditWelcome(e.target.value)} placeholder="Shown when users join the room" maxLength={500} className="bg-[#0B0F18] border-white/10 text-white placeholder:text-[#5C6478]" />
             </div>
           </div>
           <DialogFooter>
             <Button variant="outline" onClick={() => setEditingRoom(null)} className="border-white/10 text-white hover:bg-white/5">Cancel</Button>
-            <Button onClick={saveEdit} disabled={savingEdit} className="bg-gradient-to-r from-[#8B7CFF] to-[#43D9FF] text-[#080B12] hover:opacity-90">
+            <Button onClick={saveEdit} disabled={savingEdit} className="bg-gradient-to-r [#9BC9EB] text-[#090B0F] hover:opacity-90">
               {savingEdit ? <RefreshCw className="h-4 w-4 animate-spin" /> : 'Save changes'}
             </Button>
           </DialogFooter>
@@ -1016,7 +1016,7 @@ function MessagesTab() {
               className="pl-9 bg-[#0B0F18] border-white/10 text-white placeholder:text-[#5C6478]"
             />
           </div>
-          <Button type="submit" disabled={loading} className="bg-gradient-to-r from-[#8B7CFF] to-[#43D9FF] text-[#080B12] hover:opacity-90">
+          <Button type="submit" disabled={loading} className="bg-gradient-to-r [#9BC9EB] text-[#090B0F] hover:opacity-90">
             {loading ? <RefreshCw className="h-3.5 w-3.5 animate-spin" /> : <Search className="h-3.5 w-3.5" />}
             Search
           </Button>
@@ -1040,7 +1040,7 @@ function MessagesTab() {
               <SelectItem value="system" className="text-white">System</SelectItem>
             </SelectContent>
           </Select>
-          <label className="flex items-center gap-1.5 text-[#919BB0] cursor-pointer">
+          <label className="flex items-center gap-1.5 text-[#8D98A8] cursor-pointer">
             <Switch checked={includeDeleted} onCheckedChange={setIncludeDeleted} />
             Include deleted
           </label>
@@ -1052,11 +1052,11 @@ function MessagesTab() {
       <ScrollArea className="flex-1 os-scroll">
         <div className="p-4">
           {loading ? (
-            <p className="text-sm text-[#919BB0] text-center py-8">Loading messages...</p>
+            <p className="text-sm text-[#8D98A8] text-center py-8">Loading messages...</p>
           ) : messages.length === 0 ? (
             <div className="text-center py-12">
               <MessageSquare className="h-10 w-10 mx-auto text-[#5C6478] mb-3 opacity-50" />
-              <p className="text-sm text-[#919BB0]">
+              <p className="text-sm text-[#8D98A8]">
                 {hasSearched ? 'No messages match your search.' : 'No messages found.'}
               </p>
             </div>
@@ -1067,7 +1067,7 @@ function MessagesTab() {
                   key={m.id}
                   className={cn(
                     'p-3 rounded-md border transition cursor-pointer os-ring-hover',
-                    m.deletedAt ? 'border-[#FF647C]/20 bg-[#FF647C]/5 opacity-60' : 'border-white/5 bg-[#0B0F18] hover:border-white/10',
+                    m.deletedAt ? 'border-[#E47B7B]/20 bg-[#E47B7B]/5 opacity-60' : 'border-white/5 bg-[#0B0F18] hover:border-white/10',
                   )}
                   onClick={() => setSelectedMessage(m)}
                 >
@@ -1076,16 +1076,16 @@ function MessagesTab() {
                       <div className="flex items-center gap-2 mb-1 flex-wrap">
                         <span className="text-xs font-semibold text-white">{m.senderNickname}</span>
                         {m.senderRole && m.senderRole !== 'user' && (
-                          <span className="text-[9px] px-1.5 py-0.5 rounded bg-[#43D9FF]/15 text-[#43D9FF] uppercase">{m.senderRole}</span>
+                          <span className="text-[9px] px-1.5 py-0.5 rounded bg-[#9BC9EB]/15 text-[#9BC9EB] uppercase">{m.senderRole}</span>
                         )}
                         {m.senderMembershipTier && m.senderMembershipTier !== 'free' && (
                           <span className="text-[9px] px-1.5 py-0.5 rounded os-badge-plus uppercase">{m.senderMembershipTier}</span>
                         )}
                         {m.senderStatus === 'suspended' && (
-                          <span className="text-[9px] px-1.5 py-0.5 rounded bg-[#F4B85B]/15 text-[#F4B85B] uppercase">Suspended</span>
+                          <span className="text-[9px] px-1.5 py-0.5 rounded bg-[#B9A78D]/15 text-[#B9A78D] uppercase">Suspended</span>
                         )}
                         {m.senderStatus === 'banned' && (
-                          <span className="text-[9px] px-1.5 py-0.5 rounded bg-[#FF647C]/15 text-[#FF647C] uppercase">Banned</span>
+                          <span className="text-[9px] px-1.5 py-0.5 rounded bg-[#E47B7B]/15 text-[#E47B7B] uppercase">Banned</span>
                         )}
                         <span className="text-[10px] text-[#5C6478]">
                           {formatDistanceToNow(new Date(m.createdAt), { addSuffix: true })}
@@ -1093,7 +1093,7 @@ function MessagesTab() {
                       </div>
                       <div className={cn(
                         'text-sm break-words',
-                        m.deletedAt ? 'text-[#FF647C] italic line-through' : 'text-[#F3F5FA]',
+                        m.deletedAt ? 'text-[#E47B7B] italic line-through' : 'text-[#D3D8E0]',
                       )}>
                         {m.content || '(empty)'}
                         {m.editedAt && <span className="text-[10px] text-[#5C6478] ml-1">(edited)</span>}
@@ -1104,23 +1104,23 @@ function MessagesTab() {
                             <Hash className="h-2.5 w-2.5" /> {m.roomName}
                           </span>
                         ) : (
-                          <span className="text-[#43D9FF]">Private DM</span>
+                          <span className="text-[#9BC9EB]">Private DM</span>
                         )}
-                        {m.type === 'system' && <span className="text-[#43D9FF]">SYSTEM</span>}
-                        {m.deletedAt && <span className="text-[#FF647C]">DELETED</span>}
+                        {m.type === 'system' && <span className="text-[#9BC9EB]">SYSTEM</span>}
+                        {m.deletedAt && <span className="text-[#E47B7B]">DELETED</span>}
                       </div>
                     </div>
                     <div className="flex items-center gap-1 shrink-0" onClick={(e) => e.stopPropagation()}>
-                      <Button size="sm" variant="ghost" className="h-7 px-2 text-[#43D9FF] hover:bg-[#43D9FF]/10" onClick={() => setSelectedMessage(m)}>
+                      <Button size="sm" variant="ghost" className="h-7 px-2 text-[#9BC9EB] hover:bg-[#9BC9EB]/10" onClick={() => setSelectedMessage(m)}>
                         <Eye className="h-3 w-3" />
                       </Button>
                       {canModerate && !m.deletedAt && (
-                        <Button size="sm" variant="ghost" className="h-7 px-2 text-[#FF647C] hover:bg-[#FF647C]/10" onClick={() => openDeleteDialog(m)}>
+                        <Button size="sm" variant="ghost" className="h-7 px-2 text-[#E47B7B] hover:bg-[#E47B7B]/10" onClick={() => openDeleteDialog(m)}>
                           <Trash2 className="h-3 w-3" />
                         </Button>
                       )}
                       {canRestore && m.deletedAt && (
-                        <Button size="sm" variant="ghost" className="h-7 px-2 text-[#35C98B] hover:bg-[#35C98B]/10" onClick={() => restoreMessage(m)}>
+                        <Button size="sm" variant="ghost" className="h-7 px-2 text-[#54C99A] hover:bg-[#54C99A]/10" onClick={() => restoreMessage(m)}>
                           <RotateCcw className="h-3 w-3" />
                         </Button>
                       )}
@@ -1155,11 +1155,11 @@ function MessagesTab() {
           {selectedMessage && (
             <div className="space-y-3 text-sm">
               <div className="p-3 rounded bg-[#0B0F18] border border-white/5">
-                <div className="text-[#F3F5FA] break-words whitespace-pre-wrap">
+                <div className="text-[#D3D8E0] break-words whitespace-pre-wrap">
                   {selectedMessage.content || '(empty)'}
                 </div>
                 {selectedMessage.deletedAt && (
-                  <div className="mt-2 text-xs text-[#FF647C]">
+                  <div className="mt-2 text-xs text-[#E47B7B]">
                     This message was deleted {formatDistanceToNow(new Date(selectedMessage.deletedAt), { addSuffix: true })}
                   </div>
                 )}
@@ -1182,7 +1182,7 @@ function MessagesTab() {
                 {canModerate && !selectedMessage.deletedAt && (
                   <Button
                     size="sm"
-                    className="bg-[#FF647C] text-white hover:bg-[#FF647C]/80"
+                    className="bg-[#E47B7B] text-white hover:bg-[#E47B7B]/80"
                     onClick={() => { openDeleteDialog(selectedMessage); setSelectedMessage(null) }}
                   >
                     <Trash2 className="h-3 w-3 mr-1" /> Remove message
@@ -1191,7 +1191,7 @@ function MessagesTab() {
                 {canRestore && selectedMessage.deletedAt && (
                   <Button
                     size="sm"
-                    className="bg-[#35C98B] text-white hover:bg-[#35C98B]/80"
+                    className="bg-[#54C99A] text-white hover:bg-[#54C99A]/80"
                     onClick={() => { restoreMessage(selectedMessage); setSelectedMessage(null) }}
                   >
                     <RotateCcw className="h-3 w-3 mr-1" /> Restore message
@@ -1211,24 +1211,24 @@ function MessagesTab() {
         <DialogContent className="bg-[#101522] border-white/10 text-white max-w-md">
           <DialogHeader>
             <DialogTitle className="text-white text-base flex items-center gap-2">
-              <AlertTriangle className="h-4 w-4 text-[#FF647C]" /> Remove message
+              <AlertTriangle className="h-4 w-4 text-[#E47B7B]" /> Remove message
             </DialogTitle>
-            <DialogDescription className="text-[#919BB0]">
+            <DialogDescription className="text-[#8D98A8]">
               The message will be marked as deleted. The action is recorded in the audit log. Original content is preserved in the database for evidence.
             </DialogDescription>
           </DialogHeader>
           {messageToDelete && (
             <div className="space-y-3">
               <div className="p-2.5 rounded bg-[#0B0F18] border border-white/5 text-xs">
-                <div className="text-[#919BB0] mb-1">
+                <div className="text-[#8D98A8] mb-1">
                   <span className="text-white font-medium">{messageToDelete.senderNickname}</span>
                   {' in '}
-                  <span className="text-[#43D9FF]">{messageToDelete.roomName ?? 'DM'}</span>
+                  <span className="text-[#9BC9EB]">{messageToDelete.roomName ?? 'DM'}</span>
                 </div>
-                <div className="text-[#F3F5FA] break-words">{messageToDelete.content.slice(0, 200)}{messageToDelete.content.length > 200 ? '…' : ''}</div>
+                <div className="text-[#D3D8E0] break-words">{messageToDelete.content.slice(0, 200)}{messageToDelete.content.length > 200 ? '…' : ''}</div>
               </div>
               <div className="space-y-2">
-                <Label className="text-[#919BB0] text-xs">Reason (visible in audit log)</Label>
+                <Label className="text-[#8D98A8] text-xs">Reason (visible in audit log)</Label>
                 <Input
                   value={deleteReason}
                   onChange={(e) => setDeleteReason(e.target.value)}
@@ -1241,7 +1241,7 @@ function MessagesTab() {
           )}
           <DialogFooter>
             <Button variant="outline" onClick={() => setShowDeleteDialog(false)} className="border-white/10 text-white hover:bg-white/5">Cancel</Button>
-            <Button onClick={confirmDelete} disabled={deleting} className="bg-[#FF647C] text-white hover:bg-[#FF647C]/80">
+            <Button onClick={confirmDelete} disabled={deleting} className="bg-[#E47B7B] text-white hover:bg-[#E47B7B]/80">
               {deleting ? <RefreshCw className="h-3.5 w-3.5 animate-spin" /> : <Trash2 className="h-3.5 w-3.5" />}
               Remove message
             </Button>
@@ -1256,7 +1256,7 @@ function Field({ label, value }: { label: string; value: string }) {
   return (
     <div>
       <div className="text-[#5C6478] uppercase text-[9px] tracking-wider mb-0.5">{label}</div>
-      <div className="text-[#F3F5FA] break-all">{value}</div>
+      <div className="text-[#D3D8E0] break-all">{value}</div>
     </div>
   )
 }
@@ -1311,8 +1311,8 @@ function ReportsTab() {
             className={cn(
               'px-3 py-1.5 rounded-md text-xs font-medium capitalize transition border',
               filter === s
-                ? 'bg-gradient-to-r from-[#8B7CFF]/20 to-[#43D9FF]/20 border-[#8B7CFF]/40 text-white'
-                : 'bg-[#0B0F18] border-white/5 text-[#919BB0]',
+                ? 'bg-gradient-to-r from-[#9BC9EB]/20 to-[#9BC9EB]/20 border-[#9BC9EB]/40 text-white'
+                : 'bg-[#0B0F18] border-white/5 text-[#8D98A8]',
             )}
           >
             {s}
@@ -1323,11 +1323,11 @@ function ReportsTab() {
       <ScrollArea className="flex-1 os-scroll">
         <div className="p-4 space-y-3 max-w-3xl mx-auto">
           {loading ? (
-            <p className="text-sm text-[#919BB0] text-center">Loading...</p>
+            <p className="text-sm text-[#8D98A8] text-center">Loading...</p>
           ) : reports.length === 0 ? (
             <div className="text-center py-12">
-              <CheckCircle2 className="h-10 w-10 mx-auto text-[#35C98B] mb-2" />
-              <p className="text-sm text-[#919BB0]">No {filter} reports.</p>
+              <CheckCircle2 className="h-10 w-10 mx-auto text-[#54C99A] mb-2" />
+              <p className="text-sm text-[#8D98A8]">No {filter} reports.</p>
             </div>
           ) : (
             reports.map((r) => (
@@ -1336,15 +1336,15 @@ function ReportsTab() {
                   <div className="flex items-center gap-2">
                     <span className={cn(
                       'text-[10px] px-1.5 py-0.5 rounded uppercase font-semibold',
-                      r.priority === 'critical' ? 'bg-[#FF647C]/15 text-[#FF647C]' : 'bg-white/5 text-[#919BB0]',
+                      r.priority === 'critical' ? 'bg-[#E47B7B]/15 text-[#E47B7B]' : 'bg-white/5 text-[#8D98A8]',
                     )}>{r.priority ?? 'normal'}</span>
-                    <span className="text-xs text-[#919BB0] capitalize">{r.reason}</span>
+                    <span className="text-xs text-[#8D98A8] capitalize">{r.reason}</span>
                     <span className="text-xs text-[#5C6478]">· {r.subjectType}</span>
                   </div>
                   <span className="text-[10px] text-[#5C6478]">{formatDistanceToNow(new Date(r.createdAt), { addSuffix: true })}</span>
                 </div>
                 {r.description && <p className="text-sm text-white">{r.description}</p>}
-                <div className="mt-2 text-xs text-[#919BB0] space-y-0.5">
+                <div className="mt-2 text-xs text-[#8D98A8] space-y-0.5">
                   {r.reporter && <div>Reporter: <span className="text-white">{r.reporter.nickname}</span></div>}
                   {r.subjectUser && <div>Subject: <span className="text-white">{r.subjectUser.nickname}</span></div>}
                   <div className="font-mono text-[#5C6478]">ID: {r.subjectId}</div>
@@ -1357,7 +1357,7 @@ function ReportsTab() {
                         const res = window.prompt('Resolution note (optional)') ?? ''
                         resolve(r.id, 'resolved', res)
                       }}
-                      className="h-7 px-3 bg-[#35C98B] text-[#080B12] hover:bg-[#35C98B]/80 text-xs"
+                      className="h-7 px-3 bg-[#54C99A] text-[#090B0F] hover:bg-[#54C99A]/80 text-xs"
                     >
                       <CheckCircle2 className="h-3 w-3" /> Resolve
                     </Button>
@@ -1368,7 +1368,7 @@ function ReportsTab() {
                         const res = window.prompt('Dismissal note (optional)') ?? ''
                         resolve(r.id, 'dismissed', res)
                       }}
-                      className="h-7 px-3 border-white/10 text-[#919BB0] hover:text-[#FF647C] hover:border-[#FF647C]/40 text-xs"
+                      className="h-7 px-3 border-white/10 text-[#8D98A8] hover:text-[#E47B7B] hover:border-[#E47B7B]/40 text-xs"
                     >
                       <AlertTriangle className="h-3 w-3" /> Dismiss
                     </Button>
@@ -1378,7 +1378,7 @@ function ReportsTab() {
                   <div className="mt-3 text-xs">
                     <span className={cn(
                       'px-1.5 py-0.5 rounded capitalize',
-                      r.status === 'resolved' ? 'bg-[#35C98B]/15 text-[#35C98B]' : 'bg-[#FF647C]/15 text-[#FF647C]',
+                      r.status === 'resolved' ? 'bg-[#54C99A]/15 text-[#54C99A]' : 'bg-[#E47B7B]/15 text-[#E47B7B]',
                     )}>{r.status}</span>
                   </div>
                 )}
@@ -1408,27 +1408,27 @@ function MembershipsTab() {
           <h2 className="text-lg font-semibold text-white mb-3">Membership summary</h2>
           <div className="grid grid-cols-3 gap-3">
             <div className="text-center p-3 rounded-md bg-white/5">
-              <div className="text-2xl font-bold text-[#8B7CFF]">{metrics?.plusMembers ?? '—'}</div>
-              <div className="text-xs text-[#919BB0] mt-1">PLUS</div>
+              <div className="text-2xl font-bold text-[#9BC9EB]">{metrics?.plusMembers ?? '—'}</div>
+              <div className="text-xs text-[#8D98A8] mt-1">PLUS</div>
             </div>
             <div className="text-center p-3 rounded-md bg-white/5">
-              <div className="text-2xl font-bold text-[#F4B85B]">{metrics?.supporterMembers ?? '—'}</div>
-              <div className="text-xs text-[#919BB0] mt-1">SUPPORTER</div>
+              <div className="text-2xl font-bold text-[#B9A78D]">{metrics?.supporterMembers ?? '—'}</div>
+              <div className="text-xs text-[#8D98A8] mt-1">SUPPORTER</div>
             </div>
             <div className="text-center p-3 rounded-md bg-white/5">
-              <div className="text-2xl font-bold text-[#35C98B]">{metrics?.premiumMembers ?? '—'}</div>
-              <div className="text-xs text-[#919BB0] mt-1">Total premium</div>
+              <div className="text-2xl font-bold text-[#54C99A]">{metrics?.premiumMembers ?? '—'}</div>
+              <div className="text-xs text-[#8D98A8] mt-1">Total premium</div>
             </div>
           </div>
         </Card>
         <Card className="os-glass p-5">
           <h2 className="text-lg font-semibold text-white mb-2">Revenue</h2>
-          <div className="text-3xl font-bold text-[#35C98B]">{metrics?.mrrDisplay ?? '—'}</div>
-          <p className="text-xs text-[#919BB0] mt-1">Monthly recurring revenue (current month, succeeded payments only).</p>
+          <div className="text-3xl font-bold text-[#54C99A]">{metrics?.mrrDisplay ?? '—'}</div>
+          <p className="text-xs text-[#8D98A8] mt-1">Monthly recurring revenue (current month, succeeded payments only).</p>
         </Card>
         <Card className="os-glass p-5">
           <h2 className="text-lg font-semibold text-white mb-2">Subscription management</h2>
-          <p className="text-sm text-[#919BB0]">
+          <p className="text-sm text-[#8D98A8]">
             Per-subscription detail (cancel, refund, extend) is available via the payment provider dashboard in production.
             In this sandbox, subscriptions auto-activate when users upgrade via the membership page.
           </p>
@@ -1478,7 +1478,7 @@ function SettingsTab() {
   if (loading || !settings) {
     return (
       <div className="flex items-center justify-center h-full">
-        <RefreshCw className="h-5 w-5 animate-spin text-[#919BB0]" />
+        <RefreshCw className="h-5 w-5 animate-spin text-[#8D98A8]" />
       </div>
     )
   }
@@ -1511,7 +1511,7 @@ function SettingsTab() {
               onCheckedChange={(v) => patch('platform.guest_access_enabled', v ? 'true' : 'false')}
             />
             <div className="space-y-2">
-              <Label className="text-[#919BB0]">Message retention (days)</Label>
+              <Label className="text-[#8D98A8]">Message retention (days)</Label>
               <div className="flex gap-2">
                 <Input
                   value={settings['platform.message_retention_days']}
@@ -1550,13 +1550,13 @@ function SettingRow({ title, desc, checked, onCheckedChange, disabled }: {
     <div className="flex items-start justify-between gap-3 py-2">
       <div className="min-w-0 flex-1">
         <div className="text-sm text-white font-medium">{title}</div>
-        <p className="text-xs text-[#919BB0] mt-0.5">{desc}</p>
+        <p className="text-xs text-[#8D98A8] mt-0.5">{desc}</p>
       </div>
       <Switch
         checked={checked}
         onCheckedChange={onCheckedChange}
         disabled={disabled}
-        className="data-[state=checked]:bg-[#8B7CFF] data-[state=unchecked]:bg-white/10"
+        className="data-[state=checked]:bg-[#9BC9EB] data-[state=unchecked]:bg-white/10"
       />
     </div>
   )
@@ -1579,34 +1579,34 @@ function AuditTab() {
       <div className="p-4 max-w-4xl mx-auto">
         <h2 className="text-lg font-semibold text-white mb-3">Recent admin actions</h2>
         {loading ? (
-          <p className="text-sm text-[#919BB0] text-center">Loading...</p>
+          <p className="text-sm text-[#8D98A8] text-center">Loading...</p>
         ) : logs.length === 0 ? (
-          <p className="text-sm text-[#919BB0] text-center py-8">No audit logs yet.</p>
+          <p className="text-sm text-[#8D98A8] text-center py-8">No audit logs yet.</p>
         ) : (
           <Table>
             <TableHeader>
               <TableRow className="border-white/5">
-                <TableHead className="text-[#919BB0]">Time</TableHead>
-                <TableHead className="text-[#919BB0]">Admin</TableHead>
-                <TableHead className="text-[#919BB0]">Action</TableHead>
-                <TableHead className="text-[#919BB0]">Target</TableHead>
-                <TableHead className="text-[#919BB0] hidden md:table-cell">Details</TableHead>
+                <TableHead className="text-[#8D98A8]">Time</TableHead>
+                <TableHead className="text-[#8D98A8]">Admin</TableHead>
+                <TableHead className="text-[#8D98A8]">Action</TableHead>
+                <TableHead className="text-[#8D98A8]">Target</TableHead>
+                <TableHead className="text-[#8D98A8] hidden md:table-cell">Details</TableHead>
               </TableRow>
             </TableHeader>
             <TableBody>
               {logs.map((l) => (
                 <TableRow key={l.id} className="border-white/5">
-                  <TableCell className="text-[#919BB0] text-xs whitespace-nowrap">
+                  <TableCell className="text-[#8D98A8] text-xs whitespace-nowrap">
                     <Clock className="h-3 w-3 inline mr-1" />
                     {formatDistanceToNow(new Date(l.createdAt), { addSuffix: true })}
                   </TableCell>
                   <TableCell className="text-white">{l.admin?.nickname ?? 'system'}</TableCell>
                   <TableCell className="text-white font-mono text-xs">{l.action}</TableCell>
-                  <TableCell className="text-[#919BB0] text-xs">
+                  <TableCell className="text-[#8D98A8] text-xs">
                     <span className="capitalize">{l.targetType}</span>
                     <div className="font-mono text-[#5C6478]">{l.targetId.slice(0, 8)}</div>
                   </TableCell>
-                  <TableCell className="text-[#919BB0] text-xs hidden md:table-cell">
+                  <TableCell className="text-[#8D98A8] text-xs hidden md:table-cell">
                     {l.metadata ? (
                       <pre className="font-mono text-[10px] max-w-xs overflow-hidden text-ellipsis whitespace-nowrap">{l.metadata}</pre>
                     ) : '—'}

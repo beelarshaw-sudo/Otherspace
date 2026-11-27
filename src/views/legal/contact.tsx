@@ -59,14 +59,14 @@ export function ContactView() {
     <div className="min-h-screen flex flex-col">
       <header className="sticky top-0 z-30 os-glass-strong border-b border-white/5">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between">
-          <button onClick={() => navigate({ name: 'landing' })} className="flex items-center gap-2 text-sm text-[#919BB0] hover:text-white transition">
+          <button onClick={() => navigate({ name: 'landing' })} className="flex items-center gap-2 text-sm text-[#8D98A8] hover:text-white transition">
             <ArrowLeft className="h-4 w-4 os-flip" />
             Back
           </button>
           <Logo size={22} />
           <Button
             size="sm"
-            className="bg-gradient-to-r from-[#8B7CFF] to-[#43D9FF] text-[#080B12] hover:opacity-90"
+            className="bg-gradient-to-r [#9BC9EB] text-[#090B0F] hover:opacity-90"
             onClick={() => navigate({ name: 'enter' })}
           >
             {t('hero.cta.enter')}
@@ -76,11 +76,11 @@ export function ContactView() {
 
       <section className="px-4 sm:px-6 lg:px-8 pt-16 pb-10 text-center">
         <div className="max-w-3xl mx-auto">
-          <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#43D9FF]/15 border border-[#43D9FF]/30 text-xs text-[#43D9FF] mb-5">
+          <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#9BC9EB]/15 border border-[#9BC9EB]/30 text-xs text-[#9BC9EB] mb-5">
             <Mail className="h-3 w-3" /> Contact
           </div>
           <h1 className="text-3xl sm:text-5xl font-bold tracking-tight os-gradient-text">Get in touch.</h1>
-          <p className="mt-4 text-lg text-[#919BB0] max-w-2xl mx-auto">
+          <p className="mt-4 text-lg text-[#8D98A8] max-w-2xl mx-auto">
             Questions, safety concerns, reports, privacy requests, billing, press — pick a category and send us a message.
           </p>
         </div>
@@ -93,11 +93,11 @@ export function ContactView() {
             <Card className="os-glass p-6 os-ring-hover">
               {sent ? (
                 <div className="text-center py-10">
-                  <div className="inline-flex items-center justify-center w-14 h-14 rounded-full bg-[#35C98B]/15 border border-[#35C98B]/30 mb-4">
-                    <Check className="h-7 w-7 text-[#35C98B]" />
+                  <div className="inline-flex items-center justify-center w-14 h-14 rounded-full bg-[#54C99A]/15 border border-[#54C99A]/30 mb-4">
+                    <Check className="h-7 w-7 text-[#54C99A]" />
                   </div>
                   <h2 className="text-lg font-semibold text-white">Message sent</h2>
-                  <p className="text-sm text-[#919BB0] mt-2 max-w-md mx-auto">
+                  <p className="text-sm text-[#8D98A8] mt-2 max-w-md mx-auto">
                     Thank you. If you provided an email, we will respond within 1–3 business days. For urgent safety concerns, also use the in-app report tools.
                   </p>
                   <Button
@@ -118,7 +118,7 @@ export function ContactView() {
                 <form onSubmit={submit} className="space-y-4">
                   <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
                     <div className="space-y-2">
-                      <Label className="text-[#919BB0]">Name (optional)</Label>
+                      <Label className="text-[#8D98A8]">Name (optional)</Label>
                       <Input
                         value={name}
                         onChange={(e) => setName(e.target.value)}
@@ -128,7 +128,7 @@ export function ContactView() {
                       />
                     </div>
                     <div className="space-y-2">
-                      <Label className="text-[#919BB0]">Email (optional, for reply)</Label>
+                      <Label className="text-[#8D98A8]">Email (optional, for reply)</Label>
                       <Input
                         type="email"
                         value={email}
@@ -141,7 +141,7 @@ export function ContactView() {
                   </div>
 
                   <div className="space-y-2">
-                    <Label className="text-[#919BB0]">Subject</Label>
+                    <Label className="text-[#8D98A8]">Subject</Label>
                     <Select value={subject} onValueChange={setSubject}>
                       <SelectTrigger className="bg-[#0B0F18] border-white/10 text-white">
                         <SelectValue />
@@ -157,7 +157,7 @@ export function ContactView() {
                   </div>
 
                   <div className="space-y-2">
-                    <Label className="text-[#919BB0]">Message</Label>
+                    <Label className="text-[#8D98A8]">Message</Label>
                     <Textarea
                       value={message}
                       onChange={(e) => setMessage(e.target.value)}
@@ -171,7 +171,7 @@ export function ContactView() {
                   <Button
                     type="submit"
                     disabled={sending || !message.trim()}
-                    className="w-full sm:w-auto bg-gradient-to-r from-[#8B7CFF] to-[#43D9FF] text-[#080B12] hover:opacity-90 font-semibold"
+                    className="w-full sm:w-auto bg-gradient-to-r [#9BC9EB] text-[#090B0F] hover:opacity-90 font-semibold"
                   >
                     {sending ? (
                       <>Sending...</>
@@ -188,18 +188,18 @@ export function ContactView() {
 
           {/* Side cards */}
           <div className="space-y-4">
-            <Card className="os-glass p-5 border-[#FF647C]/20">
-              <div className="w-10 h-10 rounded-lg bg-[#FF647C]/15 border border-[#FF647C]/30 flex items-center justify-center mb-3">
-                <Shield className="h-4 w-4 text-[#FF647C]" />
+            <Card className="os-glass p-5 border-[#E47B7B]/20">
+              <div className="w-10 h-10 rounded-lg bg-[#E47B7B]/15 border border-[#E47B7B]/30 flex items-center justify-center mb-3">
+                <Shield className="h-4 w-4 text-[#E47B7B]" />
               </div>
               <h3 className="font-semibold text-white">Urgent safety</h3>
-              <p className="text-xs text-[#919BB0] mt-2 leading-relaxed">
+              <p className="text-xs text-[#8D98A8] mt-2 leading-relaxed">
                 If someone is in immediate danger, contact local emergency services first. Then use the in-app Report button on the offending message, user, conversation, or room — this routes to moderators immediately.
               </p>
               <Button
                 size="sm"
                 variant="outline"
-                className="mt-3 border-[#FF647C]/30 text-[#FF647C] hover:bg-[#FF647C]/10"
+                className="mt-3 border-[#E47B7B]/30 text-[#E47B7B] hover:bg-[#E47B7B]/10"
                 onClick={() => navigate({ name: 'safety' })}
               >
                 Read safety info
@@ -207,31 +207,31 @@ export function ContactView() {
             </Card>
 
             <Card className="os-glass p-5">
-              <div className="w-10 h-10 rounded-lg bg-gradient-to-br from-[#8B7CFF]/20 to-[#43D9FF]/20 border border-white/5 flex items-center justify-center mb-3">
-                <Flag className="h-4 w-4 text-[#43D9FF]" />
+              <div className="w-10 h-10 rounded-lg bg-gradient-to-br from-[#9BC9EB]/20 to-[#9BC9EB]/20 border border-white/5 flex items-center justify-center mb-3">
+                <Flag className="h-4 w-4 text-[#9BC9EB]" />
               </div>
               <h3 className="font-semibold text-white">Reporting a user</h3>
-              <p className="text-xs text-[#919BB0] mt-2 leading-relaxed">
+              <p className="text-xs text-[#8D98A8] mt-2 leading-relaxed">
                 The fastest way to report a user, message, or room is to use the in-app Report option — it captures evidence and routes to moderators. Use this contact form only if you cannot access the app.
               </p>
             </Card>
 
             <Card className="os-glass p-5">
-              <div className="w-10 h-10 rounded-lg bg-[#F4B85B]/15 border border-[#F4B85B]/30 flex items-center justify-center mb-3">
-                <Crown className="h-4 w-4 text-[#F4B85B]" />
+              <div className="w-10 h-10 rounded-lg bg-[#B9A78D]/15 border border-[#B9A78D]/30 flex items-center justify-center mb-3">
+                <Crown className="h-4 w-4 text-[#B9A78D]" />
               </div>
               <h3 className="font-semibold text-white">Billing & memberships</h3>
-              <p className="text-xs text-[#919BB0] mt-2 leading-relaxed">
+              <p className="text-xs text-[#8D98A8] mt-2 leading-relaxed">
                 For subscription issues, refunds, or payment questions, select "Billing or membership" as the subject and include your nickname so we can locate your account.
               </p>
             </Card>
 
             <Card className="os-glass p-5">
               <div className="w-10 h-10 rounded-lg bg-white/5 border border-white/10 flex items-center justify-center mb-3">
-                <MessageSquare className="h-4 w-4 text-[#919BB0]" />
+                <MessageSquare className="h-4 w-4 text-[#8D98A8]" />
               </div>
               <h3 className="font-semibold text-white">Response times</h3>
-              <p className="text-xs text-[#919BB0] mt-2 leading-relaxed">
+              <p className="text-xs text-[#8D98A8] mt-2 leading-relaxed">
                 We aim to respond within 1–3 business days for general inquiries. Legal and safety requests are prioritized and typically answered within 24 hours.
               </p>
             </Card>

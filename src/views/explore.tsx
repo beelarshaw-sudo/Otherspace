@@ -58,14 +58,14 @@ export function ExploreView() {
       <header className="sticky top-0 z-30 os-glass-strong border-b border-white/5">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between">
           <button onClick={() => navigate({ name: 'landing' })} className="flex items-center gap-2">
-            <div className="w-9 h-9 rounded-md bg-gradient-to-br from-[#8B7CFF] to-[#43D9FF] flex items-center justify-center">
-              <Sparkles className="h-5 w-5 text-[#080B12]" />
+            <div className="w-9 h-9 rounded-md bg-gradient-to-br [#9BC9EB] flex items-center justify-center">
+              <Sparkles className="h-5 w-5 text-[#090B0F]" />
             </div>
             <span className="text-lg font-semibold tracking-[0.18em] os-gradient-text">OTHERSPACE</span>
           </button>
           <Button
             size="sm"
-            className="bg-gradient-to-r from-[#8B7CFF] to-[#43D9FF] text-[#080B12] hover:opacity-90 font-medium"
+            className="bg-gradient-to-r [#9BC9EB] text-[#090B0F] hover:opacity-90 font-medium"
             onClick={() => navigate({ name: 'enter' })}
           >
             {t('hero.cta.enter')}
@@ -76,19 +76,19 @@ export function ExploreView() {
       {/* Hero */}
       <section className="px-4 sm:px-6 lg:px-8 pt-12 pb-8 text-center">
         <div className="max-w-3xl mx-auto">
-          <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full os-glass text-xs text-[#919BB0] mb-6">
-            <Compass className="h-3 w-3 text-[#43D9FF]" />
+          <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full os-glass text-xs text-[#8D98A8] mb-6">
+            <Compass className="h-3 w-3 text-[#9BC9EB]" />
             Discover communities
           </div>
           <h1 className="text-4xl sm:text-5xl font-bold tracking-tight os-gradient-text">Find your corner of OTHERSPACE.</h1>
-          <p className="mt-4 text-lg text-[#919BB0]">Browse public chatrooms. Search by name or filter by category to find where you belong.</p>
+          <p className="mt-4 text-lg text-[#8D98A8]">Browse public chatrooms. Search by name or filter by category to find where you belong.</p>
           <div className="mt-6 max-w-xl mx-auto relative">
             <Search className="absolute left-4 top-1/2 -translate-y-1/2 h-4 w-4 text-[#5C6478]" />
             <Input
               value={query}
               onChange={(e) => setQuery(e.target.value)}
               placeholder={t('rooms.search')}
-              className="pl-11 h-12 text-base bg-[#0B0F18] border-white/10 text-white placeholder:text-[#5C6478] focus-visible:border-[#8B7CFF]"
+              className="pl-11 h-12 text-base bg-[#0B0F18] border-white/10 text-white placeholder:text-[#5C6478] focus-visible:border-[#9BC9EB]"
             />
           </div>
         </div>
@@ -104,8 +104,8 @@ export function ExploreView() {
               className={cn(
                 'px-3 py-1.5 rounded-full text-xs font-medium capitalize transition border',
                 category === c
-                  ? 'bg-gradient-to-r from-[#8B7CFF]/20 to-[#43D9FF]/20 border-[#8B7CFF]/40 text-white'
-                  : 'bg-[#0B0F18] border-white/5 text-[#919BB0] hover:text-white hover:border-white/20',
+                  ? 'bg-gradient-to-r from-[#9BC9EB]/20 to-[#9BC9EB]/20 border-[#9BC9EB]/40 text-white'
+                  : 'bg-[#0B0F18] border-white/5 text-[#8D98A8] hover:text-white hover:border-white/20',
               )}
             >
               {c}
@@ -127,7 +127,7 @@ export function ExploreView() {
             </div>
           ) : filtered.length === 0 ? (
             <div className="text-center py-16">
-              <p className="text-[#919BB0]">{t('rooms.empty')}</p>
+              <p className="text-[#8D98A8]">{t('rooms.empty')}</p>
             </div>
           ) : (
             <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
@@ -139,25 +139,25 @@ export function ExploreView() {
                 >
                   <div className="flex items-start justify-between mb-3">
                     <div className="flex items-center gap-3">
-                      <div className="w-10 h-10 rounded-lg bg-gradient-to-br from-[#8B7CFF] to-[#43D9FF] flex items-center justify-center shrink-0">
-                        <Hash className="h-5 w-5 text-[#080B12]" />
+                      <div className="w-10 h-10 rounded-lg bg-gradient-to-br [#9BC9EB] flex items-center justify-center shrink-0">
+                        <Hash className="h-5 w-5 text-[#090B0F]" />
                       </div>
                       <div className="min-w-0">
                         <h3 className="font-semibold text-white truncate">{r.name}</h3>
-                        <p className="text-xs text-[#919BB0] capitalize">{r.category}</p>
+                        <p className="text-xs text-[#8D98A8] capitalize">{r.category}</p>
                       </div>
                     </div>
                     {r.isOfficial && (
-                      <span className="text-[10px] text-[#43D9FF] px-1.5 py-0.5 rounded bg-[#43D9FF]/10 border border-[#43D9FF]/20 shrink-0">OFFICIAL</span>
+                      <span className="text-[10px] text-[#9BC9EB] px-1.5 py-0.5 rounded bg-[#9BC9EB]/10 border border-[#9BC9EB]/20 shrink-0">OFFICIAL</span>
                     )}
                   </div>
-                  <p className="text-sm text-[#919BB0] line-clamp-2 min-h-[2.5rem]">{r.description ?? 'No description'}</p>
-                  <div className="mt-4 flex items-center justify-between text-xs text-[#919BB0]">
+                  <p className="text-sm text-[#8D98A8] line-clamp-2 min-h-[2.5rem]">{r.description ?? 'No description'}</p>
+                  <div className="mt-4 flex items-center justify-between text-xs text-[#8D98A8]">
                     <div className="flex items-center gap-3">
                       <span className="flex items-center gap-1"><Users className="h-3 w-3" /> {r.memberCount}</span>
                       <span className="flex items-center gap-1"><MessageSquare className="h-3 w-3" /> {r.messageCount}</span>
                     </div>
-                    <span className="text-[#43D9FF] flex items-center gap-1">
+                    <span className="text-[#9BC9EB] flex items-center gap-1">
                       Join <ArrowRight className="h-3 w-3 os-flip" />
                     </span>
                   </div>
@@ -171,12 +171,12 @@ export function ExploreView() {
       {/* CTA */}
       <section className="px-4 sm:px-6 lg:px-8 py-16 border-t border-white/5">
         <div className="max-w-3xl mx-auto text-center">
-          <Globe2 className="h-10 w-10 mx-auto text-[#43D9FF] mb-3" />
+          <Globe2 className="h-10 w-10 mx-auto text-[#9BC9EB] mb-3" />
           <h2 className="text-2xl sm:text-3xl font-bold text-white">Ready to join the conversation?</h2>
-          <p className="text-[#919BB0] mt-2">Pick a nickname and step in. No registration required.</p>
+          <p className="text-[#8D98A8] mt-2">Pick a nickname and step in. No registration required.</p>
           <Button
             size="lg"
-            className="mt-6 bg-gradient-to-r from-[#8B7CFF] to-[#43D9FF] text-[#080B12] hover:opacity-90 font-semibold px-8 h-12 text-base"
+            className="mt-6 bg-gradient-to-r [#9BC9EB] text-[#090B0F] hover:opacity-90 font-semibold px-8 h-12 text-base"
             onClick={() => navigate({ name: 'enter' })}
           >
             {t('hero.cta.enter')}

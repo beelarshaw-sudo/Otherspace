@@ -1,23 +1,26 @@
 import type { Metadata } from "next";
-import { Geist, Geist_Mono } from "next/font/google";
+import { Inter, Manrope } from "next/font/google";
 import "./globals.css";
 import { Toaster } from "@/components/ui/toaster";
 import { Toaster as SonnerToaster } from "@/components/ui/sonner";
 
-const geistSans = Geist({
-  variable: "--font-geist-sans",
+const inter = Inter({
+  variable: "--font-inter",
   subsets: ["latin"],
+  display: "swap",
 });
 
-const geistMono = Geist_Mono({
-  variable: "--font-geist-mono",
+const manrope = Manrope({
+  variable: "--font-manrope",
   subsets: ["latin"],
+  display: "swap",
+  weight: ["400", "500", "600", "700", "800"],
 });
 
 export const metadata: Metadata = {
-  title: "OTHERSPACE — The world is closer than you think.",
+  title: "OTHERSPACE — A world of people. Beyond borders.",
   description:
-    "OTHERSPACE is a global anonymous chat platform. Meet strangers, discover perspectives, and find conversations that make the world feel smaller.",
+    "Meet strangers, exchange perspectives, and discover conversations beyond your everyday world. A free, global, anonymous chat platform.",
   keywords: [
     "OTHERSPACE", "anonymous chat", "global chat", "online community",
     "chatrooms", "international chat", "no registration chat",
@@ -25,15 +28,15 @@ export const metadata: Metadata = {
   authors: [{ name: "OTHERSPACE" }],
   icons: { icon: "/logo.svg" },
   openGraph: {
-    title: "OTHERSPACE — The world is closer than you think.",
-    description: "Meet strangers. Discover perspectives. Find conversations that make the world feel smaller.",
+    title: "OTHERSPACE — A world of people. Beyond borders.",
+    description: "Meet strangers, exchange perspectives, and discover conversations beyond your everyday world.",
     siteName: "OTHERSPACE",
     type: "website",
   },
   twitter: {
     card: "summary_large_image",
     title: "OTHERSPACE",
-    description: "The world is closer than you think.",
+    description: "A world of people. Beyond borders.",
   },
 };
 
@@ -43,12 +46,10 @@ export default function RootLayout({
   return (
     <html lang="en" suppressHydrationWarning className="dark">
       <body
-        className={`${geistSans.variable} ${geistMono.variable} antialiased`}
+        className={`${inter.variable} ${manrope.variable} antialiased`}
       >
         <div className="os-ambient" aria-hidden>
           <div className="os-grid-overlay" />
-          <div className="os-glow" style={{ width: 360, height: 360, top: -80, right: 60, background: 'rgba(139, 124, 255, 0.18)' }} />
-          <div className="os-glow" style={{ width: 280, height: 280, bottom: -40, left: 100, background: 'rgba(67, 217, 255, 0.16)', animationDelay: '4s' }} />
         </div>
         {children}
         <Toaster />

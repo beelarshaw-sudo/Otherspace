@@ -116,12 +116,12 @@ export function NotificationsView() {
   }
 
   return (
-    <div className="h-screen flex flex-col bg-[#080B12] overflow-hidden">
+    <div className="h-screen flex flex-col bg-[#090B0F] overflow-hidden">
       <header className="flex items-center justify-between h-14 px-4 border-b border-white/5 os-glass-strong shrink-0">
         <div className="flex items-center gap-2">
           <h1 className="text-base font-semibold text-white">{t('notif.title')}</h1>
           {unreadCount > 0 && (
-            <span className="bg-[#FF647C] text-white text-[10px] rounded-full px-1.5 min-w-[18px] h-4 flex items-center justify-center">
+            <span className="bg-[#E47B7B] text-white text-[10px] rounded-full px-1.5 min-w-[18px] h-4 flex items-center justify-center">
               {unreadCount}
             </span>
           )}
@@ -141,11 +141,11 @@ export function NotificationsView() {
       <ScrollArea className="flex-1 os-scroll">
         <div className="max-w-2xl mx-auto p-4">
           {loading ? (
-            <p className="text-sm text-[#919BB0] text-center py-8">{t('common.loading')}</p>
+            <p className="text-sm text-[#8D98A8] text-center py-8">{t('common.loading')}</p>
           ) : notifications.length === 0 ? (
             <div className="text-center py-20">
               <Bell className="h-10 w-10 mx-auto text-[#5C6478] mb-3" />
-              <p className="text-sm text-[#919BB0]">{t('notif.empty')}</p>
+              <p className="text-sm text-[#8D98A8]">{t('notif.empty')}</p>
             </div>
           ) : (
             <div className="space-y-2">
@@ -158,23 +158,23 @@ export function NotificationsView() {
                     onClick={() => handleClick(n)}
                     className={cn(
                       'p-3.5 cursor-pointer os-ring-hover flex items-start gap-3 transition',
-                      unread ? 'bg-[#161D2B]/80 border-[#8B7CFF]/30' : 'bg-[#0B0F18]/60 border-white/5 opacity-70',
+                      unread ? 'bg-[#161D2B]/80 border-[#9BC9EB]/30' : 'bg-[#0B0F18]/60 border-white/5 opacity-70',
                     )}
                   >
                     <div className={cn(
                       'shrink-0 w-9 h-9 rounded-lg flex items-center justify-center border',
                       unread
-                        ? 'bg-gradient-to-br from-[#8B7CFF]/20 to-[#43D9FF]/20 border-[#8B7CFF]/30'
+                        ? 'bg-gradient-to-br from-[#9BC9EB]/20 to-[#9BC9EB]/20 border-[#9BC9EB]/30'
                         : 'bg-white/5 border-white/5',
                     )}>
-                      <Icon className={cn('h-4 w-4', unread ? 'text-[#43D9FF]' : 'text-[#5C6478]')} />
+                      <Icon className={cn('h-4 w-4', unread ? 'text-[#9BC9EB]' : 'text-[#5C6478]')} />
                     </div>
                     <div className="min-w-0 flex-1">
                       <div className="text-sm font-medium text-white flex items-center gap-1.5">
                         <span className="truncate">{n.title}</span>
-                        {unread && <span className="w-1.5 h-1.5 rounded-full bg-[#43D9FF] shrink-0" />}
+                        {unread && <span className="w-1.5 h-1.5 rounded-full bg-[#9BC9EB] shrink-0" />}
                       </div>
-                      {n.body && <p className="text-xs text-[#919BB0] mt-0.5 line-clamp-2">{n.body}</p>}
+                      {n.body && <p className="text-xs text-[#8D98A8] mt-0.5 line-clamp-2">{n.body}</p>}
                       <div className="text-[10px] text-[#5C6478] mt-1">
                         {formatDistanceToNow(new Date(n.createdAt), { addSuffix: true })}
                       </div>
