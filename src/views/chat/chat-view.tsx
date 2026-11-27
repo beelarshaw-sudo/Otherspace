@@ -4,6 +4,7 @@ import { useEffect, useRef, useState, useCallback } from 'react'
 import { getSocket } from '@/lib/socket'
 import { useApp } from '@/lib/app-store'
 import { useT } from '@/lib/use-i18n'
+import { useRouter } from '@/lib/router'
 import { Button } from '@/components/ui/button'
 import { Input } from '@/components/ui/input'
 import { ScrollArea } from '@/components/ui/scroll-area'
@@ -11,11 +12,11 @@ import { Avatar, RoleBadge, MembershipBadge } from '../components/badges'
 import { formatDistanceToNow } from 'date-fns'
 import {
   Send, Hash, Users, Info, MoreHorizontal, Smile, Reply, Edit2, Trash2,
-  Flag, Pin, Sparkles, Shield
+  Flag, Pin, Sparkles, Shield, Zap, Hand, HandHeart, BellRing, User as UserIcon,
 } from 'lucide-react'
 import { toast } from 'sonner'
 import {
-  DropdownMenu, DropdownMenuContent, DropdownMenuItem, DropdownMenuTrigger,
+  DropdownMenu, DropdownMenuContent, DropdownMenuItem, DropdownMenuSeparator, DropdownMenuTrigger,
 } from '@/components/ui/dropdown-menu'
 import {
   Popover, PopoverContent, PopoverTrigger,
@@ -62,6 +63,7 @@ export function ChatView({
 }) {
   const t = useT()
   const { user } = useApp()
+  const navigate = useRouter((s) => s.navigate)
   const [messages, setMessages] = useState<Message[]>([])
   const [input, setInput] = useState('')
   const [roomInfo, setRoomInfo] = useState<RoomInfo | null>(null)
@@ -236,6 +238,25 @@ export function ChatView({
   const reactToMessage = (msg: Message, emoji: string) => {
     getSocket()?.emit('message:reaction', { messageId: msg.id, emoji })
   }
+
+  const sendPoke = useCallback((targetId: string, type: string = 'poke') => {
+    const socket = getSocket()
+    if (socket && socket.connected) {
+      socket.emit('poke:send', { targetId, type })
+    } else {
+      fetch('/api/poke', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ targetId, type }),
+      })
+        .then((r) => r.json())
+        .then((d) => {
+          if (d.error) toast.error(d.error)
+          else toast.success(d.message ?? 'Sent!')
+        })
+        .catch(() => toast.error('Failed to send'))
+    }
+  }, [])
 
   const reportMessage = async (msg: Message) => {
     const reason = window.prompt('Report reason: harassment | threat | hate | sexual | scam | spam | illegal | other')
@@ -475,57 +496,119 @@ export function ChatView({
           <aside className="hidden md:flex w-60 lg:w-72 flex-col border-l border-white/5 bg-[#0B0F18] shrink-0">
             <ScrollArea className="flex-1 os-scroll">
               <div className="p-3 space-y-4">
+                {/* Online users — primary content of right panel */}
                 <div>
-                  <h3 className="text-[10px] uppercase tracking-wider text-[#5C6478] font-semibold mb-2 flex items-center gap-1">
-                    <Info className="h-3 w-3" /> {t('chat.info')}
+                  <h3 className="text-[10px] uppercase tracking-wider text-[#5C6478] font-semibold mb-3 flex items-center justify-between">
+                    <span className="flex items-center gap-1">
+                      <Users className="h-3 w-3" /> Online
+                    </span>
+                    <span className="text-[#54C99A]">{onlineMembers.filter((m) => m.id !== user?.id).length}</span>
                   </h3>
-                  <p className="text-xs text-[#8D98A8] leading-relaxed">{roomInfo.description}</p>
-                </div>
-                <div>
-                  <h3 className="text-[10px] uppercase tracking-wider text-[#5C6478] font-semibold mb-2 flex items-center gap-1">
-                    <Users className="h-3 w-3" /> {t('chat.online')} · {onlineMembers.length}
-                  </h3>
-                  <div className="space-y-1">
-                    {onlineMembers.length === 0 ? (
-                      <p className="text-[11px] text-[#5C6478]">No one online right now.</p>
+                  <div className="space-y-0.5">
+                    {onlineMembers.filter((m) => m.id !== user?.id).length === 0 ? (
+                      <div className="text-center py-6">
+                        <Users className="h-6 w-6 mx-auto text-[#5C6478] opacity-30 mb-2" />
+                        <p className="text-[11px] text-[#5C6478]">No one else is online right now.</p>
+                        <p className="text-[10px] text-[#5C6478] mt-1">Try another room or wait for others to join.</p>
+                      </div>
                     ) : (
-                      onlineMembers.map((m) => (
-                        <div key={m.id} className="flex items-center gap-2 px-1.5 py-1 rounded hover:bg-white/5">
-                          <span className="os-presence-dot" style={{ width: 6, height: 6 }} />
-                          <span className="text-xs text-[#D3D8E0] truncate">{m.nickname}</span>
-                        </div>
-                      ))
+                      onlineMembers
+                        .filter((m) => m.id !== user?.id)
+                        .map((m) => (
+                          <DropdownMenu key={m.id}>
+                            <DropdownMenuTrigger asChild>
+                              <button className="w-full flex items-center gap-2 px-2 py-2 rounded-md hover:bg-white/5 transition text-left group">
+                                <span className="os-presence-dot shrink-0" style={{ width: 7, height: 7 }} />
+                                <Avatar nickname={m.nickname} size={28} />
+                                <div className="min-w-0 flex-1">
+                                  <div className="text-xs font-medium text-[#D3D8E0] truncate">{m.nickname}</div>
+                                  <div className="text-[10px] text-[#54C99A]">online</div>
+                                </div>
+                                <MoreHorizontal className="h-3.5 w-3.5 text-[#5C6478] opacity-0 group-hover:opacity-100 transition shrink-0" />
+                              </button>
+                            </DropdownMenuTrigger>
+                            <DropdownMenuContent align="end" className="bg-[#141820] border-white/10 w-48">
+                              <DropdownMenuItem
+                                className="text-[#D3D8E0] focus:bg-white/5 cursor-pointer"
+                                onClick={() => navigate({ name: 'messages' })}
+                              >
+                                <Send className="h-3.5 w-3.5 mr-2 text-[#9BC9EB]" />
+                                Send message
+                              </DropdownMenuItem>
+                              <DropdownMenuItem
+                                className="text-[#D3D8E0] focus:bg-white/5 cursor-pointer"
+                                onClick={() => sendPoke(m.id, 'poke')}
+                              >
+                                <Zap className="h-3.5 w-3.5 mr-2 text-[#B9A78D]" />
+                                Poke
+                              </DropdownMenuItem>
+                              <DropdownMenuItem
+                                className="text-[#D3D8E0] focus:bg-white/5 cursor-pointer"
+                                onClick={() => sendPoke(m.id, 'wave')}
+                              >
+                                <Hand className="h-3.5 w-3.5 mr-2 text-[#9BC9EB]" />
+                                Wave
+                              </DropdownMenuItem>
+                              <DropdownMenuItem
+                                className="text-[#D3D8E0] focus:bg-white/5 cursor-pointer"
+                                onClick={() => sendPoke(m.id, 'highfive')}
+                              >
+                                <HandHeart className="h-3.5 w-3.5 mr-2 text-[#54C99A]" />
+                                High-five
+                              </DropdownMenuItem>
+                              <DropdownMenuItem
+                                className="text-[#D3D8E0] focus:bg-white/5 cursor-pointer"
+                                onClick={() => sendPoke(m.id, 'nudge')}
+                              >
+                                <BellRing className="h-3.5 w-3.5 mr-2 text-[#B9A78D]" />
+                                Nudge
+                              </DropdownMenuItem>
+                              <DropdownMenuSeparator className="bg-white/5" />
+                              <DropdownMenuItem
+                                className="text-[#D3D8E0] focus:bg-white/5 cursor-pointer"
+                                onClick={() => navigate({ name: 'profile', nickname: m.nickname })}
+                              >
+                                <UserIcon className="h-3.5 w-3.5 mr-2" />
+                                View profile
+                              </DropdownMenuItem>
+                            </DropdownMenuContent>
+                          </DropdownMenu>
+                        ))
                     )}
                   </div>
                 </div>
-                {roomInfo.moderators.length > 0 && (
-                  <div>
-                    <h3 className="text-[10px] uppercase tracking-wider text-[#5C6478] font-semibold mb-2 flex items-center gap-1">
-                      <Shield className="h-3 w-3" /> {t('chat.moderators')}
-                    </h3>
-                    <div className="space-y-1">
+
+                {/* Room description — compact, below online users */}
+                <div className="pt-2 border-t border-white/5">
+                  <h3 className="text-[10px] uppercase tracking-wider text-[#5C6478] font-semibold mb-2 flex items-center gap-1">
+                    <Info className="h-3 w-3" /> Room info
+                  </h3>
+                  <p className="text-xs text-[#8D98A8] leading-relaxed">{roomInfo.description}</p>
+                  {roomInfo.moderators.length > 0 && (
+                    <div className="mt-2 flex flex-wrap gap-1">
                       {roomInfo.moderators.map((m) => (
-                        <div key={m.userId} className="flex items-center gap-2 px-1.5 py-1">
-                          <span className="text-xs text-[#D3D8E0]">{m.nickname}</span>
-                          <span className="text-[9px] text-[#9BC9EB] uppercase">{m.scope}</span>
-                        </div>
+                        <span key={m.userId} className="text-[9px] text-[#9BC9EB] px-1.5 py-0.5 rounded bg-[#9BC9EB]/8 border border-[#9BC9EB]/15">
+                          {m.nickname}
+                        </span>
                       ))}
                     </div>
-                  </div>
-                )}
-                <div>
+                  )}
+                </div>
+
+                {/* Suggested rooms — compact */}
+                <div className="pt-2 border-t border-white/5">
                   <h3 className="text-[10px] uppercase tracking-wider text-[#5C6478] font-semibold mb-2 flex items-center gap-1">
-                    <Hash className="h-3 w-3" /> {t('chat.suggested')}
+                    <Hash className="h-3 w-3" /> Suggested
                   </h3>
-                  <div className="space-y-1">
-                    {rooms.filter((r) => r.id !== roomId).slice(0, 5).map((r) => (
+                  <div className="space-y-0.5">
+                    {rooms.filter((r) => r.id !== roomId).slice(0, 4).map((r) => (
                       <button
                         key={r.id}
                         onClick={() => onSelectRoom(r.id)}
-                        className="w-full flex items-center gap-2 px-1.5 py-1.5 rounded hover:bg-white/5 text-left transition"
+                        className="w-full flex items-center gap-2 px-1.5 py-1 rounded hover:bg-white/5 text-left transition"
                       >
                         <Hash className="h-3 w-3 text-[#9BC9EB]/60 shrink-0" />
-                        <span className="text-xs text-[#8D98A8] hover:text-white truncate">{r.name}</span>
+                        <span className="text-[11px] text-[#8D98A8] hover:text-white truncate">{r.name}</span>
                       </button>
                     ))}
                   </div>
