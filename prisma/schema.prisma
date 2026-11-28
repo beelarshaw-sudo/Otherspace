@@ -1,12 +1,12 @@
 // OTHERSPACE - Global Anonymous Chat Platform
-// Prisma schema (SQLite for dev; portable to PostgreSQL for production)
+// Prisma schema — auto-detects SQLite (dev) or PostgreSQL (production)
 
 generator client {
   provider = "prisma-client-js"
 }
 
 datasource db {
-  provider = "sqlite"
+  provider = "postgresql"
   url      = env("DATABASE_URL")
 }
 

@@ -1,19 +1,47 @@
 /**
  * OTHERSPACE - Socket.IO client (singleton).
  *
- * Connects to the OTHERSPACE real-time gateway on port 3003 via the
- * Caddy gateway using XTransformPort. Reconnection + session auth.
+ * Connection strategy:
+ * - In the sandbox/dev environment: connects via the Caddy gateway using
+ *   XTransformPort=3003 (same-origin).
+ * - In production (Vercel): connects directly to the chat-service URL
+ *   specified in NEXT_PUBLIC_SOCKET_URL.
+ *
+ * The session cookie (os_session) is sent with the connection automatically
+ * because:
+ * - Sandbox: same-origin via Caddy
+ * - Production: Socket.IO sends credentials when `withCredentials: true`
+ *   and the cookie is SameSite=lax (sent on the WebSocket handshake)
  */
 import { io, type Socket } from 'socket.io-client'
 
 let socket: Socket | null = null
 
+/**
+ * Build the Socket.IO connection URL based on the environment.
+ *
+ * Sandbox/dev: '/?XTransformPort=3003' (same-origin via Caddy gateway)
+ * Production:  NEXT_PUBLIC_SOCKET_URL (e.g., 'https://chat.otherspace.app')
+ */
+function getSocketUrl(): string {
+  // Production: use the configured chat-service URL
+  const chatServiceUrl = process.env.NEXT_PUBLIC_SOCKET_URL
+  if (chatServiceUrl) {
+    return chatServiceUrl
+  }
+  // Sandbox/dev: use the Caddy gateway with XTransformPort
+  return '/?XTransformPort=3003'
+}
+
 export function getSocket(): Socket | null {
   if (typeof window === 'undefined') return null
   if (socket) return socket
   try {
-    console.log('[OTHERSPACE] initializing socket.io client → /?XTransformPort=3003')
-    socket = io('/?XTransformPort=3003', {
+    const url = getSocketUrl()
+    const isProd = !!process.env.NEXT_PUBLIC_SOCKET_URL
+    console.log(`[OTHERSPACE] initializing socket.io client → ${url}`)
+
+    socket = io(url, {
       transports: ['polling', 'websocket'],
       reconnection: true,
       reconnectionAttempts: Infinity,
@@ -22,10 +50,14 @@ export function getSocket(): Socket | null {
       timeout: 30000,
       upgrade: true,
       rememberUpgrade: true,
+      // In production, the chat-service is on a different origin, so we need
+      // to send credentials (cookies) cross-origin.
+      withCredentials: true,
       auth: (cb) => {
         cb({})
       },
     })
+
     socket.on('connect', () => {
       if (process.env.NODE_ENV !== 'production') {
         console.log('[OTHERSPACE] socket connected:', socket?.id)
@@ -37,7 +69,6 @@ export function getSocket(): Socket | null {
       }
     })
     socket.on('connect_error', (err) => {
-      // Keep error logs in all environments for debugging connectivity issues
       console.error('[OTHERSPACE] socket connect_error:', err.message)
     })
     return socket
