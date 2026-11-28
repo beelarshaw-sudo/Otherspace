@@ -1,0 +1,14 @@
+# Nixpacks configuration for Railway
+# Tells Railway to use Bun as the package manager and runtime
+
+[phases.setup]
+nixPkgs = ["bun"]
+
+[phases.install]
+cmds = ["bun install --frozen-lockfile"]
+
+[phases.build]
+cmds = ["bunx prisma generate --schema=./schema.prisma"]
+
+[start]
+cmd = "bun run index.ts"

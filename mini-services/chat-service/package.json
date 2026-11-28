@@ -5,7 +5,8 @@
   "type": "module",
   "scripts": {
     "dev": "bun --hot run index.ts",
-    "start": "bun run index.ts"
+    "start": "bun run index.ts",
+    "postinstall": "prisma generate --schema=./schema.prisma"
   },
   "dependencies": {
     "@prisma/client": "^6.11.1",

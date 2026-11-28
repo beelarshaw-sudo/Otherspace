@@ -1,0 +1,27 @@
+# OTHERSPACE Chat Service — Dockerfile for Railway/Render/Fly.io
+# This file tells Railway to build ONLY the chat-service, not the entire Next.js app.
+
+FROM oven/bun:1 AS base
+
+WORKDIR /app
+
+# Copy the chat-service package files
+COPY mini-services/chat-service/package.json ./
+COPY mini-services/chat-service/bun.lock ./
+
+# Install dependencies
+RUN bun install --frozen-lockfile --production
+
+# Copy the chat-service source and Prisma schema
+COPY mini-services/chat-service/index.ts ./
+COPY mini-services/chat-service/schema.prisma ./
+
+# Copy the prisma directory from the root (needed for generate)
+# The schema is already copied above, but prisma generate needs the output dir
+RUN bunx prisma generate --schema=./schema.prisma
+
+# Expose the port (Railway will set PORT automatically, but we use 3003)
+EXPOSE 3003
+
+# Start the service
+CMD ["bun", "run", "index.ts"]
