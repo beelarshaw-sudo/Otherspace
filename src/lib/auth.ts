@@ -121,10 +121,15 @@ export async function createGuestSession(userId: string, request?: Request): Pro
 /** Set the session cookie on the response */
 export async function setSessionCookie(token: string) {
   const store = await cookies()
+  // In production with a separate chat-service (NEXT_PUBLIC_SOCKET_URL set),
+  // the Socket.IO connection is cross-origin, so we need SameSite=None to
+  // allow the cookie to be sent to the chat-service on Railway/Render.
+  // In the sandbox (same-origin via Caddy), SameSite=lax is sufficient.
+  const isCrossOrigin = !!process.env.NEXT_PUBLIC_SOCKET_URL
   store.set(SESSION_COOKIE, token, {
     httpOnly: true,
     secure: process.env.NODE_ENV === 'production',
-    sameSite: 'lax',
+    sameSite: isCrossOrigin ? 'none' : 'lax',
     path: '/',
     maxAge: SESSION_TTL_MS / 1000,
   })
